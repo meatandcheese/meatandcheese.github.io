@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MEAT &amp; CHEESE — Meat, Cheese &amp; Hot Pizza in Tray</title>
-<link rel="preload" as="image" href="./images/9.jpg?v=74">
-<link rel="preload" as="image" href="./images/1.jpg?v=74">
+<link rel="preload" as="image" href="./images/9.jpg?v=75">
+<link rel="preload" as="image" href="./images/1.jpg?v=75">
 <link rel="stylesheet" href="style.css">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
@@ -1165,17 +1165,17 @@
 
     <div id="admin-gate-box">
       <div class="receipt-box">
-        <strong>Admin Access:</strong> Email <code>shazzywebstudio.com</code> aur Passcode <code>admin8880</code> enter karein.
+        <strong>Authorized Staff Only:</strong> Apne server-verified admin credentials enter karein.
       </div>
       <div class="field-group">
         <label for="admin-email-input">Admin Email</label>
-        <input class="field-input" id="admin-email-input" type="email" value="shazzywebstudio.com">
+        <input class="field-input" id="admin-email-input" type="email" autocomplete="username" placeholder="Enter admin email">
       </div>
       <div class="field-group">
         <label for="admin-pass-input">Admin Passcode</label>
-        <input class="field-input" id="admin-pass-input" type="password" placeholder="Enter admin8880">
+        <input class="field-input" id="admin-pass-input" type="password" autocomplete="current-password" placeholder="Enter admin passcode">
       </div>
-      <button class="btn btn-gold size-cancel" id="admin-login-btn" type="button">Unlock Admin Panel</button>
+      <button class="btn btn-gold size-cancel" id="admin-login-btn" type="button">Sign In to Admin</button>
     </div>
 
     <div id="admin-dashboard-box" style="display:none;">
@@ -1334,7 +1334,7 @@
 (function () {
   "use strict";
 
-  var ASSET_VER = "?v=74";
+  var ASSET_VER = "?v=75";
   var DELIVERY_FEE = 150;
   var CART_STORAGE_KEY = "meat_cheese_cart_v1";
   var ORDERS_STORAGE_KEY = "meat_cheese_orders_v1";
@@ -2654,17 +2654,47 @@
     });
   }
 
+  var ADMIN_AUTH_ENDPOINT = "/api/admin/login";
+
   if (adminLoginBtn) {
-    adminLoginBtn.addEventListener("click", function () {
+    adminLoginBtn.addEventListener("click", async function () {
       var aEmail = adminEmailInput ? adminEmailInput.value.trim().toLowerCase() : "";
-      var aPass = adminPassInput ? adminPassInput.value.trim() : "";
-      if (aEmail === "shazzywebstudio.com" && aPass === "admin8880") {
-        adminUnlocked = true;
-        if (adminPassInput) adminPassInput.value = "";
-        syncAdminGate();
-        showToast("Admin panel unlocked");
-      } else {
-        showToast("Invalid admin email or passcode");
+      var aPass = adminPassInput ? adminPassInput.value : "";
+      if (!aEmail || !aPass) {
+        showToast("Please enter admin email and passcode");
+        return;
+      }
+
+      adminLoginBtn.disabled = true;
+      var origText = adminLoginBtn.textContent;
+      adminLoginBtn.textContent = "Verifying...";
+
+      try {
+        var res = await fetch(ADMIN_AUTH_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({ email: aEmail, passcode: aPass })
+        });
+
+        if (!res.ok) {
+          throw new Error("Unauthorized");
+        }
+
+        var data = await res.json();
+        if (data && data.authenticated === true) {
+          adminUnlocked = true;
+          if (adminPassInput) adminPassInput.value = "";
+          syncAdminGate();
+          showToast("Admin session verified");
+        } else {
+          showToast("Invalid admin credentials");
+        }
+      } catch (err) {
+        showToast("Server authentication failed or endpoint unavailable");
+      } finally {
+        adminLoginBtn.disabled = false;
+        adminLoginBtn.textContent = origText;
       }
     });
   }
