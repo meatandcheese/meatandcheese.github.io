@@ -275,6 +275,18 @@
     color: transparent; -webkit-text-fill-color: transparent; animation: colorSwim 3s ease-in-out infinite;
   }
   .subhead { margin-top: 14px; font-size: clamp(14px, 1.35vw, 17px); line-height: 1.55; color: var(--espresso-soft); font-weight: 500; }
+  .pizza-swim-subhead {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 999px;
+    color: #09090b;
+    -webkit-text-fill-color: #09090b;
+    font-weight: 800;
+    background: linear-gradient(110deg, #fde047 0%, #f59e0b 25%, #ef4444 50%, #facc15 75%, #dc2626 100%);
+    background-size: 280% 280%;
+    animation: colorSwim 3.2s ease-in-out infinite;
+    box-shadow: 0 10px 26px -10px rgba(220, 38, 38, 0.45);
+  }
   @media (max-width: 940px) { .subhead { max-width: 34rem; margin-left: auto; margin-right: auto; } }
 
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; justify-content: center; }
@@ -895,7 +907,7 @@
     <div class="pizza-copy">
       <span class="kicker">Hot Pizza &amp; Tray</span>
       <h2 class="headline">MEAT &amp; CHEESE<br><span class="accent">HOT PIZZA</span></h2>
-      <p class="subhead" id="pizza-step-desc">scroll to view our hot and delicious pizza</p>
+      <p class="subhead pizza-swim-subhead" id="pizza-step-desc">scroll to view our hot and delicious pizza</p>
 
       <div class="actions">
         <a href="#menu" class="btn btn-gold">Order Now</a>
