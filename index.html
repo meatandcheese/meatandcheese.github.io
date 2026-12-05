@@ -335,6 +335,45 @@
     animation: colorSwim 3.4s ease-in-out infinite;
     text-transform: lowercase;
   }
+  .between-promo-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .gold-swim-text {
+    display: inline-block;
+    background: linear-gradient(110deg, #eab308 0%, #facc15 22%, #dc2626 48%, #10b981 74%, #eab308 100%);
+    background-size: 280% 280%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: colorSwim 3.6s ease-in-out infinite;
+  }
+  .between-h1 {
+    margin: 0;
+    font-family: ui-serif, Georgia, serif;
+    font-size: clamp(26px, 3.2vw, 40px);
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    line-height: 1.1;
+  }
+  .between-h2 {
+    margin: 0;
+    font-family: ui-serif, Georgia, serif;
+    font-size: clamp(16px, 1.7vw, 21px);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1.25;
+  }
+  .between-body {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
 
   #pizza-stage {
     position: relative; z-index: 4; height: 215vh;
@@ -809,6 +848,18 @@
   </div>
 </section>
 
+<div id="between-stages-band" class="static-waiter-band">
+  <div class="waiter-static-card">
+    <img src="./images/waiterphoto/waiter.jpg?v=69" alt="MEAT &amp; CHEESE Waiter" class="waiter-static-img" onerror="if(!this.dataset.wf){this.dataset.wf='1';this.src='./images/waiter.jpg?v=69';}else{this.remove();}">
+    <p class="waiter-caption">try our delicious foods</p>
+    <div class="between-promo-copy">
+      <h2 class="between-h1 gold-swim-text">MEAT &amp; CHEESE</h2>
+      <h3 class="between-h2 gold-swim-text">BIG TASTE. BIGGER CRAVINGS.</h3>
+      <p class="between-body gold-swim-text">Freshly Loaded. Perfectly Crafted. Unforgettable Every Bite.</p>
+      <h3 class="between-h2 gold-swim-text">MORE THAN FOOD — IT'S A FLAVOR EXPERIENCE.</h3>
+    </div>
+  </div>
+</div>
 
 <section id="pizza-stage">
   <div class="pizza-sticky">
@@ -1255,7 +1306,7 @@
 (function () {
   "use strict";
 
-  var ASSET_VER = "?v=71";
+  var ASSET_VER = "?v=72";
   var DELIVERY_FEE = 150;
   var CART_STORAGE_KEY = "meat_cheese_cart_v1";
   var ORDERS_STORAGE_KEY = "meat_cheese_orders_v1";
