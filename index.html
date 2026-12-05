@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -342,15 +343,25 @@
     gap: 6px;
     margin-top: 2px;
   }
-  .gold-swim-text {
+  .green-swim-text {
     display: inline-block;
-    background: linear-gradient(110deg, #eab308 0%, #facc15 22%, #dc2626 48%, #10b981 74%, #eab308 100%);
-    background-size: 280% 280%;
+    background: linear-gradient(110deg, #047857 0%, #10b981 30%, #34d399 55%, #059669 80%, #047857 100%);
+    background-size: 260% 260%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
     -webkit-text-fill-color: transparent;
-    animation: colorSwim 3.6s ease-in-out infinite;
+    animation: colorSwim 3.4s ease-in-out infinite;
+  }
+  .black-red-swim-text {
+    display: inline-block;
+    background: linear-gradient(105deg, #09090b 0%, #09090b 32%, #dc2626 48%, #ef4444 54%, #991b1b 60%, #09090b 76%, #09090b 100%);
+    background-size: 260% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: colorSwim 3.8s ease-in-out infinite;
   }
   .between-h1 {
     margin: 0;
@@ -371,7 +382,7 @@
   .between-body {
     margin: 0;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.45;
   }
 
@@ -853,10 +864,10 @@
     <img src="./images/waiterphoto/waiter.jpg?v=69" alt="MEAT &amp; CHEESE Waiter" class="waiter-static-img" onerror="if(!this.dataset.wf){this.dataset.wf='1';this.src='./images/waiter.jpg?v=69';}else{this.remove();}">
     <p class="waiter-caption">try our delicious foods</p>
     <div class="between-promo-copy">
-      <h2 class="between-h1 gold-swim-text">MEAT &amp; CHEESE</h2>
-      <h3 class="between-h2 gold-swim-text">BIG TASTE. BIGGER CRAVINGS.</h3>
-      <p class="between-body gold-swim-text">Freshly Loaded. Perfectly Crafted. Unforgettable Every Bite.</p>
-      <h3 class="between-h2 gold-swim-text">MORE THAN FOOD — IT'S A FLAVOR EXPERIENCE.</h3>
+      <h2 class="between-h1 green-swim-text">MEAT &amp; CHEESE</h2>
+      <h3 class="between-h2 green-swim-text">BIG TASTE. BIGGER CRAVINGS.</h3>
+      <p class="between-body black-red-swim-text">Freshly Loaded. Perfectly Crafted. Unforgettable Every Bite.</p>
+      <h3 class="between-h2 green-swim-text">MORE THAN FOOD — IT'S A FLAVOR EXPERIENCE.</h3>
     </div>
   </div>
 </div>
@@ -1306,7 +1317,7 @@
 (function () {
   "use strict";
 
-  var ASSET_VER = "?v=72";
+  var ASSET_VER = "?v=73";
   var DELIVERY_FEE = 150;
   var CART_STORAGE_KEY = "meat_cheese_cart_v1";
   var ORDERS_STORAGE_KEY = "meat_cheese_orders_v1";
