@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MEAT &amp; CHEESE — Order freshly crafted burgers, wood-fired hot pizza in tray, wraps, fries, and loaded platters for delivery.">
 <title>MEAT &amp; CHEESE — Meat, Cheese &amp; Hot Pizza in Tray</title>
 <link rel="preload" as="image" href="./images/9.jpg?v=78">
 <link rel="preload" as="image" href="./images/1.jpg?v=78">
@@ -866,7 +867,7 @@
   <div class="popup-alert-mail" id="popup-alert-mail"></div>
 </div>
 
-<div class="page-landing" id="top">
+<main class="page-landing" id="top">
 
 <section id="gravity-stage">
   <div class="stage-sticky">
@@ -1109,6 +1110,8 @@
     </div>
   </div>
 </section>
+
+</main>
 
 </div>
 
@@ -1950,14 +1953,19 @@
   var pizzaPctReadout = document.getElementById("pizza-pct-readout");
   var pizzaMeterFill = document.getElementById("pizza-meter-fill");
 
+  var cachedStageSpan = 0, cachedPizzaSpan = 0, cachedWinH = 0;
+  function refreshStageSpans() {
+    cachedWinH = window.innerHeight || 1;
+    cachedStageSpan = Math.max(0, stage.offsetHeight - cachedWinH);
+    cachedPizzaSpan = Math.max(0, pizzaStage.offsetHeight - cachedWinH);
+  }
   function readScroll() {
+    if (!cachedWinH) refreshStageSpans();
     var rect = stage.getBoundingClientRect();
-    var span = stage.offsetHeight - window.innerHeight;
-    targetP = span > 0 ? clamp(-rect.top / span, 0, 1) : 0;
+    targetP = cachedStageSpan > 0 ? clamp(-rect.top / cachedStageSpan, 0, 1) : 0;
 
     var prect = pizzaStage.getBoundingClientRect();
-    var pspan = pizzaStage.offsetHeight - window.innerHeight;
-    targetPizzaP = pspan > 0 ? clamp(-prect.top / pspan, 0, 1) : 0;
+    targetPizzaP = cachedPizzaSpan > 0 ? clamp(-prect.top / cachedPizzaSpan, 0, 1) : 0;
   }
 
   function setChapter(i) {
@@ -2236,7 +2244,9 @@
     resizeRafPending = true;
     requestAnimationFrame(function () {
       resizeRafPending = false;
-      sizeCanvases();
+      if (navDrawerPanel) navDrawerPanel.inert = true;
+  if (drawer) drawer.inert = true;
+  sizeCanvases();
       readScroll();
     });
   }
@@ -2321,6 +2331,7 @@
     if (!navDrawerPanel || !navMenuToggle) return;
     navDrawerPanel.classList.toggle("open", isOpen);
     navDrawerPanel.setAttribute("aria-hidden", String(!isOpen));
+    navDrawerPanel.inert = !isOpen;
     navMenuToggle.setAttribute("aria-expanded", String(isOpen));
     if (navDrawerBackdrop) {
       navDrawerBackdrop.classList.toggle("open", isOpen);
@@ -3154,11 +3165,13 @@
     overlay.classList.add("open");
     drawer.classList.add("open");
     drawer.setAttribute("aria-hidden", "false");
+    drawer.inert = false;
   }
   function closeCart() {
     overlay.classList.remove("open");
     drawer.classList.remove("open");
     drawer.setAttribute("aria-hidden", "true");
+    drawer.inert = true;
   }
 
   function updateCartUI() {
