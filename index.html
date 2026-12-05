@@ -1165,15 +1165,15 @@
 
     <div id="admin-gate-box">
       <div class="receipt-box">
-        <strong>Authorized Staff Only:</strong> Apne server-verified admin credentials enter karein.
+        <strong>Authorized Staff Only:</strong> Enter server-verified admin email and passcode.
       </div>
       <div class="field-group">
         <label for="admin-email-input">Admin Email</label>
-        <input class="field-input" id="admin-email-input" type="email" autocomplete="username" placeholder="Enter admin email">
+        <input class="field-input" id="admin-email-input" type="email" autocomplete="username" placeholder="Admin email">
       </div>
       <div class="field-group">
         <label for="admin-pass-input">Admin Passcode</label>
-        <input class="field-input" id="admin-pass-input" type="password" autocomplete="current-password" placeholder="Enter admin passcode">
+        <input class="field-input" id="admin-pass-input" type="password" autocomplete="current-password" placeholder="Admin passcode">
       </div>
       <button class="btn btn-gold size-cancel" id="admin-login-btn" type="button">Sign In to Admin</button>
     </div>
@@ -1255,7 +1255,7 @@
     <div class="size-modal-head">
       <div>
         <h3 id="orders-history-title">Recent Orders</h3>
-        <p>Your placed delivery orders on this device.</p>
+        <p>Your server-confirmed recent delivery orders.</p>
       </div>
       <button class="cart-close" id="orders-history-close" type="button" aria-label="Close recent orders">&times;</button>
     </div>
@@ -2932,10 +2932,10 @@
     if (navOrdersCount) navOrdersCount.textContent = String(orderHistory.length);
   }
 
-  function openOrdersHistoryModal() {
-    if (!ordersOverlay || !ordersHistoryList) return;
+  function renderOrdersHistoryList() {
+    if (!ordersHistoryList) return;
     if (orderHistory.length === 0) {
-      ordersHistoryList.innerHTML = '<div class="cart-empty">No recent orders yet.<br>Place a delivery order from the cart to see it here.</div>';
+      ordersHistoryList.innerHTML = '<div class="cart-empty">No server-confirmed orders yet.<br>Place a delivery order from the cart to see it here.</div>';
     } else {
       ordersHistoryList.innerHTML = orderHistory.map(function (ord) {
         var summaryText = ord.items.map(function (it) { return it.qty + "x " + it.name; }).join(", ");
@@ -2949,8 +2949,39 @@
         );
       }).join("");
     }
+  }
+
+  function syncOrdersFromServer() {
+    return fetch("/api/orders/recent", {
+      method: "GET",
+      credentials: "same-origin"
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error("Server orders unavailable");
+        return res.json();
+      })
+      .then(function (data) {
+        if (data && Array.isArray(data.orders)) {
+          orderHistory = data.orders;
+          saveOrders();
+          updateOrdersBadge();
+          renderOrdersHistoryList();
+          if (adminUnlocked) renderAdminDashboard();
+          return true;
+        }
+        return false;
+      })
+      .catch(function () {
+        return false;
+      });
+  }
+
+  function openOrdersHistoryModal() {
+    if (!ordersOverlay || !ordersHistoryList) return;
+    renderOrdersHistoryList();
     ordersOverlay.classList.add("open");
     ordersOverlay.setAttribute("aria-hidden", "false");
+    syncOrdersFromServer();
   }
 
   function closeOrdersHistoryModal() {
