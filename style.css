@@ -1,0 +1,260 @@
+/* =========================================
+   BURGER BURST — VISIBLE STUDIO BACKGROUND
+========================================= */
+
+:root {
+  --bg-dynamic: #fff3df;
+  --glow-dynamic: rgba(245, 158, 11, 0.22);
+}
+
+html {
+  background: #fff3df;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      ellipse at 75% 35%,
+      rgba(255, 190, 105, 0.26),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 15% 75%,
+      rgba(205, 91, 52, 0.12),
+      transparent 42%
+    ),
+    linear-gradient(
+      135deg,
+      #fff8ed 0%,
+      #f7e5ce 48%,
+      #fff4e5 100%
+    );
+  color: #27180f;
+}
+
+/* Main burger hero background */
+#gravity-stage.studio-backdrop,
+#gravity-stage-section.studio-backdrop {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(
+      ellipse at 72% 45%,
+      var(--glow-dynamic),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 80% 80%,
+      rgba(255, 255, 255, 0.72),
+      transparent 52%
+    ),
+    linear-gradient(
+      125deg,
+      var(--bg-dynamic),
+      #fff8ed
+    );
+}
+
+/* Ambient studio lighting */
+#gravity-stage.studio-backdrop::before,
+#gravity-stage-section.studio-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 72% 35%,
+      rgba(255, 255, 255, 0.85),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 25% 90%,
+      rgba(201, 107, 55, 0.10),
+      transparent 40%
+    );
+}
+
+/* Fine studio texture */
+#gravity-stage.studio-backdrop::after,
+#gravity-stage-section.studio-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image:
+    radial-gradient(#9d704b 0.6px, transparent 0.6px);
+  background-size: 7px 7px;
+}
+
+/* Keep content above background */
+#gravity-stage > div,
+#gravity-stage-section > div {
+  position: relative;
+  z-index: 1;
+}
+
+/* Transparent burger canvas */
+#hero-canvas,
+#hero-burger-canvas {
+  display: block;
+  position: relative;
+  z-index: 2;
+  background: transparent;
+}
+
+/* Studio floor shadow */
+.studio-contact-shadow {
+  background: radial-gradient(
+    ellipse,
+    rgba(65, 35, 18, 0.30),
+    rgba(65, 35, 18, 0.08) 48%,
+    transparent 72%
+  );
+  filter: blur(12px);
+  transform: translateZ(0);
+}
+
+/* Menu area */
+#menu,
+#menu-section {
+  position: relative;
+  z-index: 4;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(255, 198, 126, 0.18),
+      transparent 55%
+    ),
+    linear-gradient(180deg, #fff7ec, #f3e4d3);
+}
+/* ============================================================
+   SWIMMING COLOR TEXT & HEADER ANIMATIONS
+   ============================================================ */
+@keyframes colorSwim {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes headerFloatIn {
+  0%   { opacity: 0; transform: translateY(-10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Top Navigation Header Animation */
+.site-nav {
+  animation: headerFloatIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.brand,
+.brand span {
+  background: linear-gradient(
+    110deg,
+    #2b160c 0%,
+    #c2511f 25%,
+    #d4a017 50%,
+    #e8743c 75%,
+    #2b160c 100%
+  );
+  background-size: 260% 260%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  animation: colorSwim 5s ease-in-out infinite;
+}
+
+.nav-links a {
+  position: relative;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--terracotta), var(--gold), var(--terracotta-deep));
+  background-size: 200% 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s ease;
+  animation: colorSwim 4s linear infinite;
+}
+.nav-links a:hover::after {
+  transform: scaleX(1);
+}
+
+/* Main & Big Headings — Swimming Color Effect */
+.headline,
+.headline .accent,
+.headline .accent-gold,
+.menu-head h2,
+.cart-head h2 {
+  background: linear-gradient(
+    120deg,
+    #2b160c 0%,
+    #c2511f 22%,
+    #e8743c 42%,
+    #d4a017 62%,
+    #9a3412 82%,
+    #2b160c 100%
+  );
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  animation: colorSwim 6s ease-in-out infinite;
+}
+
+/* Accent words thora aur bright gold-flame swim karein */
+.headline .accent,
+.headline .accent-gold {
+  background-image: linear-gradient(
+    120deg,
+    #c2511f 0%,
+    #f59e0b 30%,
+    #e8743c 60%,
+    #b8860b 85%,
+    #c2511f 100%
+  );
+  background-size: 280% 280%;
+  animation: colorSwim 4.5s ease-in-out infinite;
+}
+
+/* Sub-kickers & Card Titles ko bhi subtle color flow dein */
+.kicker,
+.card-row h3 {
+  background: linear-gradient(90deg, #2b160c, #c2511f, #b8860b, #2b160c);
+  background-size: 250% 250%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  animation: colorSwim 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav,
+  .brand,
+  .brand span,
+  .headline,
+  .headline .accent,
+  .headline .accent-gold,
+  .menu-head h2,
+  .cart-head h2,
+  .kicker,
+  .card-row h3 {
+    animation: none !important;
+  }
+}
