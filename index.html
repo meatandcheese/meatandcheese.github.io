@@ -862,7 +862,32 @@
       <article class="card" data-category="pizza" data-item-name="Hot Cheese Pizza" data-price="2999">
         <div class="card-art">
           <span class="badge">Wood-Fired</span>
-          <img class="menu-photo" src="./2.jpg" alt="Hot Cheese Pizza" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+          <img class="menu-photo" src="./2.jpg" alt="Hot Cheese Pizza" onload="this.parentElement.classList.add('has-photo')" onerror="(function(el){
+    var list = el.getAttribute('data-fallbacks');
+    if (!list) {
+      var src = (el.getAttribute('src') || '').split('?')[0];
+      var base = src.replace(/^\.\/images\/(menu\/|pizza-parts\/|waiterphoto\/)?/, '').replace(/^\.\//, '');
+      var arr = [
+        './' + base,
+        './images/' + base,
+        './images/menu/' + base,
+        './' + base.replace(/_/g, '-'),
+        './images/menu/' + base.replace(/_/g, '-'),
+        './' + base.replace(/-/g, '_')
+      ].filter(function(u){ return u && u !== src; });
+      list = JSON.stringify(arr);
+      el.setAttribute('data-fallbacks', list);
+    }
+    var arr2 = [];
+    try { arr2 = JSON.parse(list); } catch(e) {}
+    if (arr2.length > 0) {
+      var next = arr2.shift();
+      el.setAttribute('data-fallbacks', JSON.stringify(arr2));
+      el.src = next + '?v=68';
+    } else {
+      el.remove();
+    }
+  })(this)">
           <canvas class="mini-canvas" data-variant="pizza"></canvas>
         </div>
         <div class="card-row">
@@ -879,7 +904,32 @@
       <article class="card" data-category="burgers" data-item-name="Crunchy Zinger Burger" data-price="1499">
         <div class="card-art">
           <span class="badge gold">Crispy Crunch</span>
-          <img class="menu-photo" src="./images/menu/imagesmenu-zinger.jpg" alt="Crunchy Zinger Burger" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+          <img class="menu-photo" src="./images/menu/imagesmenu-zinger.jpg" alt="Crunchy Zinger Burger" onload="this.parentElement.classList.add('has-photo')" onerror="(function(el){
+    var list = el.getAttribute('data-fallbacks');
+    if (!list) {
+      var src = (el.getAttribute('src') || '').split('?')[0];
+      var base = src.replace(/^\.\/images\/(menu\/|pizza-parts\/|waiterphoto\/)?/, '').replace(/^\.\//, '');
+      var arr = [
+        './' + base,
+        './images/' + base,
+        './images/menu/' + base,
+        './' + base.replace(/_/g, '-'),
+        './images/menu/' + base.replace(/_/g, '-'),
+        './' + base.replace(/-/g, '_')
+      ].filter(function(u){ return u && u !== src; });
+      list = JSON.stringify(arr);
+      el.setAttribute('data-fallbacks', list);
+    }
+    var arr2 = [];
+    try { arr2 = JSON.parse(list); } catch(e) {}
+    if (arr2.length > 0) {
+      var next = arr2.shift();
+      el.setAttribute('data-fallbacks', JSON.stringify(arr2));
+      el.src = next + '?v=68';
+    } else {
+      el.remove();
+    }
+  })(this)">
           <canvas class="mini-canvas" data-variant="zinger"></canvas>
         </div>
         <div class="card-row">
@@ -896,7 +946,32 @@
       <article class="card" data-category="burgers" data-item-name="Crispy Fish Burger" data-price="1599">
         <div class="card-art">
           <span class="badge green">Ocean Catch</span>
-          <img class="menu-photo" src="./Crispy_fish_burger.jpg" alt="Crispy Fish Burger" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+          <img class="menu-photo" src="./Crispy_fish_burger.jpg" alt="Crispy Fish Burger" onload="this.parentElement.classList.add('has-photo')" onerror="(function(el){
+    var list = el.getAttribute('data-fallbacks');
+    if (!list) {
+      var src = (el.getAttribute('src') || '').split('?')[0];
+      var base = src.replace(/^\.\/images\/(menu\/|pizza-parts\/|waiterphoto\/)?/, '').replace(/^\.\//, '');
+      var arr = [
+        './' + base,
+        './images/' + base,
+        './images/menu/' + base,
+        './' + base.replace(/_/g, '-'),
+        './images/menu/' + base.replace(/_/g, '-'),
+        './' + base.replace(/-/g, '_')
+      ].filter(function(u){ return u && u !== src; });
+      list = JSON.stringify(arr);
+      el.setAttribute('data-fallbacks', list);
+    }
+    var arr2 = [];
+    try { arr2 = JSON.parse(list); } catch(e) {}
+    if (arr2.length > 0) {
+      var next = arr2.shift();
+      el.setAttribute('data-fallbacks', JSON.stringify(arr2));
+      el.src = next + '?v=68';
+    } else {
+      el.remove();
+    }
+  })(this)">
           <canvas class="mini-canvas" data-variant="single"></canvas>
         </div>
         <div class="card-row">
@@ -913,7 +988,32 @@
       <article class="card" data-category="loaded" data-item-name="Loaded Chicken Nuggets" data-price="1299">
         <div class="card-art">
           <span class="badge">Loaded Box</span>
-          <img class="menu-photo" src="./images/menu/Loaded_chicken_nuggets.jpg" alt="Loaded Chicken Nuggets" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+          <img class="menu-photo" src="./images/menu/Loaded_chicken_nuggets.jpg" alt="Loaded Chicken Nuggets" onload="this.parentElement.classList.add('has-photo')" onerror="(function(el){
+    var list = el.getAttribute('data-fallbacks');
+    if (!list) {
+      var src = (el.getAttribute('src') || '').split('?')[0];
+      var base = src.replace(/^\.\/images\/(menu\/|pizza-parts\/|waiterphoto\/)?/, '').replace(/^\.\//, '');
+      var arr = [
+        './' + base,
+        './images/' + base,
+        './images/menu/' + base,
+        './' + base.replace(/_/g, '-'),
+        './images/menu/' + base.replace(/_/g, '-'),
+        './' + base.replace(/-/g, '_')
+      ].filter(function(u){ return u && u !== src; });
+      list = JSON.stringify(arr);
+      el.setAttribute('data-fallbacks', list);
+    }
+    var arr2 = [];
+    try { arr2 = JSON.parse(list); } catch(e) {}
+    if (arr2.length > 0) {
+      var next = arr2.shift();
+      el.setAttribute('data-fallbacks', JSON.stringify(arr2));
+      el.src = next + '?v=68';
+    } else {
+      el.remove();
+    }
+  })(this)">
           <canvas class="mini-canvas" data-variant="double"></canvas>
         </div>
         <div class="card-row">
@@ -930,7 +1030,32 @@
       <article class="card" data-category="loaded" data-item-name="Loaded Crispy Chicken Strips" data-price="1449">
         <div class="card-art">
           <span class="badge gold">Extra Crispy</span>
-          <img class="menu-photo" src="./images/menu/Loaded_crispy_chicken_strips.jpg" alt="Loaded Crispy Chicken Strips" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+          <img class="menu-photo" src="./images/menu/Loaded_crispy_chicken_strips.jpg" alt="Loaded Crispy Chicken Strips" onload="this.parentElement.classList.add('has-photo')" onerror="(function(el){
+    var list = el.getAttribute('data-fallbacks');
+    if (!list) {
+      var src = (el.getAttribute('src') || '').split('?')[0];
+      var base = src.replace(/^\.\/images\/(menu\/|pizza-parts\/|waiterphoto\/)?/, '').replace(/^\.\//, '');
+      var arr = [
+        './' + base,
+        './images/' + base,
+        './images/menu/' + base,
+        './' + base.replace(/_/g, '-'),
+        './images/menu/' + base.replace(/_/g, '-'),
+        './' + base.replace(/-/g, '_')
+      ].filter(function(u){ return u && u !== src; });
+      list = JSON.stringify(arr);
+      el.setAttribute('data-fallbacks', list);
+    }
+    var arr2 = [];
+    try { arr2 = JSON.parse(list); } catch(e) {}
+    if (arr2.length > 0) {
+      var next = arr2.shift();
+      el.setAttribute('data-fallbacks', JSON.stringify(arr2));
+      el.src = next + '?v=68';
+    } else {
+      el.remove();
+    }
+  })(this)">
           <canvas class="mini-canvas" data-variant="truffle"></canvas>
         </div>
         <div class="card-row">
@@ -947,7 +1072,32 @@
       <article class="card" data-category="burgers" data-item-name="Grilled Chicken Shawarma" data-price="999">
         <div class="card-art">
           <span class="badge green">Street Classic</span>
-          <img class="menu-photo" src="./Grilled_chicken_shawarma.jpg" alt="Grilled Chicken Shawarma" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+          <img class="menu-photo" src="./Grilled_chicken_shawarma.jpg" alt="Grilled Chicken Shawarma" onload="this.parentElement.classList.add('has-photo')" onerror="(function(el){
+    var list = el.getAttribute('data-fallbacks');
+    if (!list) {
+      var src = (el.getAttribute('src') || '').split('?')[0];
+      var base = src.replace(/^\.\/images\/(menu\/|pizza-parts\/|waiterphoto\/)?/, '').replace(/^\.\//, '');
+      var arr = [
+        './' + base,
+        './images/' + base,
+        './images/menu/' + base,
+        './' + base.replace(/_/g, '-'),
+        './images/menu/' + base.replace(/_/g, '-'),
+        './' + base.replace(/-/g, '_')
+      ].filter(function(u){ return u && u !== src; });
+      list = JSON.stringify(arr);
+      el.setAttribute('data-fallbacks', list);
+    }
+    var arr2 = [];
+    try { arr2 = JSON.parse(list); } catch(e) {}
+    if (arr2.length > 0) {
+      var next = arr2.shift();
+      el.setAttribute('data-fallbacks', JSON.stringify(arr2));
+      el.src = next + '?v=68';
+    } else {
+      el.remove();
+    }
+  })(this)">
           <canvas class="mini-canvas" data-variant="single"></canvas>
         </div>
         <div class="card-row">
@@ -964,7 +1114,32 @@
       <article class="card" data-category="loaded" data-item-name="Mozzarella Cheese Sticks" data-price="1149">
         <div class="card-art">
           <span class="badge">Cheese Pull</span>
-          <img class="menu-photo" src="./images/menu/Mozzarella_cheese_sticks.jpg" alt="Mozzarella Cheese Sticks" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+          <img class="menu-photo" src="./images/menu/Mozzarella_cheese_sticks.jpg" alt="Mozzarella Cheese Sticks" onload="this.parentElement.classList.add('has-photo')" onerror="(function(el){
+    var list = el.getAttribute('data-fallbacks');
+    if (!list) {
+      var src = (el.getAttribute('src') || '').split('?')[0];
+      var base = src.replace(/^\.\/images\/(menu\/|pizza-parts\/|waiterphoto\/)?/, '').replace(/^\.\//, '');
+      var arr = [
+        './' + base,
+        './images/' + base,
+        './images/menu/' + base,
+        './' + base.replace(/_/g, '-'),
+        './images/menu/' + base.replace(/_/g, '-'),
+        './' + base.replace(/-/g, '_')
+      ].filter(function(u){ return u && u !== src; });
+      list = JSON.stringify(arr);
+      el.setAttribute('data-fallbacks', list);
+    }
+    var arr2 = [];
+    try { arr2 = JSON.parse(list); } catch(e) {}
+    if (arr2.length > 0) {
+      var next = arr2.shift();
+      el.setAttribute('data-fallbacks', JSON.stringify(arr2));
+      el.src = next + '?v=68';
+    } else {
+      el.remove();
+    }
+  })(this)">
           <canvas class="mini-canvas" data-variant="truffle"></canvas>
         </div>
         <div class="card-row">
@@ -981,7 +1156,32 @@
       <article class="card" data-category="loaded" data-item-name="Loaded Chicken Wings" data-price="1399">
         <div class="card-art">
           <span class="badge gold">Hot &amp; Glazed</span>
-          <img class="menu-photo" src="./images/menu/Loaded_chicken_wings.jpg" alt="Loaded Chicken Wings" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+          <img class="menu-photo" src="./images/menu/Loaded_chicken_wings.jpg" alt="Loaded Chicken Wings" onload="this.parentElement.classList.add('has-photo')" onerror="(function(el){
+    var list = el.getAttribute('data-fallbacks');
+    if (!list) {
+      var src = (el.getAttribute('src') || '').split('?')[0];
+      var base = src.replace(/^\.\/images\/(menu\/|pizza-parts\/|waiterphoto\/)?/, '').replace(/^\.\//, '');
+      var arr = [
+        './' + base,
+        './images/' + base,
+        './images/menu/' + base,
+        './' + base.replace(/_/g, '-'),
+        './images/menu/' + base.replace(/_/g, '-'),
+        './' + base.replace(/-/g, '_')
+      ].filter(function(u){ return u && u !== src; });
+      list = JSON.stringify(arr);
+      el.setAttribute('data-fallbacks', list);
+    }
+    var arr2 = [];
+    try { arr2 = JSON.parse(list); } catch(e) {}
+    if (arr2.length > 0) {
+      var next = arr2.shift();
+      el.setAttribute('data-fallbacks', JSON.stringify(arr2));
+      el.src = next + '?v=68';
+    } else {
+      el.remove();
+    }
+  })(this)">
           <canvas class="mini-canvas" data-variant="double"></canvas>
         </div>
         <div class="card-row">
@@ -1015,7 +1215,32 @@
       <article class="card" data-category="loaded" data-item-name="Overloading Creamy Chicken Pasta" data-price="1699">
         <div class="card-art">
           <span class="badge">Creamy Bake</span>
-          <img class="menu-photo" src="./images/menu/Overloading_creamy_chickenpasta.jpg" alt="Overloading Creamy Chicken Pasta" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+          <img class="menu-photo" src="./images/menu/Overloading_creamy_chickenpasta.jpg" alt="Overloading Creamy Chicken Pasta" onload="this.parentElement.classList.add('has-photo')" onerror="(function(el){
+    var list = el.getAttribute('data-fallbacks');
+    if (!list) {
+      var src = (el.getAttribute('src') || '').split('?')[0];
+      var base = src.replace(/^\.\/images\/(menu\/|pizza-parts\/|waiterphoto\/)?/, '').replace(/^\.\//, '');
+      var arr = [
+        './' + base,
+        './images/' + base,
+        './images/menu/' + base,
+        './' + base.replace(/_/g, '-'),
+        './images/menu/' + base.replace(/_/g, '-'),
+        './' + base.replace(/-/g, '_')
+      ].filter(function(u){ return u && u !== src; });
+      list = JSON.stringify(arr);
+      el.setAttribute('data-fallbacks', list);
+    }
+    var arr2 = [];
+    try { arr2 = JSON.parse(list); } catch(e) {}
+    if (arr2.length > 0) {
+      var next = arr2.shift();
+      el.setAttribute('data-fallbacks', JSON.stringify(arr2));
+      el.src = next + '?v=68';
+    } else {
+      el.remove();
+    }
+  })(this)">
           <canvas class="mini-canvas" data-variant="pizza"></canvas>
         </div>
         <div class="card-row">
@@ -1579,17 +1804,45 @@
     return c;
   }
 
+  function expandCandidatePaths(rawList) {
+    var out = [];
+    function pushPath(p) {
+      if (!p) return;
+      var clean = p.split("?")[0];
+      if (out.indexOf(clean) === -1) out.push(clean);
+      var base = clean.replace(/^\.\/images\/(menu\/|pizza-parts\/|waiterphoto\/)?/, "").replace(/^\.\//, "");
+      var variants = [
+        "./" + base,
+        "./images/" + base,
+        "./images/menu/" + base,
+        "./images/pizza-parts/" + base,
+        "./images/waiterphoto/" + base,
+        "./" + base.replace(/_/g, "-"),
+        "./images/menu/" + base.replace(/_/g, "-"),
+        "./" + base.replace(/-/g, "_")
+      ];
+      for (var i = 0; i < variants.length; i++) {
+        if (out.indexOf(variants[i]) === -1) out.push(variants[i]);
+      }
+    }
+    for (var k = 0; k < rawList.length; k++) {
+      pushPath(rawList[k]);
+    }
+    return out;
+  }
+
   function loadFirstAvailableImage(candidates, onLoaded, onFallback) {
+    var list = expandCandidatePaths(candidates);
     var idx = 0;
     function tryNext() {
-      if (idx >= candidates.length) {
+      if (idx >= list.length) {
         onFallback();
         return;
       }
       var img = new Image();
       img.onload = function () { onLoaded(extractPizzaOrTraySprite(img)); };
       img.onerror = function () { idx++; tryNext(); };
-      img.src = candidates[idx] + ASSET_VER;
+      img.src = list[idx] + ASSET_VER;
     }
     tryNext();
   }
@@ -1604,18 +1857,28 @@
     var keys = Object.keys(PHOTO_SOURCES);
     return Promise.all(keys.map(function (key) {
       return new Promise(function (resolve) {
-        var img = new Image();
-        img.onload = function () {
-          sprites[key] = extractSprite(img, key === "topBun" || key === "bottomBun");
-          resolve();
-        };
-        img.onerror = function () {
-          var fb = document.createElement("canvas"); fb.width = 260; fb.height = 90;
-          var c = fb.getContext("2d"); c.fillStyle = "#e9d6bd"; c.fillRect(0, 0, 260, 90);
-          c.fillStyle = "#7e3a18"; c.font = "bold 15px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
-          c.fillText(key, 130, 45); sprites[key] = fb; resolve();
-        };
-        img.src = PHOTO_SOURCES[key];
+        var tries = expandCandidatePaths([PHOTO_SOURCES[key]]);
+        var tIdx = 0;
+        function attempt() {
+          if (tIdx >= tries.length) {
+            var fb = document.createElement("canvas"); fb.width = 260; fb.height = 90;
+            var c = fb.getContext("2d"); c.fillStyle = "#e9d6bd"; c.fillRect(0, 0, 260, 90);
+            c.fillStyle = "#7e3a18"; c.font = "bold 15px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+            c.fillText(key, 130, 45); sprites[key] = fb; resolve();
+            return;
+          }
+          var img = new Image();
+          img.onload = function () {
+            sprites[key] = extractSprite(img, key === "topBun" || key === "bottomBun");
+            resolve();
+          };
+          img.onerror = function () {
+            tIdx++;
+            attempt();
+          };
+          img.src = tries[tIdx] + ASSET_VER;
+        }
+        attempt();
       });
     })).then(function () { spritesReady = true; renderMinis(); });
   }
