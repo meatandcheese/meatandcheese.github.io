@@ -75,7 +75,6 @@
     color: transparent; -webkit-text-fill-color: transparent;
   }
 
-  /* Unified Menu Controls (Mobile + Web) */
   .nav-controls {
     display: flex; align-items: center; gap: 8px; flex-shrink: 0;
   }
@@ -125,7 +124,6 @@
   .nav-menu-btn[aria-expanded="true"] .hamburger-bars::before { top: 0; transform: rotate(45deg); }
   .nav-menu-btn[aria-expanded="true"] .hamburger-bars::after { top: 0; transform: rotate(-45deg); }
 
-  /* Dropdown / Drawer Menu for both Mobile & Web */
   .nav-drawer-backdrop {
     position: fixed; inset: 0; z-index: 115;
     background: rgba(28, 14, 7, 0.36);
@@ -200,7 +198,6 @@
     height: 1px; background: var(--line); margin: 8px 0;
   }
 
-  /* Popup Notification Banner */
   .popup-alert {
     position: fixed; top: 68px; right: 20px; z-index: 260;
     width: min(370px, calc(100vw - 32px));
@@ -228,7 +225,6 @@
     padding: 76px clamp(16px, 4vw, 64px) 32px;
   }
 
-  /* Keep hero text, separation badge, CTA buttons, and progress bar hidden while burger stage remains clean & centered */
   #gravity-stage .stage-copy,
   #gravity-stage .status-pill,
   #gravity-stage .chapter,
@@ -792,7 +788,6 @@
   </div>
 </aside>
 
-<!-- Live Popup Notification + Screen-Off Auto-Email Alert Banner -->
 <div class="popup-alert" id="popup-alert-box" role="alert" aria-live="assertive">
   <div class="popup-alert-head">
     <span class="popup-alert-tag" id="popup-alert-tag">Live Popup Alert</span>
@@ -867,7 +862,7 @@
       <article class="card" data-category="pizza" data-item-name="Hot Cheese Pizza" data-price="2999">
         <div class="card-art">
           <span class="badge">Wood-Fired</span>
-          <img class="menu-photo" src="./images/menu/imagesmenu-pizza.jpg" alt="Hot Cheese Pizza" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+          <img class="menu-photo" src="./2.jpg" alt="Hot Cheese Pizza" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
           <canvas class="mini-canvas" data-variant="pizza"></canvas>
         </div>
         <div class="card-row">
@@ -901,7 +896,7 @@
       <article class="card" data-category="burgers" data-item-name="Crispy Fish Burger" data-price="1599">
         <div class="card-art">
           <span class="badge green">Ocean Catch</span>
-          <img class="menu-photo" src="./images/menu/Crispy_fish_burger.jpg" alt="Crispy Fish Burger" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+          <img class="menu-photo" src="./Crispy_fish_burger.jpg" alt="Crispy Fish Burger" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
           <canvas class="mini-canvas" data-variant="single"></canvas>
         </div>
         <div class="card-row">
@@ -952,7 +947,7 @@
       <article class="card" data-category="burgers" data-item-name="Grilled Chicken Shawarma" data-price="999">
         <div class="card-art">
           <span class="badge green">Street Classic</span>
-          <img class="menu-photo" src="./images/menu/Grilled_chicken_shawarma.jpg" alt="Grilled Chicken Shawarma" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+          <img class="menu-photo" src="./Grilled_chicken_shawarma.jpg" alt="Grilled Chicken Shawarma" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
           <canvas class="mini-canvas" data-variant="single"></canvas>
         </div>
         <div class="card-row">
@@ -1003,7 +998,7 @@
       <article class="card" data-category="loaded" data-item-name="Loaded Cheese Fries" data-price="1099">
         <div class="card-art">
           <span class="badge green">Cheesy Favorite</span>
-          <img class="menu-photo" src="./images/menu/Loaded_cheese_fries.jpg" alt="Loaded Cheese Fries" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+          <!-- image removed: Loaded Cheese Fries -->
           <canvas class="mini-canvas" data-variant="zinger"></canvas>
         </div>
         <div class="card-row">
@@ -1043,7 +1038,6 @@
 
 </div>
 
-<!-- User Login & Create Account Modal -->
 <div class="size-modal-overlay" id="login-modal-overlay" aria-hidden="true">
   <div class="size-modal" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
     <div class="size-modal-head">
@@ -1085,7 +1079,6 @@
   </div>
 </div>
 
-<!-- Admin Panel Modal -->
 <div class="size-modal-overlay" id="admin-modal-overlay" aria-hidden="true">
   <div class="size-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
     <div class="size-modal-head">
@@ -1141,7 +1134,6 @@
   </div>
 </div>
 
-<!-- Pizza Size Selection Modal -->
 <div class="size-modal-overlay" id="pizza-size-overlay" aria-hidden="true">
   <div class="size-modal" role="dialog" aria-modal="true" aria-labelledby="pizza-size-title">
     <div class="size-modal-head">
@@ -1153,15 +1145,15 @@
     </div>
     <div class="size-options">
       <button class="size-choice" type="button" data-size="Small" data-price="1909">
-        <span><span class="sz-label">Small</span><span class="sz-sub">6" Personal • 4 Slices</span></span>
+        <span><span class="sz-label">Small</span><span class="sz-sub">6" Personal &bull; 4 Slices</span></span>
         <span class="sz-price">PKR 1,909</span>
       </button>
       <button class="size-choice" type="button" data-size="Medium" data-price="2999">
-        <span><span class="sz-label">Medium</span><span class="sz-sub">9" Regular • 6 Slices</span></span>
+        <span><span class="sz-label">Medium</span><span class="sz-sub">9" Regular &bull; 6 Slices</span></span>
         <span class="sz-price">PKR 2,999</span>
       </button>
       <button class="size-choice" type="button" data-size="Large" data-price="3999">
-        <span><span class="sz-label">Large</span><span class="sz-sub">12" Family • 8 Slices</span></span>
+        <span><span class="sz-label">Large</span><span class="sz-sub">12" Family &bull; 8 Slices</span></span>
         <span class="sz-price">PKR 3,999</span>
       </button>
     </div>
@@ -1169,7 +1161,6 @@
   </div>
 </div>
 
-<!-- Order Confirmation Receipt Modal -->
 <div class="size-modal-overlay" id="receipt-modal-overlay" aria-hidden="true">
   <div class="size-modal" role="dialog" aria-modal="true" aria-labelledby="receipt-modal-title">
     <div class="size-modal-head">
@@ -1185,7 +1176,6 @@
   </div>
 </div>
 
-<!-- Recent Orders Modal -->
 <div class="size-modal-overlay" id="orders-history-overlay" aria-hidden="true">
   <div class="size-modal" role="dialog" aria-modal="true" aria-labelledby="orders-history-title">
     <div class="size-modal-head">
@@ -1294,28 +1284,28 @@
   }
 
   var PHOTO_SOURCES = {
-    topBun:    "./images/9.jpg" + ASSET_VER,
-    lettuce:   "./images/8.jpg" + ASSET_VER,
-    tomato:    "./images/7.jpg" + ASSET_VER,
-    cheddar:   "./images/6.jpg" + ASSET_VER,
-    patty:     "./images/5.jpg" + ASSET_VER,
-    mayo:      "./images/4.jpg" + ASSET_VER,
-    ketchup:   "./images/3.jpg" + ASSET_VER,
-    pickles:   "./images/2.jpg" + ASSET_VER,
-    bottomBun: "./images/1.jpg" + ASSET_VER
+    topBun:    "./9.jpg" + ASSET_VER,
+    lettuce:   "./8.jpg" + ASSET_VER,
+    tomato:    "./7.jpg" + ASSET_VER,
+    cheddar:   "./6.jpg" + ASSET_VER,
+    patty:     "./5.jpg" + ASSET_VER,
+    mayo:      "./4.jpg" + ASSET_VER,
+    ketchup:   "./3.jpg" + ASSET_VER,
+    pickles:   "./2.jpg" + ASSET_VER,
+    bottomBun: "./1.jpg" + ASSET_VER
   };
 
   var TRAY_CANDIDATES = [
-    "./images/pizza-parts/1.jpg",
-    "./images/1.jpg"
+    "./1.jpg",
+    "./images/pizza-parts/1.jpg"
   ];
   var FULL_PIZZA_CANDIDATES = [
-    "./images/pizza-parts/2.jpg",
-    "./images/2.jpg"
+    "./2.jpg",
+    "./images/pizza-parts/2.jpg"
   ];
   var MENU_PIZZA_CANDIDATES = [
-    "./images/menu/imagesmenu-pizza.jpg",
-    "./images/2.jpg"
+    "./2.jpg",
+    "./images/menu/imagesmenu-pizza.jpg"
   ];
   var MENU_ZINGER_CANDIDATES = [
     "./images/menu/imagesmenu-zinger.jpg"
@@ -2036,7 +2026,6 @@
   var activeCategory = "all";
   var searchQuery = "";
 
-  // Single Menu Button + Drawer Controller (Mobile & Web)
   var navMenuToggle = document.getElementById("nav-menu-toggle");
   var navDrawerPanel = document.getElementById("nav-drawer-panel");
   var navDrawerBackdrop = document.getElementById("nav-drawer-backdrop");
@@ -2082,7 +2071,6 @@
     });
   });
 
-  // Popup Notification & Screen-Off Auto-Email Controller
   var popupAlertBox = document.getElementById("popup-alert-box");
   var popupAlertTag = document.getElementById("popup-alert-tag");
   var popupAlertTitle = document.getElementById("popup-alert-title");
@@ -2170,7 +2158,6 @@
     });
   }
 
-  // User Login & Create Account Modal Controls
   var navLogin = document.getElementById("nav-login");
   var navLoginLabel = document.getElementById("nav-login-label");
   var loginOverlay = document.getElementById("login-modal-overlay");
@@ -2345,7 +2332,6 @@
     });
   }
 
-  // Admin Panel Controls (Quick Modal Fallback)
   var adminOverlay = document.getElementById("admin-modal-overlay");
   var adminClose = document.getElementById("admin-modal-close");
   var adminGateBox = document.getElementById("admin-gate-box");
