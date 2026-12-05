@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MEAT &amp; CHEESE — Meat, Cheese &amp; Hot Pizza in Tray</title>
-<link rel="preload" as="image" href="./images/9.jpg?v=75">
-<link rel="preload" as="image" href="./images/1.jpg?v=75">
+<link rel="preload" as="image" href="./images/9.jpg?v=77">
+<link rel="preload" as="image" href="./images/1.jpg?v=77">
 <link rel="stylesheet" href="style.css">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
@@ -1306,15 +1306,15 @@
       </div>
 
       <div class="online-pay-panel" id="online-pay-panel">
-        <div class="pay-note">Select online channel and enter transaction ID (at least 4 characters):</div>
-        <div class="field-group" style="margin-bottom:8px;">
+        <div class="pay-note">Select channel. Payment gateway session &amp; server-side verification are handled securely on checkout (manual transaction IDs are not accepted as proof):</div>
+        <div class="field-group" style="margin-bottom:4px;">
           <select class="field-input" id="online-channel">
-            <option value="JazzCash">JazzCash</option>
-            <option value="EasyPaisa">EasyPaisa</option>
-            <option value="Bank Transfer / Card">Bank Transfer / Card</option>
+            <option value="JazzCash">JazzCash Gateway</option>
+            <option value="EasyPaisa">EasyPaisa Gateway</option>
+            <option value="Card">Card Gateway</option>
           </select>
         </div>
-        <input class="field-input" id="online-ref" type="text" placeholder="Enter Transaction ID">
+        <div class="field-hint" id="gateway-status-hint">Server will verify payment with gateway before confirming order.</div>
       </div>
     </div>
   </div>
@@ -1334,7 +1334,7 @@
 (function () {
   "use strict";
 
-  var ASSET_VER = "?v=75";
+  var ASSET_VER = "?v=77";
   var DELIVERY_FEE = 150;
   var CART_STORAGE_KEY = "meat_cheese_cart_v1";
   var ORDERS_STORAGE_KEY = "meat_cheese_orders_v1";
@@ -2638,7 +2638,7 @@
   function syncAdminGate() {
     if (adminGateBox) adminGateBox.style.display = adminUnlocked ? "none" : "block";
     if (adminDashboardBox) adminDashboardBox.style.display = adminUnlocked ? "block" : "none";
-    if (adminUnlocked) renderAdminDashboard();
+    if (adminUnlocked) { renderAdminDashboard(); loadServerOrdersForAdmin(); }
   }
 
   function closeAdminModal() {
@@ -2718,19 +2718,70 @@
     });
   }
 
+  function loadServerOrdersForAdmin() {
+    if (!adminUnlocked) return;
+    fetch("/api/admin/orders", {
+      method: "GET",
+      credentials: "same-origin"
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error("Unauthorized");
+        return res.json();
+      })
+      .then(function (data) {
+        if (data && Array.isArray(data.orders)) {
+          orderHistory = data.orders;
+          saveOrders();
+          updateOrdersBadge();
+          renderAdminDashboard();
+        }
+      })
+      .catch(function () {});
+  }
+
   if (adminOrdersList) {
     adminOrdersList.addEventListener("change", function (e) {
       var sel = e.target.closest("select[data-admin-order-idx]");
       if (!sel) return;
+      if (!adminUnlocked) {
+        showToast("Admin verification required");
+        return;
+      }
       var idx = parseInt(sel.getAttribute("data-admin-order-idx"), 10);
-      if (!orderHistory[idx]) return;
-      orderHistory[idx].status = sel.value;
-      saveOrders();
-      triggerPopupNotification(
-        "Order #" + orderHistory[idx].code + " — " + sel.value,
-        "Customer " + (orderHistory[idx].name || "Guest") + " ka order status ab '" + sel.value + "' hai.",
-        "Status Update"
-      );
+      var targetOrder = orderHistory[idx];
+      if (!targetOrder) return;
+      var nextStatus = sel.value;
+      var prevStatus = targetOrder.status || "Pending";
+      sel.disabled = true;
+
+      fetch("/api/admin/orders/" + encodeURIComponent(targetOrder.code) + "/status", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ status: nextStatus })
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("Forbidden");
+          return res.json();
+        })
+        .then(function (data) {
+          targetOrder.status = (data && data.status) || nextStatus;
+          saveOrders();
+          renderAdminDashboard();
+          triggerPopupNotification(
+            "Order #" + targetOrder.code + " — " + targetOrder.status,
+            "Customer " + (targetOrder.name || "Guest") + " ka order status ab '" + targetOrder.status + "' hai.",
+            "Status Update"
+          );
+          showToast("Order status updated in database");
+        })
+        .catch(function () {
+          sel.value = prevStatus;
+          showToast("Unauthorized or failed to update order status");
+        })
+        .finally(function () {
+          sel.disabled = false;
+        });
     });
   }
 
@@ -3173,14 +3224,13 @@
       var addressInput = document.getElementById("cust-address");
       var noteInput = document.getElementById("cust-note");
       var onlineChannelEl = document.getElementById("online-channel");
-      var onlineRefInput = document.getElementById("online-ref");
+      var gatewayHintEl = document.getElementById("gateway-status-hint");
 
       var nameVal = nameInput ? nameInput.value.trim() : "";
       var phoneVal = phoneInput ? phoneInput.value.trim() : "";
       var addressVal = addressInput ? addressInput.value.trim() : "";
       var noteVal = noteInput ? noteInput.value.trim() : "";
-      var channelVal = onlineChannelEl ? onlineChannelEl.value : "Online";
-      var refVal = onlineRefInput ? onlineRefInput.value.trim() : "";
+      var channelVal = onlineChannelEl ? onlineChannelEl.value : "JazzCash";
 
       if (!isValidPKPhone(phoneVal)) {
         showToast("Enter valid 11-digit phone (03XX...)");
@@ -3192,50 +3242,151 @@
         if (addressInput) addressInput.focus();
         return;
       }
-      if (selectedPayment === "online" && refVal.length < 4) {
-        showToast("Enter Transaction ID (at least 4 characters)");
-        if (onlineRefInput) onlineRefInput.focus();
-        return;
-      }
 
       var subtotal = 0;
       for (var i = 0; i < cart.length; i++) {
         subtotal += cart[i].qty * cart[i].price;
       }
       var payLabel = selectedPayment === "online"
-        ? "Online Payment (" + channelVal + " • Transaction ID: " + refVal + " • TRC ID: " + refVal + ")"
+        ? "Verified Online Gateway (" + channelVal + ")"
         : "Cash on Delivery";
 
-      var snapshot = {
-        code: "MC-" + String(Math.floor(1000 + Math.random() * 9000)),
-        status: "Pending",
+      checkoutBtn.disabled = true;
+      var origCheckoutText = checkoutBtn.textContent;
+      checkoutBtn.textContent = selectedPayment === "online" ? "Verifying Gateway..." : "Confirming Order...";
+      if (gatewayHintEl && selectedPayment === "online") {
+        gatewayHintEl.textContent = "Initiating " + channelVal + " gateway session & verifying payment on server...";
+      }
+
+      var orderPayload = {
         items: cart.slice(),
         name: nameVal || (currentUser && currentUser.name) || "Guest Customer",
         phone: phoneVal,
         address: addressVal,
         note: noteVal,
-        paymentLabel: payLabel,
-        fee: DELIVERY_FEE,
-        total: subtotal + DELIVERY_FEE
+        paymentMethod: selectedPayment,
+        paymentChannel: selectedPayment === "online" ? channelVal : "Cash on Delivery"
       };
 
-      orderHistory.unshift(snapshot);
-      if (orderHistory.length > 15) orderHistory = orderHistory.slice(0, 15);
-      saveOrders();
-      updateOrdersBadge();
+      function finalizeConfirmedOrder(savedOrder, toastMsg) {
+        if (!savedOrder.paymentLabel) savedOrder.paymentLabel = payLabel;
+        if (typeof savedOrder.fee !== "number") savedOrder.fee = DELIVERY_FEE;
+        if (typeof savedOrder.total !== "number") savedOrder.total = subtotal + DELIVERY_FEE;
 
-      cart = [];
-      if (noteInput) noteInput.value = "";
-      if (onlineRefInput) onlineRefInput.value = "";
-      updateCartUI();
-      closeCart();
-      openReceiptModal(snapshot);
-      triggerPopupNotification(
-        "Order #" + snapshot.code + " Placed (" + formatPKR(snapshot.total) + ")",
-        "Aapka order receive ho gaya hai. Screen off hone par auto-email alert trigger hoga.",
-        "New Order"
-      );
-      showToast("Order placed • " + payLabel);
+        orderHistory.unshift(savedOrder);
+        if (orderHistory.length > 15) orderHistory = orderHistory.slice(0, 15);
+        saveOrders();
+        updateOrdersBadge();
+
+        cart = [];
+        if (noteInput) noteInput.value = "";
+        updateCartUI();
+        closeCart();
+        openReceiptModal(savedOrder);
+        triggerPopupNotification(
+          "Order #" + savedOrder.code + " Confirmed (" + formatPKR(savedOrder.total) + ")",
+          "Payment & order server se verify/confirm ho gaye hain.",
+          "Order Confirmed"
+        );
+        showToast(toastMsg || ("Order confirmed • " + savedOrder.paymentLabel));
+      }
+
+      var submitPromise;
+      if (selectedPayment === "online") {
+        submitPromise = fetch("/api/payments/gateway/initiate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({
+            channel: channelVal,
+            items: orderPayload.items,
+            phone: orderPayload.phone,
+            customerName: orderPayload.name
+          })
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error("Gateway initiation failed");
+            return res.json();
+          })
+          .then(function (initData) {
+            if (!initData || !initData.paymentSessionId) {
+              throw new Error("Missing payment session");
+            }
+            if (initData.checkoutUrl) {
+              window.open(initData.checkoutUrl, "_blank", "noopener,noreferrer");
+            }
+            return fetch("/api/payments/gateway/verify", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              credentials: "same-origin",
+              body: JSON.stringify({
+                paymentSessionId: initData.paymentSessionId,
+                channel: channelVal
+              })
+            });
+          })
+          .then(function (verRes) {
+            if (!verRes.ok) throw new Error("Payment verification failed");
+            return verRes.json();
+          })
+          .then(function (verData) {
+            if (!verData || verData.verified !== true) {
+              throw new Error("Payment not verified by gateway");
+            }
+            return fetch("/api/orders/confirm", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              credentials: "same-origin",
+              body: JSON.stringify(Object.assign({}, orderPayload, {
+                paymentSessionId: verData.paymentSessionId,
+                gatewayReference: verData.gatewayReference || ""
+              }))
+            });
+          })
+          .then(function (ordRes) {
+            if (!ordRes.ok) throw new Error("Server order confirmation failed");
+            return ordRes.json();
+          })
+          .then(function (ordData) {
+            if (!ordData || !ordData.order || ordData.confirmed !== true) {
+              throw new Error("Order not confirmed by server");
+            }
+            return ordData.order;
+          });
+      } else {
+        submitPromise = fetch("/api/orders/confirm", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify(orderPayload)
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error("Order confirmation failed");
+            return res.json();
+          })
+          .then(function (data) {
+            if (!data || !data.order || data.confirmed !== true) {
+              throw new Error("Order not confirmed by server");
+            }
+            return data.order;
+          });
+      }
+
+      submitPromise
+        .then(function (confirmedOrder) {
+          finalizeConfirmedOrder(confirmedOrder);
+        })
+        .catch(function (err) {
+          var errMsg = (err && err.message) ? err.message : "Payment or server confirmation failed";
+          if (gatewayHintEl && selectedPayment === "online") {
+            gatewayHintEl.textContent = errMsg + ". Order confirm nahi hua.";
+          }
+          showToast(errMsg);
+        })
+        .finally(function () {
+          checkoutBtn.disabled = false;
+          checkoutBtn.textContent = origCheckoutText;
+        });
     });
   }
 
