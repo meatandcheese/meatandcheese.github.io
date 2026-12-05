@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /my-panel-88.html
+
+Sitemap: https://meatandcheese.github.io/sitemap.xml
