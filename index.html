@@ -1,10 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MEAT &amp; CHEESE — Meat, Cheese &amp; Hot Pizza in Tray</title>
+<link rel="preload" as="image" href="./images/9.jpg?v=74">
+<link rel="preload" as="image" href="./images/1.jpg?v=74">
 <link rel="stylesheet" href="style.css">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
@@ -44,7 +45,23 @@
     0%   { opacity: 0; transform: translateY(-14px); }
     100% { opacity: 1; transform: translateY(0); }
   }
-  .page-landing { animation: pageLand 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .page-landing { animation: pageLand 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .stage-sticky, .pizza-sticky {
+    will-change: transform;
+    transform: translateZ(0);
+    contain: layout paint;
+  }
+  #hero-canvas, #pizza-canvas {
+    will-change: transform;
+    transform: translateZ(0);
+  }
+  #menu {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 1400px;
+  }
+  .card {
+    contain: layout style paint;
+  }
 
   .site-nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 120;
@@ -919,7 +936,7 @@
       <article class="card" data-category="pizza" data-item-name="Hot Cheese Pizza" data-price="2999">
         <div class="card-art">
           <span class="badge">Wood-Fired</span>
-          <img class="menu-photo" src="./images/menu/imagesmenu-pizza.jpg" alt="Hot Cheese Pizza" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/2.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/imagesmenu-pizza.jpg" alt="Hot Cheese Pizza" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/2.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="pizza"></canvas>
         </div>
         <div class="card-row">
@@ -936,7 +953,7 @@
       <article class="card" data-category="burgers" data-item-name="Crunchy Zinger Burger" data-price="1499">
         <div class="card-art">
           <span class="badge gold">Crispy Crunch</span>
-          <img class="menu-photo" src="./images/menu/imagesmenu-zinger.jpg" alt="Crunchy Zinger Burger" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/zinger_burger.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/imagesmenu-zinger.jpg" alt="Crunchy Zinger Burger" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/zinger_burger.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="zinger"></canvas>
         </div>
         <div class="card-row">
@@ -953,7 +970,7 @@
       <article class="card" data-category="burgers" data-item-name="Crispy Fish Burger" data-price="1599">
         <div class="card-art">
           <span class="badge green">Ocean Catch</span>
-          <img class="menu-photo" src="./images/menu/Crispy_fish_burger.jpg" alt="Crispy Fish Burger" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/crispy_fish_burger.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/Crispy_fish_burger.jpg" alt="Crispy Fish Burger" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/crispy_fish_burger.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="single"></canvas>
         </div>
         <div class="card-row">
@@ -970,7 +987,7 @@
       <article class="card" data-category="loaded" data-item-name="Loaded Chicken Nuggets" data-price="1299">
         <div class="card-art">
           <span class="badge">Loaded Box</span>
-          <img class="menu-photo" src="./images/menu/Loaded_chicken_nuggets.jpg" alt="Loaded Chicken Nuggets" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_nuggets.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/Loaded_chicken_nuggets.jpg" alt="Loaded Chicken Nuggets" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_nuggets.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="double"></canvas>
         </div>
         <div class="card-row">
@@ -987,7 +1004,7 @@
       <article class="card" data-category="loaded" data-item-name="Loaded Crispy Chicken Strips" data-price="1449">
         <div class="card-art">
           <span class="badge gold">Extra Crispy</span>
-          <img class="menu-photo" src="./images/menu/Loaded_crispy_chicken_strips.jpg" alt="Loaded Crispy Chicken Strips" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_strips.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/Loaded_crispy_chicken_strips.jpg" alt="Loaded Crispy Chicken Strips" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_strips.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="truffle"></canvas>
         </div>
         <div class="card-row">
@@ -1004,7 +1021,7 @@
       <article class="card" data-category="burgers" data-item-name="Grilled Chicken Shawarma" data-price="999">
         <div class="card-art">
           <span class="badge green">Street Classic</span>
-          <img class="menu-photo" src="./images/menu/Grilled_chicken_shawarma.jpg" alt="Grilled Chicken Shawarma" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/grilled_chicken_shawarma.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/Grilled_chicken_shawarma.jpg" alt="Grilled Chicken Shawarma" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/grilled_chicken_shawarma.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="single"></canvas>
         </div>
         <div class="card-row">
@@ -1021,7 +1038,7 @@
       <article class="card" data-category="loaded" data-item-name="Mozzarella Cheese Sticks" data-price="1149">
         <div class="card-art">
           <span class="badge">Cheese Pull</span>
-          <img class="menu-photo" src="./images/menu/Mozzarella_cheese_sticks.jpg" alt="Mozzarella Cheese Sticks" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/cheese_sticks.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/Mozzarella_cheese_sticks.jpg" alt="Mozzarella Cheese Sticks" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/cheese_sticks.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="truffle"></canvas>
         </div>
         <div class="card-row">
@@ -1038,7 +1055,7 @@
       <article class="card" data-category="loaded" data-item-name="Loaded Chicken Wings" data-price="1399">
         <div class="card-art">
           <span class="badge gold">Hot &amp; Glazed</span>
-          <img class="menu-photo" src="./images/menu/Loaded_chicken_wings.jpg" alt="Loaded Chicken Wings" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_wings.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/Loaded_chicken_wings.jpg" alt="Loaded Chicken Wings" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_wings.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="double"></canvas>
         </div>
         <div class="card-row">
@@ -1072,7 +1089,7 @@
       <article class="card" data-category="loaded" data-item-name="Overloading Creamy Chicken Pasta" data-price="1699">
         <div class="card-art">
           <span class="badge">Creamy Bake</span>
-          <img class="menu-photo" src="./images/menu/Overloading_creamy_chickenpasta.jpg" alt="Overloading Creamy Chicken Pasta" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/creamy_pasta.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/Overloading_creamy_chickenpasta.jpg" alt="Overloading Creamy Chicken Pasta" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/creamy_pasta.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="pizza"></canvas>
         </div>
         <div class="card-row">
@@ -1317,7 +1334,7 @@
 (function () {
   "use strict";
 
-  var ASSET_VER = "?v=73";
+  var ASSET_VER = "?v=74";
   var DELIVERY_FEE = 150;
   var CART_STORAGE_KEY = "meat_cheese_cart_v1";
   var ORDERS_STORAGE_KEY = "meat_cheese_orders_v1";
@@ -1374,6 +1391,10 @@
     "./images/menu/zinger.jpg"
   ];
 
+  var IS_LOW_SPEC = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
+  var MAX_SPRITE_DIM = IS_LOW_SPEC ? 540 : 680;
+  var SPRITE_CACHE_PREFIX = "mc_sp_v74_";
+
   function makeRawImageCanvas(img) {
     var nw = img.naturalWidth || img.width || 220;
     var nh = img.naturalHeight || img.height || 220;
@@ -1381,6 +1402,28 @@
     c.width = nw; c.height = nh;
     c.getContext("2d").drawImage(img, 0, 0, nw, nh);
     return c;
+  }
+
+  function loadCachedSprite(cacheKey, onHit, onMiss) {
+    try {
+      var cached = sessionStorage.getItem(SPRITE_CACHE_PREFIX + cacheKey);
+      if (cached) {
+        var cImg = new Image();
+        cImg.onload = function () { onHit(makeRawImageCanvas(cImg)); };
+        cImg.onerror = function () { onMiss(); };
+        cImg.src = cached;
+        return;
+      }
+    } catch (e) {}
+    onMiss();
+  }
+
+  function saveCachedSprite(cacheKey, canvasEl) {
+    try {
+      if (canvasEl && canvasEl.width > 0 && canvasEl.height > 0) {
+        sessionStorage.setItem(SPRITE_CACHE_PREFIX + cacheKey, canvasEl.toDataURL("image/webp", 0.86));
+      }
+    } catch (e) {}
   }
 
   function getCornerBgColor(px, w, h) {
@@ -1403,7 +1446,7 @@
   }
 
   function extractSprite(img, isBun) {
-    var maxDim = 820;
+    var maxDim = MAX_SPRITE_DIM;
     var nw = img.naturalWidth || img.width;
     var nh = img.naturalHeight || img.height;
     var sc = Math.min(1, maxDim / Math.max(nw, nh));
@@ -1488,7 +1531,7 @@
   }
 
   function extractPizzaOrTraySprite(img) {
-    var maxDim = 820;
+    var maxDim = MAX_SPRITE_DIM;
     var nw = img.naturalWidth || img.width;
     var nh = img.naturalHeight || img.height;
     var sc = Math.min(1, maxDim / Math.max(nw, nh));
@@ -1688,18 +1731,9 @@
       var clean = p.split("?")[0];
       if (out.indexOf(clean) === -1) out.push(clean);
       var base = clean.replace(/^\.\/images\/(menu\/|pizza-parts\/|waiterphoto\/)?/, "").replace(/^\.\//, "");
-      var variants = [
-        "./images/" + base,
-        "./" + base,
-        "./images/menu/" + base,
-        "./images/waiterphoto/" + base,
-        "./images/menu/" + base.replace(/_/g, "-"),
-        "./" + base.replace(/_/g, "-"),
-        "./" + base.replace(/-/g, "_")
-      ];
-      if (allowPizzaParts) {
-        variants.unshift("./images/pizza-parts/" + base);
-      }
+      var variants = allowPizzaParts
+        ? ["./images/pizza-parts/" + base, "./images/" + base]
+        : ["./images/" + base, "./images/menu/" + base];
       for (var i = 0; i < variants.length; i++) {
         if (out.indexOf(variants[i]) === -1) out.push(variants[i]);
       }
@@ -1733,80 +1767,99 @@
   var menuPizzaSprite = createFallbackFullPizzaSprite();
   var menuZingerSprite = createFallbackZingerSprite();
 
+  function scheduleIdleWork(fn) {
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(fn, { timeout: 120 });
+    } else {
+      setTimeout(fn, 12);
+    }
+  }
+
   function loadBurgerSprites() {
     var keys = Object.keys(PHOTO_SOURCES);
-    return Promise.all(keys.map(function (key) {
+    return Promise.all(keys.map(function (key, kIdx) {
       return new Promise(function (resolve) {
-        var tries = expandCandidatePaths([PHOTO_SOURCES[key]], false);
-        var tIdx = 0;
-        function attempt() {
-          if (tIdx >= tries.length) {
-            var fb = document.createElement("canvas"); fb.width = 340; fb.height = 110;
-            var c = fb.getContext("2d");
-            if (key === "bottomBun") {
-              var bgG = c.createLinearGradient(0, 20, 0, 100);
-              bgG.addColorStop(0, "#e5a352"); bgG.addColorStop(1, "#b4651e");
-              c.fillStyle = bgG;
-              c.beginPath(); c.ellipse(170, 58, 152, 36, 0, 0, Math.PI * 2); c.fill();
-            } else if (key === "pickles") {
-              var pkPos = [[95, 56], [170, 50], [245, 58]];
-              for (var pk = 0; pk < pkPos.length; pk++) {
-                c.fillStyle = "#3f7d20";
-                c.beginPath(); c.ellipse(pkPos[pk][0], pkPos[pk][1], 44, 15, 0, 0, Math.PI * 2); c.fill();
-                c.fillStyle = "#8bc34a";
-                c.beginPath(); c.ellipse(pkPos[pk][0], pkPos[pk][1], 36, 10, 0, 0, Math.PI * 2); c.fill();
+        loadCachedSprite("burger_" + key, function (cachedCanvas) {
+          sprites[key] = cachedCanvas;
+          spritesReady = true;
+          resolve();
+        }, function () {
+          var tries = expandCandidatePaths([PHOTO_SOURCES[key]], false);
+          var tIdx = 0;
+          function attempt() {
+            if (tIdx >= tries.length) {
+              var fb = document.createElement("canvas"); fb.width = 340; fb.height = 110;
+              var c = fb.getContext("2d");
+              if (key === "bottomBun") {
+                var bgG = c.createLinearGradient(0, 20, 0, 100);
+                bgG.addColorStop(0, "#e5a352"); bgG.addColorStop(1, "#b4651e");
+                c.fillStyle = bgG;
+                c.beginPath(); c.ellipse(170, 58, 152, 36, 0, 0, Math.PI * 2); c.fill();
+              } else if (key === "pickles") {
+                var pkPos = [[95, 56], [170, 50], [245, 58]];
+                for (var pk = 0; pk < pkPos.length; pk++) {
+                  c.fillStyle = "#3f7d20";
+                  c.beginPath(); c.ellipse(pkPos[pk][0], pkPos[pk][1], 44, 15, 0, 0, Math.PI * 2); c.fill();
+                  c.fillStyle = "#8bc34a";
+                  c.beginPath(); c.ellipse(pkPos[pk][0], pkPos[pk][1], 36, 10, 0, 0, Math.PI * 2); c.fill();
+                }
+              } else {
+                c.fillStyle = "#e9d6bd"; c.fillRect(0, 0, 340, 110);
+                c.fillStyle = "#7e3a18"; c.font = "bold 15px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+                c.fillText(key, 170, 55);
               }
-            } else {
-              c.fillStyle = "#e9d6bd"; c.fillRect(0, 0, 340, 110);
-              c.fillStyle = "#7e3a18"; c.font = "bold 15px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
-              c.fillText(key, 170, 55);
+              sprites[key] = fb; resolve();
+              return;
             }
-            sprites[key] = fb; resolve();
-            return;
+            var img = new Image();
+            img.decoding = "async";
+            img.onload = function () {
+              setTimeout(function () {
+                var sp = extractSprite(img, key === "topBun" || key === "bottomBun");
+                sprites[key] = sp;
+                spritesReady = true;
+                saveCachedSprite("burger_" + key, sp);
+                resolve();
+              }, kIdx * 10);
+            };
+            img.onerror = function () {
+              tIdx++;
+              attempt();
+            };
+            img.src = tries[tIdx] + ASSET_VER;
           }
-          var img = new Image();
-          img.onload = function () {
-            sprites[key] = extractSprite(img, key === "topBun" || key === "bottomBun");
-            resolve();
-          };
-          img.onerror = function () {
-            tIdx++;
-            attempt();
-          };
-          img.src = tries[tIdx] + ASSET_VER;
-        }
-        attempt();
+          attempt();
+        });
       });
-    })).then(function () { spritesReady = true; renderMinis(); });
+    })).then(function () {
+      spritesReady = true;
+      scheduleIdleWork(renderMinis);
+    });
   }
 
   function loadPizzaAndTraySprites() {
-    loadFirstAvailableImage(
-      TRAY_CANDIDATES,
-      function (cleanSprite) { pizzaTraySprite = cleanSprite; },
-      function () { pizzaTraySprite = createFallbackTraySprite(); }
-    );
-    loadFirstAvailableImage(
-      FULL_PIZZA_CANDIDATES,
-      function (cleanSprite) {
-        fullPizzaSprite = cleanSprite;
-        if (menuPizzaSprite === createFallbackFullPizzaSprite()) {
+    loadCachedSprite("pizza_tray", function (c) { pizzaTraySprite = c; }, function () {
+      loadFirstAvailableImage(
+        TRAY_CANDIDATES,
+        function (cleanSprite) { pizzaTraySprite = cleanSprite; saveCachedSprite("pizza_tray", cleanSprite); },
+        function () { pizzaTraySprite = createFallbackTraySprite(); }
+      );
+    });
+    loadCachedSprite("full_pizza", function (c) {
+      fullPizzaSprite = c;
+      menuPizzaSprite = c;
+    }, function () {
+      loadFirstAvailableImage(
+        FULL_PIZZA_CANDIDATES,
+        function (cleanSprite) {
+          fullPizzaSprite = cleanSprite;
           menuPizzaSprite = cleanSprite;
-          renderMinis();
-        }
-      },
-      function () { fullPizzaSprite = createFallbackFullPizzaSprite(); }
-    );
-    loadFirstAvailableImage(
-      MENU_PIZZA_CANDIDATES,
-      function (cleanSprite) { menuPizzaSprite = cleanSprite; renderMinis(); },
-      function () { menuPizzaSprite = fullPizzaSprite; renderMinis(); }
-    );
-    loadFirstAvailableImage(
-      MENU_ZINGER_CANDIDATES,
-      function (cleanSprite) { menuZingerSprite = cleanSprite; renderMinis(); },
-      function () { menuZingerSprite = createFallbackZingerSprite(); renderMinis(); }
-    );
+          saveCachedSprite("full_pizza", cleanSprite);
+          scheduleIdleWork(renderMinis);
+        },
+        function () { fullPizzaSprite = createFallbackFullPizzaSprite(); }
+      );
+    });
   }
 
   var LAYERS = [
@@ -1856,14 +1909,15 @@
   var pizzaFit = { px: -18, py: -12, pw: 322, sy: 0.92 };
 
   function sizeCanvases() {
+    var maxDpr = IS_LOW_SPEC ? 1.25 : 1.5;
     var rect = canvas.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
     vw = Math.max(1, rect.width); vh = Math.max(1, rect.height);
     canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     var prect = pizzaCanvas.getBoundingClientRect();
-    pdpr = Math.min(window.devicePixelRatio || 1, 2);
+    pdpr = Math.min(window.devicePixelRatio || 1, maxDpr);
     pvw = Math.max(1, prect.width); pvh = Math.max(1, prect.height);
     pizzaCanvas.width = Math.round(pvw * pdpr); pizzaCanvas.height = Math.round(pvh * pdpr);
     pctx.setTransform(pdpr, 0, 0, pdpr, 0, 0);
@@ -1956,8 +2010,11 @@
     var p = easeInOutCubic(currentP);
     var spread = 1 - p;
     var pct = Math.round(currentP * 100);
-    if (meterFill) meterFill.style.width = pct + "%";
-    if (pctReadout) pctReadout.textContent = pct + "% Stacked";
+    if (pct !== renderBurger._lastPct) {
+      renderBurger._lastPct = pct;
+      if (meterFill) meterFill.style.width = pct + "%";
+      if (pctReadout) pctReadout.textContent = pct + "% Stacked";
+    }
     if (currentP < 0.30) {
       setChapter(0);
       if (modeText) modeText.textContent = "Parts Separated • Scroll to Stack";
@@ -2031,8 +2088,11 @@
     var p = easeInOutCubic(currentPizzaP);
     var air = 1 - p;
     var pct = Math.round(currentPizzaP * 100);
-    if (pizzaMeterFill) pizzaMeterFill.style.width = pct + "%";
-    if (pizzaPctReadout) pizzaPctReadout.textContent = pct + "%";
+    if (pct !== renderPizzaIntoTray._lastPct) {
+      renderPizzaIntoTray._lastPct = pct;
+      if (pizzaMeterFill) pizzaMeterFill.style.width = pct + "%";
+      if (pizzaPctReadout) pizzaPctReadout.textContent = pct + "%";
+    }
 
     pctx.clearRect(0, 0, pvw, pvh);
     var s = Math.min(pvw / 580, (pvh - 20) / 520, 1) * 0.94;
@@ -2058,15 +2118,34 @@
     renderHotSmoke(pctx, pizzaX, pizzaY - 16 * s, s);
   }
 
-  function tick() {
-    clock += 0.016;
-    currentP = lerp(currentP, targetP, 0.16);
-    currentPizzaP = lerp(currentPizzaP, targetPizzaP, 0.16);
-    dx = lerp(dx, mx, 0.08);
-    dy = lerp(dy, my, 0.08);
+  var heroVisible = true, pizzaVisible = true;
+  if ("IntersectionObserver" in window) {
+    var stageObs = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].target === stage) heroVisible = entries[i].isIntersecting;
+        if (entries[i].target === pizzaStage) pizzaVisible = entries[i].isIntersecting;
+      }
+    }, { rootMargin: "220px 0px 220px 0px" });
+    stageObs.observe(stage);
+    stageObs.observe(pizzaStage);
+  }
 
-    renderBurger();
-    renderPizzaIntoTray();
+  var lastFrameTs = 0;
+  function tick(ts) {
+    if (!lastFrameTs) lastFrameTs = ts || performance.now();
+    var dt = Math.min(0.05, Math.max(0.004, ((ts || performance.now()) - lastFrameTs) / 1000));
+    lastFrameTs = ts || performance.now();
+    clock += dt;
+
+    var smooth = 1 - Math.pow(0.0008, dt);
+    var pointerSmooth = 1 - Math.pow(0.006, dt);
+    currentP = lerp(currentP, targetP, smooth);
+    currentPizzaP = lerp(currentPizzaP, targetPizzaP, smooth);
+    dx = lerp(dx, mx, pointerSmooth);
+    dy = lerp(dy, my, pointerSmooth);
+
+    if (heroVisible) renderBurger();
+    if (pizzaVisible) renderPizzaIntoTray();
     requestAnimationFrame(tick);
   }
 
@@ -2081,6 +2160,7 @@
   function renderMinis() {
     var minis = document.querySelectorAll(".mini-canvas");
     for (var i = 0; i < minis.length; i++) {
+      if (minis[i].parentElement && minis[i].parentElement.classList.contains("has-photo")) continue;
       (function (cv) {
         var g = cv.getContext("2d"), size = 190;
         cv.width = size; cv.height = size; g.clearRect(0, 0, size, size);
