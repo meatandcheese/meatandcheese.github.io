@@ -651,6 +651,16 @@
     font-weight: 900; color: var(--espresso); margin-bottom: 6px;
   }
   .history-card-meta { color: var(--espresso-soft); font-size: 11.5px; line-height: 1.45; }
+  .order-track { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; margin:14px 0 12px; }
+  .order-track-step { position:relative; text-align:center; color:#9b8a7b; font-size:9px; font-weight:800; line-height:1.2; }
+  .order-track-dot { width:17px; height:17px; margin:0 auto 5px; border-radius:50%; border:2px solid #dfd4c8; background:#fff; position:relative; z-index:1; }
+  .order-track-step.done { color:#16734f; }
+  .order-track-step.done .order-track-dot { background:#169b69; border-color:#169b69; box-shadow:inset 0 0 0 3px #fff; }
+  .order-track-step.current { color:var(--terracotta-deep); }
+  .order-track-step.current .order-track-dot { border:5px solid var(--terracotta); background:#fff; }
+  .order-track-cancelled { margin:12px 0; padding:10px 12px; border-radius:12px; background:#fff0ed; color:#a52a1a; font-weight:800; }
+  .order-track-note { color:var(--espresso-soft); font-size:10.5px; margin:0 0 10px; }
+  @media (max-width:380px) { .order-track-step { font-size:8px; } }
 
   .cart-overlay {
     position: fixed; inset: 0; z-index: 150;
@@ -1217,7 +1227,7 @@
     <div class="size-modal-head">
       <div>
         <h3 id="orders-history-title">Recent Orders</h3>
-        <p>Your placed delivery orders on this device.</p>
+        <p>Live updates for your orders.</p>
       </div>
       <button class="cart-close" id="orders-history-close" type="button" aria-label="Close recent orders">&times;</button>
     </div>
@@ -1307,6 +1317,7 @@
   var SUPABASE_URL = "https://gzrwtjyewhwnhzidoyyi.supabase.co";
   var SUPABASE_ANON_KEY = "sb_publishable_0duVNCN4x1-xvIlAN-wmpw_pqxM4EYe";
   var SUPABASE_SESSION_KEY = "meat_cheese_supabase_session_v1";
+  var ORDER_STATUS_STORAGE_KEY = "meat_cheese_order_status_v1";
   var supabaseSession = loadJsonStorage(SUPABASE_SESSION_KEY, null);
 
   function formatPKR(amount) {
@@ -2387,9 +2398,11 @@
     if (!currentUser || !currentUser.id) return [];
     var rows = await supabaseRequest("/rest/v1/orders?select=code,status,items,name,phone,address,note,payment_label,fee,total,decision,user_notified,created_at&user_id=eq." + encodeURIComponent(currentUser.id) + "&order=created_at.desc&limit=50", { method: "GET" });
     return (Array.isArray(rows) ? rows : []).map(function (row) {
+      var rawStatus = row.status && row.status !== "Pending" ? row.status : (row.decision || row.status || "Pending");
+      var normalizedStatus = String(rawStatus).toLowerCase() === "canceled" ? "Cancelled" : rawStatus;
       return {
         code: row.code,
-        status: row.decision || row.status || "Pending",
+        status: normalizedStatus,
         decision: row.decision,
         userNotified: row.user_notified,
         items: Array.isArray(row.items) ? row.items : [],
@@ -2724,6 +2737,21 @@
     if (navOrdersCount) navOrdersCount.textContent = String(orderHistory.length);
   }
 
+  function renderOrderTracking(status) {
+    var steps = ["Pending", "Confirmed", "Preparing", "Ready", "Delivered"];
+    var normalized = String(status || "Pending");
+    if (normalized.toLowerCase() === "canceled") normalized = "Cancelled";
+    if (normalized === "Cancelled") {
+      return '<div class="order-track-cancelled">✕ Order Cancelled</div><p class="order-track-note">Please contact us if you need help with this order.</p>';
+    }
+    var current = steps.indexOf(normalized);
+    if (current < 0) current = 0;
+    return '<div class="order-track" aria-label="Order progress">' + steps.map(function (step, index) {
+      var cls = index < current ? "done" : (index === current ? "current" : "");
+      return '<div class="order-track-step ' + cls + '"><div class="order-track-dot"></div><span>' + step + '</span></div>';
+    }).join("") + '</div><p class="order-track-note">Current status: <strong>' + normalized + '</strong></p>';
+  }
+
   async function openOrdersHistoryModal() {
     if (!ordersOverlay || !ordersHistoryList) return;
     if (!currentUser) { showToast("Orders dekhne ke liye pehle login karein"); openLoginModal("login"); return; }
@@ -2739,6 +2767,7 @@
         return (
           '<div class="history-card">' +
             '<div class="history-card-head"><span>#' + ord.code + ' • ' + (ord.status || "Pending") + '</span><span>' + formatPKR(ord.total) + '</span></div>' +
+            renderOrderTracking(ord.status) +
             '<div class="history-card-meta"><strong>' + summaryText + '</strong><br>' +
             ord.paymentLabel + ' • ' + ord.phone + '<br>' +
             ord.address + (ord.note ? ' • Note: ' + ord.note : '') + '</div>' +
@@ -3175,7 +3204,7 @@
     var existing = document.getElementById("mc-decision-popup");
     if (existing) existing.remove();
 
-    var isConfirm = decision === "Confirmed";
+    var isCancel = decision === "Canceled" || decision === "Cancelled";
     var box = document.createElement("div");
     box.id = "mc-decision-popup";
     box.style.cssText = [
@@ -3188,16 +3217,16 @@
       "border-radius:16px",
       "background:#fffdf8",
       "color:#2b160c",
-      "border:2px solid " + (isConfirm ? "#059669" : "#b91c1c"),
+      "border:2px solid " + (isCancel ? "#b91c1c" : "#059669"),
       "box-shadow:0 18px 40px rgba(43,22,12,0.28)",
       "font-family:inherit"
     ].join(";");
 
     box.innerHTML =
       '<div style="font-size:11px;font-weight:900;letter-spacing:0.08em;text-transform:uppercase;color:' +
-      (isConfirm ? "#059669" : "#b91c1c") +
+      (isCancel ? "#b91c1c" : "#059669") +
       ';">' +
-      (isConfirm ? "✓ Order Confirmed" : "✕ Order Canceled") +
+      (isCancel ? "✕ Order Cancelled" : "↗ Order Status Update") +
       "</div>" +
       '<div style="font-size:15px;font-weight:800;margin-top:4px;">' +
       title +
@@ -3212,22 +3241,45 @@
     }, 5500);
   }
 
+  function orderStatusStorageKey() {
+    return ORDER_STATUS_STORAGE_KEY + "_" + (currentUser && currentUser.id ? currentUser.id : "guest");
+  }
+
+  function showOrderStatusUpdate(ord, previousStatus) {
+    var status = ord.status || "Pending";
+    var messages = {
+      "Confirmed": "Your order has been confirmed by the restaurant.",
+      "Preparing": "Your food is now being prepared.",
+      "Ready": "Your order is ready.",
+      "Delivered": "Your order has been delivered. Enjoy your meal!",
+      "Cancelled": "Sorry, your order has been cancelled. Please contact us if you need help."
+    };
+    if (status === "Confirmed" || status === "Cancelled") playOrderDecisionTune(status === "Cancelled" ? "Canceled" : "Confirmed");
+    showOrderDecisionPopup(
+      "Order #" + ord.code + " — " + status,
+      messages[status] || ("Your order status changed from " + previousStatus + " to " + status + "."),
+      status === "Cancelled" ? "Canceled" : "Confirmed"
+    );
+  }
+
   async function checkOrderDecisionUpdates() {
-    if (!currentUser) return;
-    try { await syncMyOrders(); } catch (e) {}
-    for (var i = 0; i < orderHistory.length; i++) {
-      var ord = orderHistory[i];
-      if ((ord.decision === "Confirmed" || ord.decision === "Canceled") && ord.userNotified === false) {
-        ord.userNotified = true;
-        playOrderDecisionTune(ord.decision);
-        showOrderDecisionPopup(
-          "Order #" + ord.code + " " + ord.decision,
-          ord.decision === "Confirmed"
-            ? "Aapka order confirm ho gaya hai aur tayar kiya ja raha hai."
-            : "Maazrat, aapka order cancel kar diya gaya hai.",
-          ord.decision
-        );
-      }
+    if (!currentUser || !currentUser.id) return;
+    try {
+      var key = orderStatusStorageKey();
+      var previous = loadJsonStorage(key, null);
+      await syncMyOrders();
+      var current = {};
+      orderHistory.forEach(function (ord) {
+        var code = String(ord.code || "");
+        var status = String(ord.status || "Pending");
+        current[code] = status;
+        if (previous && Object.prototype.hasOwnProperty.call(previous, code) && previous[code] !== status) {
+          showOrderStatusUpdate(ord, previous[code]);
+        }
+      });
+      saveJsonStorage(key, current);
+    } catch (e) {
+      // Keep the last saved status snapshot; the next polling cycle will retry.
     }
   }
 
@@ -3236,6 +3288,11 @@
       checkOrderDecisionUpdates();
     }
   });
+
+  // Check Supabase for customer order-status changes while the page is open.
+  window.setInterval(function () {
+    if (currentUser && currentUser.id) checkOrderDecisionUpdates();
+  }, 15000);
 
   sizeCanvases();
   readScroll();
