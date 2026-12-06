@@ -1304,6 +1304,10 @@
   var ACCOUNTS_STORAGE_KEY = "meat_cheese_accounts_v1";
   var EMAIL_LOG_STORAGE_KEY = "meat_cheese_email_alerts_v1";
   var ORDER_SIGNAL_KEY = "meat_cheese_order_signal_v1";
+  var SUPABASE_URL = "https://gzrwtjyewhwnhzidoyyi.supabase.co";
+  var SUPABASE_ANON_KEY = "sb_publishable_0duVNCN4x1-xvIlAN-wmpw_pqxM4EYe";
+  var SUPABASE_SESSION_KEY = "meat_cheese_supabase_session_v1";
+  var supabaseSession = loadJsonStorage(SUPABASE_SESSION_KEY, null);
 
   function formatPKR(amount) {
     var num = Math.round(Number(amount) || 0);
@@ -2153,11 +2157,10 @@
   function saveAccounts() { saveJsonStorage(ACCOUNTS_STORAGE_KEY, userAccounts); }
 
   var cart = loadSavedCart();
-  var orderHistory = loadJsonStorage(ORDERS_STORAGE_KEY, []);
+  var orderHistory = [];
   var emailAlertLogs = loadJsonStorage(EMAIL_LOG_STORAGE_KEY, []);
-  var userAccounts = loadJsonStorage(ACCOUNTS_STORAGE_KEY, []);
-  if (!Array.isArray(userAccounts)) userAccounts = [];
-  var currentUser = loadJsonStorage(USER_STORAGE_KEY, null);
+  var userAccounts = [];
+  var currentUser = null;
   var authMode = "login";
 
   var pendingPizzaMode = "cart";
@@ -2312,6 +2315,105 @@
   var logoutBtn = document.getElementById("logout-btn");
   var loginActiveBanner = document.getElementById("login-active-banner");
 
+  function supabaseRequest(path, options) {
+    options = options || {};
+    var headers = Object.assign({
+      "apikey": SUPABASE_ANON_KEY,
+      "Content-Type": "application/json"
+    }, options.headers || {});
+    if (supabaseSession && supabaseSession.access_token && !("Authorization" in headers)) {
+      headers.Authorization = "Bearer " + supabaseSession.access_token;
+    }
+    return fetch(SUPABASE_URL + path, Object.assign({}, options, { headers: headers }))
+      .then(async function (response) {
+        var raw = await response.text();
+        var data = null;
+        try { data = raw ? JSON.parse(raw) : null; } catch (e) { data = raw; }
+        if (!response.ok) {
+          var message = data && (data.msg || data.message || data.error_description || data.error)
+            ? (data.msg || data.message || data.error_description || data.error)
+            : "Supabase request failed (" + response.status + ")";
+          throw new Error(message);
+        }
+        return data;
+      });
+  }
+
+  function saveSupabaseSession(session) {
+    supabaseSession = session;
+    saveJsonStorage(SUPABASE_SESSION_KEY, session);
+    var user = session && session.user ? session.user : null;
+    if (user && user.id) {
+      var meta = user.user_metadata || {};
+      currentUser = {
+        id: user.id,
+        name: meta.full_name || meta.name || user.email || "Customer",
+        email: user.email || "",
+        phone: meta.phone || ""
+      };
+      saveJsonStorage(USER_STORAGE_KEY, currentUser);
+    } else {
+      currentUser = null;
+      localStorage.removeItem(USER_STORAGE_KEY);
+    }
+    syncUserUI();
+  }
+
+  function clearSupabaseSession() {
+    var token = supabaseSession && supabaseSession.access_token;
+    supabaseSession = null;
+    currentUser = null;
+    localStorage.removeItem(SUPABASE_SESSION_KEY);
+    localStorage.removeItem(USER_STORAGE_KEY);
+    if (token) {
+      supabaseRequest("/auth/v1/logout", { method: "POST", headers: { Authorization: "Bearer " + token } }).catch(function () {});
+    }
+    syncUserUI();
+  }
+
+  async function refreshSupabaseSession() {
+    if (!supabaseSession || !supabaseSession.refresh_token) return false;
+    var refreshed = await supabaseRequest("/auth/v1/token?grant_type=refresh_token", {
+      method: "POST",
+      headers: { Authorization: "" },
+      body: JSON.stringify({ refresh_token: supabaseSession.refresh_token })
+    });
+    if (!refreshed || !refreshed.access_token) return false;
+    saveSupabaseSession(refreshed);
+    return true;
+  }
+
+  async function getMySupabaseOrders() {
+    if (!currentUser || !currentUser.id) return [];
+    var rows = await supabaseRequest("/rest/v1/orders?select=code,status,items,name,phone,address,note,payment_label,fee,total,decision,user_notified,created_at&user_id=eq." + encodeURIComponent(currentUser.id) + "&order=created_at.desc&limit=50", { method: "GET" });
+    return (Array.isArray(rows) ? rows : []).map(function (row) {
+      return {
+        code: row.code,
+        status: row.decision || row.status || "Pending",
+        decision: row.decision,
+        userNotified: row.user_notified,
+        items: Array.isArray(row.items) ? row.items : [],
+        name: row.name || "Customer",
+        phone: row.phone || "",
+        address: row.address || "",
+        note: row.note || "",
+        paymentLabel: row.payment_label || "",
+        fee: Number(row.fee) || 0,
+        total: Number(row.total) || 0
+      };
+    });
+  }
+
+  async function syncMyOrders() {
+    if (!currentUser) { orderHistory = []; updateOrdersBadge(); return; }
+    try {
+      orderHistory = await getMySupabaseOrders();
+      updateOrdersBadge();
+    } catch (err) {
+      showToast("Orders load nahi huay: " + err.message);
+    }
+  }
+
   function setAuthMode(mode) {
     authMode = mode === "register" ? "register" : "login";
     var isReg = authMode === "register";
@@ -2360,7 +2462,7 @@
 
   function openLoginModal(preferredMode) {
     if (!loginOverlay) return;
-    setAuthMode(preferredMode || (currentUser ? "login" : (userAccounts.length === 0 ? "register" : "login")));
+    setAuthMode(preferredMode || (currentUser ? "login" : "register"));
     if (currentUser) {
       if (loginEmailInput) loginEmailInput.value = currentUser.email || "";
     }
@@ -2398,76 +2500,65 @@
   }
 
   if (loginSubmitBtn) {
-    loginSubmitBtn.addEventListener("click", function () {
+    loginSubmitBtn.addEventListener("click", async function () {
       var uName = loginNameInput ? loginNameInput.value.trim() : "";
       var uEmail = loginEmailInput ? loginEmailInput.value.trim().toLowerCase() : "";
       var uPhone = loginPhoneInput ? loginPhoneInput.value.trim() : "";
       var uPass = loginPasswordInput ? loginPasswordInput.value : "";
 
-      if (!isValidEmail(uEmail)) {
-        showToast("Enter valid email address");
-        if (loginEmailInput) loginEmailInput.focus();
-        return;
-      }
-      if (uPass.length < 4) {
-        showToast("Password must be at least 4 characters");
-        if (loginPasswordInput) loginPasswordInput.focus();
-        return;
-      }
-
+      if (!isValidEmail(uEmail)) { showToast("Enter valid email address"); if (loginEmailInput) loginEmailInput.focus(); return; }
+      if (uPass.length < 6) { showToast("Password must be at least 6 characters"); if (loginPasswordInput) loginPasswordInput.focus(); return; }
       if (authMode === "register") {
-        if (!uName) {
-          showToast("Enter your full name");
-          if (loginNameInput) loginNameInput.focus();
-          return;
-        }
-        if (!isValidPKPhone(uPhone)) {
-          showToast("Enter valid 11-digit phone (03XX...)");
-          if (loginPhoneInput) loginPhoneInput.focus();
-          return;
-        }
-        var exists = userAccounts.some(function (acc) { return acc.email === uEmail; });
-        if (exists) {
-          showToast("Account already exists. Please login.");
-          setAuthMode("login");
-          return;
-        }
+        if (!uName) { showToast("Enter your full name"); if (loginNameInput) loginNameInput.focus(); return; }
+        if (!isValidPKPhone(uPhone)) { showToast("Enter valid 11-digit phone (03XX...)"); if (loginPhoneInput) loginPhoneInput.focus(); return; }
+      }
 
-        var newAcc = { name: uName, email: uEmail, phone: uPhone, password: uPass };
-        userAccounts.push(newAcc);
-        saveAccounts();
-        currentUser = { name: newAcc.name, email: newAcc.email, phone: newAcc.phone };
-        saveJsonStorage(USER_STORAGE_KEY, currentUser);
+      loginSubmitBtn.disabled = true;
+      var oldText = loginSubmitBtn.textContent;
+      loginSubmitBtn.textContent = authMode === "register" ? "CREATING ACCOUNT..." : "LOGGING IN...";
+      try {
+        if (authMode === "register") {
+          var signup = await supabaseRequest("/auth/v1/signup", {
+            method: "POST",
+            headers: { Authorization: "" },
+            body: JSON.stringify({ email: uEmail, password: uPass, data: { full_name: uName, phone: uPhone } })
+          });
+          if (signup && signup.access_token) {
+            saveSupabaseSession(signup);
+            await syncMyOrders();
+            closeLoginModal();
+            showToast("Account created • Logged in as " + currentUser.name);
+          } else {
+            showToast("Account created. Email confirmation required; confirm email then login.");
+            setAuthMode("login");
+          }
+        } else {
+          var login = await supabaseRequest("/auth/v1/token?grant_type=password", {
+            method: "POST",
+            headers: { Authorization: "" },
+            body: JSON.stringify({ email: uEmail, password: uPass })
+          });
+          saveSupabaseSession(login);
+          await syncMyOrders();
+          closeLoginModal();
+          showToast("Logged in as " + currentUser.name);
+        }
         if (loginPasswordInput) loginPasswordInput.value = "";
-        syncUserUI();
-        closeLoginModal();
-        showToast("Account created • Logged in as " + newAcc.name);
-        return;
+      } catch (err) {
+        showToast(err.message || "Authentication failed. Please try again.");
+      } finally {
+        loginSubmitBtn.disabled = false;
+        loginSubmitBtn.textContent = oldText;
       }
-
-      var matched = userAccounts.find(function (acc) {
-        return acc.email === uEmail && acc.password === uPass;
-      });
-      if (!matched) {
-        showToast("Account not found or wrong password. Create account first.");
-        return;
-      }
-
-      currentUser = { name: matched.name, email: matched.email, phone: matched.phone };
-      saveJsonStorage(USER_STORAGE_KEY, currentUser);
-      if (loginPasswordInput) loginPasswordInput.value = "";
-      syncUserUI();
-      closeLoginModal();
-      showToast("Logged in as " + matched.name);
     });
   }
 
   if (logoutBtn) {
     logoutBtn.addEventListener("click", function () {
-      currentUser = null;
-      localStorage.removeItem(USER_STORAGE_KEY);
+      clearSupabaseSession();
+      orderHistory = [];
+      updateOrdersBadge();
       if (loginPasswordInput) loginPasswordInput.value = "";
-      syncUserUI();
       showToast("Logged out");
     });
   }
@@ -2482,46 +2573,50 @@
       }
       googleLoginBtn.disabled = true;
       googleLoginBtn.textContent = "REDIRECTING TO GOOGLE...";
-      var authUrl = SUPABASE_URL + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(redirectUrl);
+      var authUrl = SUPABASE_URL + "/auth/v1/authorize?provider=google&apikey=" + encodeURIComponent(SUPABASE_ANON_KEY) + "&redirect_to=" + encodeURIComponent(redirectUrl);
       window.location.assign(authUrl);
     });
   }
 
   async function handleGoogleOAuthCallback() {
     var hash = window.location.hash || "";
-    if (hash.indexOf("access_token=") === -1 && hash.indexOf("error=") === -1) return;
-
-    var params = new URLSearchParams(hash.replace(/^#/, ""));
-    var oauthError = params.get("error_description") || params.get("error");
-    if (oauthError) {
-      history.replaceState(null, "", window.location.pathname + window.location.search);
-      showToast("Google Login failed: " + oauthError);
-      return;
+    if (hash.indexOf("access_token=") !== -1 || hash.indexOf("error=") !== -1) {
+      var params = new URLSearchParams(hash.replace(/^#/, ""));
+      var oauthError = params.get("error_description") || params.get("error");
+      if (oauthError) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+        showToast("Google Login failed: " + oauthError);
+        return;
+      }
+      var accessToken = params.get("access_token");
+      var refreshToken = params.get("refresh_token") || "";
+      var expiresIn = Number(params.get("expires_in")) || 3600;
+      if (accessToken) {
+        try {
+          var userObj = await supabaseRequest("/auth/v1/user", { method: "GET", headers: { Authorization: "Bearer " + accessToken } });
+          if (userObj && userObj.id) {
+            saveSupabaseSession({ access_token: accessToken, refresh_token: refreshToken, expires_in: expiresIn, token_type: "bearer", user: userObj });
+            await syncMyOrders();
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+            showToast("Signed in with Google as " + currentUser.name);
+          }
+        } catch (err) {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+          showToast("Google session error: " + (err.message || "Please try again"));
+        }
+        return;
+      }
     }
 
-    var accessToken = params.get("access_token");
-    var refreshToken = params.get("refresh_token") || "";
-    var expiresIn = Number(params.get("expires_in")) || 3600;
-    if (!accessToken) return;
-
-    try {
-      var userObj = await supabaseRequest("/auth/v1/user", {
-        method: "GET",
-        headers: { "Authorization": "Bearer " + accessToken }
-      });
-      if (userObj && userObj.id) {
-        saveSupabaseSession({
-          access_token: accessToken,
-          refresh_token: refreshToken,
-          expires_in: expiresIn,
-          user: userObj
-        });
-        history.replaceState(null, "", window.location.pathname + window.location.search);
-        showToast("Signed in with Google as " + currentUser.name);
+    if (supabaseSession && supabaseSession.access_token) {
+      try {
+        var user = await supabaseRequest("/auth/v1/user", { method: "GET" });
+        saveSupabaseSession(Object.assign({}, supabaseSession, { user: user }));
+      } catch (err) {
+        try { await refreshSupabaseSession(); }
+        catch (refreshErr) { clearSupabaseSession(); }
       }
-    } catch (err) {
-      history.replaceState(null, "", window.location.pathname + window.location.search);
-      showToast("Google session error: " + (err.message || "Please try again"));
+      if (currentUser) await syncMyOrders();
     }
   }
 
@@ -2629,13 +2724,18 @@
     if (navOrdersCount) navOrdersCount.textContent = String(orderHistory.length);
   }
 
-  function openOrdersHistoryModal() {
+  async function openOrdersHistoryModal() {
     if (!ordersOverlay || !ordersHistoryList) return;
+    if (!currentUser) { showToast("Orders dekhne ke liye pehle login karein"); openLoginModal("login"); return; }
+    ordersHistoryList.innerHTML = '<div class="cart-empty">Loading your orders...</div>';
+    ordersOverlay.classList.add("open");
+    ordersOverlay.setAttribute("aria-hidden", "false");
+    await syncMyOrders();
     if (orderHistory.length === 0) {
       ordersHistoryList.innerHTML = '<div class="cart-empty">No recent orders yet.<br>Place a delivery order from the cart to see it here.</div>';
     } else {
       ordersHistoryList.innerHTML = orderHistory.map(function (ord) {
-        var summaryText = ord.items.map(function (it) { return it.qty + "x " + it.name; }).join(", ");
+        var summaryText = (Array.isArray(ord.items) ? ord.items : []).map(function (it) { return it.qty + "x " + it.name; }).join(", ");
         return (
           '<div class="history-card">' +
             '<div class="history-card-head"><span>#' + ord.code + ' • ' + (ord.status || "Pending") + '</span><span>' + formatPKR(ord.total) + '</span></div>' +
@@ -2954,79 +3054,87 @@
 
   var checkoutBtn = document.getElementById("checkout-btn");
   if (checkoutBtn) {
-    checkoutBtn.addEventListener("click", function () {
-      if (cart.length === 0) {
-        showToast("Your cart is empty");
+    checkoutBtn.addEventListener("click", async function () {
+      if (!currentUser || !currentUser.id || !supabaseSession || !supabaseSession.access_token) {
+        showToast("Order place karne ke liye pehle account login karein");
+        openLoginModal("login");
         return;
       }
+      if (cart.length === 0) { showToast("Your cart is empty"); return; }
       var nameInput = document.getElementById("cust-name");
       var phoneInput = document.getElementById("cust-phone");
       var addressInput = document.getElementById("cust-address");
       var noteInput = document.getElementById("cust-note");
       var onlineChannelEl = document.getElementById("online-channel");
       var onlineRefInput = document.getElementById("online-ref");
-
       var nameVal = nameInput ? nameInput.value.trim() : "";
       var phoneVal = phoneInput ? phoneInput.value.trim() : "";
       var addressVal = addressInput ? addressInput.value.trim() : "";
       var noteVal = noteInput ? noteInput.value.trim() : "";
       var channelVal = onlineChannelEl ? onlineChannelEl.value : "Online";
       var refVal = onlineRefInput ? onlineRefInput.value.trim() : "";
-
-      if (!isValidPKPhone(phoneVal)) {
-        showToast("Enter valid 11-digit phone (03XX...)");
-        if (phoneInput) phoneInput.focus();
-        return;
-      }
-      if (!addressVal) {
-        showToast("Please enter delivery address");
-        if (addressInput) addressInput.focus();
-        return;
-      }
-      if (selectedPayment === "online" && refVal.length < 4) {
-        showToast("Enter Transaction ID (at least 4 characters)");
-        if (onlineRefInput) onlineRefInput.focus();
-        return;
-      }
+      if (!isValidPKPhone(phoneVal)) { showToast("Enter valid 11-digit phone (03XX...)"); if (phoneInput) phoneInput.focus(); return; }
+      if (!addressVal) { showToast("Please enter delivery address"); if (addressInput) addressInput.focus(); return; }
+      if (selectedPayment === "online" && refVal.length < 4) { showToast("Enter Transaction ID (at least 4 characters)"); if (onlineRefInput) onlineRefInput.focus(); return; }
 
       var subtotal = 0;
-      for (var i = 0; i < cart.length; i++) {
-        subtotal += cart[i].qty * cart[i].price;
-      }
+      for (var i = 0; i < cart.length; i++) subtotal += cart[i].qty * cart[i].price;
       var payLabel = selectedPayment === "online"
         ? "Online Payment (" + channelVal + " • Transaction ID: " + refVal + " • TRC ID: " + refVal + ")"
         : "Cash on Delivery";
-
       var snapshot = {
         code: "MC-" + String(Math.floor(1000 + Math.random() * 9000)),
-        status: "Pending",
-        items: cart.slice(),
-        name: nameVal || (currentUser && currentUser.name) || "Guest Customer",
-        phone: phoneVal,
-        address: addressVal,
-        note: noteVal,
-        paymentLabel: payLabel,
-        fee: DELIVERY_FEE,
-        total: subtotal + DELIVERY_FEE
+        status: "Pending", decision: null, userNotified: false,
+        items: cart.map(function (item) { return { name: item.name, price: Number(item.price), qty: Number(item.qty) }; }),
+        name: nameVal || currentUser.name || "Customer", phone: phoneVal, address: addressVal,
+        note: noteVal, paymentLabel: payLabel, fee: DELIVERY_FEE, total: subtotal + DELIVERY_FEE
       };
-
-      orderHistory.unshift(snapshot);
-      if (orderHistory.length > 15) orderHistory = orderHistory.slice(0, 15);
-      saveOrders();
-      updateOrdersBadge();
-
-      cart = [];
-      if (noteInput) noteInput.value = "";
-      if (onlineRefInput) onlineRefInput.value = "";
-      updateCartUI();
-      closeCart();
-      openReceiptModal(snapshot);
-      triggerPopupNotification(
-        "Order #" + snapshot.code + " Placed (" + formatPKR(snapshot.total) + ")",
-        "Aapka order receive ho gaya hai. Screen off hone par auto-email alert trigger hoga.",
-        "New Order"
-      );
-      showToast("Order placed • " + payLabel);
+      checkoutBtn.disabled = true;
+      var oldCheckoutText = checkoutBtn.textContent;
+      checkoutBtn.textContent = "SENDING ORDER...";
+      try {
+        await supabaseRequest("/rest/v1/orders", {
+          method: "POST",
+          headers: { Prefer: "return=minimal" },
+          body: JSON.stringify({
+            user_id: currentUser.id,
+            code: snapshot.code,
+            status: "Pending",
+            items: snapshot.items,
+            name: snapshot.name,
+            phone: snapshot.phone,
+            address: snapshot.address,
+            note: snapshot.note,
+            payment_label: snapshot.paymentLabel,
+            fee: snapshot.fee,
+            total: snapshot.total,
+            decision: null,
+            user_notified: false
+          })
+        });
+        orderHistory.unshift(snapshot);
+        if (orderHistory.length > 50) orderHistory = orderHistory.slice(0, 50);
+        saveOrders();
+        updateOrdersBadge();
+        cart = [];
+        if (noteInput) noteInput.value = "";
+        if (onlineRefInput) onlineRefInput.value = "";
+        updateCartUI();
+        closeCart();
+        openReceiptModal(snapshot);
+        triggerPopupNotification(
+          "Order #" + snapshot.code + " Placed (" + formatPKR(snapshot.total) + ")",
+          "Aapka order receive ho gaya hai. Screen off hone par auto-email alert trigger hoga.",
+          "New Order"
+        );
+        showToast("Order placed • " + payLabel);
+        syncMyOrders();
+      } catch (err) {
+        showToast("Order save nahi hua: " + (err.message || "Please try again"));
+      } finally {
+        checkoutBtn.disabled = false;
+        checkoutBtn.textContent = oldCheckoutText;
+      }
     });
   }
 
@@ -3104,18 +3212,13 @@
     }, 5500);
   }
 
-  function checkOrderDecisionUpdates() {
-    var latestOrders = loadJsonStorage(ORDERS_STORAGE_KEY, []);
-    if (!Array.isArray(latestOrders)) return;
-    orderHistory = latestOrders;
-    updateOrdersBadge();
-
-    var changed = false;
+  async function checkOrderDecisionUpdates() {
+    if (!currentUser) return;
+    try { await syncMyOrders(); } catch (e) {}
     for (var i = 0; i < orderHistory.length; i++) {
       var ord = orderHistory[i];
       if ((ord.decision === "Confirmed" || ord.decision === "Canceled") && ord.userNotified === false) {
         ord.userNotified = true;
-        changed = true;
         playOrderDecisionTune(ord.decision);
         showOrderDecisionPopup(
           "Order #" + ord.code + " " + ord.decision,
@@ -3126,7 +3229,6 @@
         );
       }
     }
-    if (changed) saveOrders();
   }
 
   window.addEventListener("storage", function (e) {
@@ -3139,10 +3241,9 @@
   readScroll();
   applyMenuFilterAndSearch();
   syncUserUI();
-  handleGoogleOAuthCallback();
+  handleGoogleOAuthCallback().catch(function (err) { showToast(err.message || "Account session error"); });
   updateCartUI();
   updateOrdersBadge();
-  checkOrderDecisionUpdates();
   loadBurgerSprites();
   loadPizzaAndTraySprites();
   requestAnimationFrame(tick);
