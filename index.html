@@ -747,6 +747,76 @@
   .cart-total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 900; margin: 8px 0 14px; }
   .cart-total .amt { color: var(--terracotta-deep); }
   .cart-foot .btn { width: 100%; margin-bottom: 8px; }
+
+  /* Framed text-box badge with L-brackets matching uploaded image */
+  .framed-badge-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    margin-top: 8px;
+    max-width: min(92vw, 560px);
+  }
+  .framed-badge-wrap::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 112px;
+    height: 30px;
+    border-top: 3px solid #ff3b1f;
+    border-left: 4px solid #ff3b1f;
+    border-top-left-radius: 18px;
+    pointer-events: none;
+  }
+  .framed-badge-wrap::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 112px;
+    height: 30px;
+    border-bottom: 3px solid #ff3b1f;
+    border-right: 4px solid #ff3b1f;
+    border-bottom-right-radius: 18px;
+    pointer-events: none;
+  }
+  .framed-amber-box {
+    position: relative;
+    width: 100%;
+    min-width: 260px;
+    max-width: 500px;
+    padding: 8px 14px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #ffb229 0%, #ffa014 100%);
+    box-shadow: 0 3px 0 #e68200, 0 8px 18px -8px rgba(230, 130, 0, 0.55);
+    overflow: hidden;
+  }
+  @keyframes marqueeSlideAcross {
+    0% {
+      transform: translateX(105%);
+    }
+    100% {
+      transform: translateX(-105%);
+    }
+  }
+  .pink-gold-swim-text {
+    display: inline-block;
+    white-space: nowrap;
+    font-family: ui-serif, Georgia, serif;
+    font-size: clamp(14px, 1.55vw, 18px);
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    background: linear-gradient(100deg, #ff4da6 0%, #ff85c0 22%, #ffd700 48%, #ffed4e 56%, #ff5ca8 80%, #ff4da6 100%);
+    background-size: 240% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: colorSwim 3.2s ease-in-out infinite, marqueeSlideAcross 7.5s linear infinite;
+    will-change: transform, background-position;
+  }
 </style>
 </head>
 <body>
@@ -849,6 +919,11 @@
   <div class="waiter-static-card">
     <div class="between-promo-copy">
       <h2 class="between-h1 gold-red-swim-text">MEAT &amp; CHEESE</h2>
+    </div>
+    <div class="framed-badge-wrap" aria-label="Where Every Bite Feels Premium.">
+      <div class="framed-amber-box">
+        <span class="pink-gold-swim-text">Where Every Bite Feels Premium.</span>
+      </div>
     </div>
   </div>
 </div>
