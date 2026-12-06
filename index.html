@@ -1283,58 +1283,76 @@
 async function supabaseRequest(path, options) {
   options = options || {};
 
-  const headers = Object.assign(
-    {
-      "apikey": SUPABASE_PUBLISHABLE_KEY,
-      "Content-Type": "application/json"
-    },
-    options.headers || {}
-  );
+  var headers = Object.assign({
+    "apikey": SUPABASE_PUBLISHABLE_KEY,
+    "Content-Type": "application/json"
+  }, options.headers || {});
 
-  // Publishable key is sent only through apikey.
-  delete headers.Authorization;
-  delete headers.authorization;
+  if (!options.noAuth && !headers.Authorization && supabaseSession && supabaseSession.access_token) {
+    headers.Authorization = "Bearer " + supabaseSession.access_token;
+  }
 
-  let response;
+  var fetchOptions = Object.assign({}, options, {
+    headers: headers
+  });
+
+  delete fetchOptions.noAuth;
+  delete fetchOptions.authToken;
+
+  var response;
 
   try {
-    response = await fetch(
-      SUPABASE_URL + path,
-      Object.assign({}, options, {
-        headers: headers
-      })
-    );
+    response = await fetch(SUPABASE_URL + path, fetchOptions);
   } catch (error) {
     throw new Error("Network error: " + error.message);
   }
 
-  const raw = await response.text();
-
-  let data = null;
+  var raw = await response.text();
+  var data = null;
 
   try {
     data = raw ? JSON.parse(raw) : null;
-  } catch {
+  } catch (error) {
     data = raw;
   }
 
   if (!response.ok) {
-    const message =
-      data && typeof data === "object"
-        ? data.message || data.error_description || data.error
-        : data;
+    var message = data && typeof data === "object"
+      ? data.message || data.error_description || data.error
+      : data;
 
-    throw new Error(
-      "Supabase HTTP " +
-      response.status +
-      ": " +
-      (message || "Unknown error")
-    );
+    throw new Error("Supabase HTTP " + response.status + ": " + (message || "Unknown error"));
   }
 
   return data;
 }
 
+function saveSupabaseSession(session) {
+  supabaseSession = session;
+  saveJsonStorage("meat_cheese_supabase_session_v1", session);
+}
+
+function clearSupabaseSession() {
+  supabaseSession = null;
+  localStorage.removeItem("meat_cheese_supabase_session_v1");
+  localStorage.removeItem(USER_STORAGE_KEY);
+}
+
+function setAuthenticatedUser(user) {
+  if (!user) throw new Error("User information missing.");
+
+  var metadata = user.user_metadata || {};
+
+  currentUser = {
+    id: user.id,
+    name: metadata.full_name || metadata.name || user.email || "Customer",
+    email: user.email || "",
+    phone: metadata.phone || ""
+  };
+
+  saveJsonStorage(USER_STORAGE_KEY, currentUser);
+  syncUserUI();
+}
 
   function formatPKR(amount) {
     var num = Math.round(Number(amount) || 0);
@@ -2213,8 +2231,22 @@ async function supabaseRequest(path, options) {
   var emailAlertLogs = loadJsonStorage(EMAIL_LOG_STORAGE_KEY, []);
   var userAccounts = loadJsonStorage(ACCOUNTS_STORAGE_KEY, []);
   if (!Array.isArray(userAccounts)) userAccounts = [];
-  var currentUser = loadJsonStorage(USER_STORAGE_KEY, null);
-  var authMode = "login";
+ 
+var currentUser = loadJsonStorage(USER_STORAGE_KEY, null);
+var authMode = "login";
+
+supabaseSession = loadJsonStorage("meat_cheese_supabase_session_v1", null);
+
+if (
+  !supabaseSession ||
+  !supabaseSession.access_token ||
+  !supabaseSession.user
+) {
+  clearSupabaseSession();
+  currentUser = null;
+} else {
+  setAuthenticatedUser(supabaseSession.user);
+}
 
   var pendingPizzaMode = "cart";
   var selectedPayment = "cod";
