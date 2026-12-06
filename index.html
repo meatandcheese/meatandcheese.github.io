@@ -218,11 +218,11 @@
   .popup-alert-body { font-size: 12px; color: var(--espresso-soft); line-height: 1.45; }
   .popup-alert-mail { font-size: 11px; font-weight: 700; color: #047857; margin-top: 6px; }
 
-  #gravity-stage { position: relative; height: 118vh; }
+  #gravity-stage { position: relative; height: 225vh; }
   .stage-sticky {
-    position: sticky; top: 0; height: 92vh; overflow: hidden;
+    position: sticky; top: 0; height: 100vh; overflow: hidden;
     display: flex; align-items: center; justify-content: center;
-    padding: 12px clamp(16px, 4vw, 64px) 0;
+    padding: 68px clamp(16px, 4vw, 64px) 16px;
   }
 
   #gravity-stage .stage-copy,
@@ -275,6 +275,22 @@
   .btn-cart:hover { background: #fff3e2; border-color: var(--terracotta); color: var(--terracotta-deep); }
   .btn-ghost { background: rgba(255,255,255,0.85); color: var(--espresso); border: 1px solid rgba(95,44,19,0.16); }
   .btn-ghost:hover { background: #fff; }
+  .auth-divider {
+    display: flex; align-items: center; gap: 10px;
+    margin: 14px 0 12px; font-size: 11px; font-weight: 800;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--espresso-soft);
+  }
+  .auth-divider::before, .auth-divider::after {
+    content: ""; flex: 1; height: 1px; background: var(--line);
+  }
+  .btn-google {
+    width: 100%; background: #fff; color: var(--espresso);
+    border: 1.5px solid rgba(95, 44, 19, 0.22);
+    box-shadow: 0 6px 16px -10px rgba(43, 22, 12, 0.35);
+  }
+  .btn-google:hover {
+    background: #fff8ee; border-color: var(--terracotta);
+  }
 
   .meter { margin-top: 22px; max-width: 320px; }
   @media (max-width: 940px) { .meter { margin-left: auto; margin-right: auto; } }
@@ -293,8 +309,8 @@
   .static-waiter-band {
     position: relative;
     z-index: 4;
-    padding: 6px 16px 26px;
-    margin-top: -12px;
+    padding: 0 16px 6px;
+    margin-top: -36px;
     width: 100%;
     background: transparent;
     display: flex;
@@ -307,8 +323,17 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 2px;
     text-align: center;
+  }
+  .waiter-static-img {
+    display: block;
+    max-height: 210px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    user-select: none;
+    pointer-events: none;
   }
   .waiter-caption {
     margin: 0;
@@ -747,7 +772,6 @@
   .cart-total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 900; margin: 8px 0 14px; }
   .cart-total .amt { color: var(--terracotta-deep); }
   .cart-foot .btn { width: 100%; margin-bottom: 8px; }
-
 </style>
 </head>
 <body>
@@ -848,14 +872,9 @@
 
 <div id="between-stages-band" class="static-waiter-band">
   <div class="waiter-static-card">
+    <img src="./images/waiterphoto/waiter.jpg?v=69" alt="MEAT &amp; CHEESE Waiter" class="waiter-static-img" onerror="if(!this.dataset.wf){this.dataset.wf='1';this.src='./images/waiter.jpg?v=69';}else{this.remove();}">
     <div class="between-promo-copy">
-      <span class="kicker">9-Layer Burger &bull; Wood-Fired Pizza</span>
       <h2 class="between-h1 gold-red-swim-text">MEAT &amp; CHEESE</h2>
-      <p class="between-body black-red-swim-text">Freshly stacked burgers &amp; hot oven-baked pizza delivered straight to your door.</p>
-      <div class="actions" style="margin-top:12px; justify-content:center;">
-        <a href="#pizza-stage" class="btn btn-gold btn-sm">See Hot Pizza</a>
-        <a href="#menu" class="btn btn-cart btn-sm">Browse Menu</a>
-      </div>
     </div>
   </div>
 </div>
@@ -907,7 +926,7 @@
       <article class="card" data-category="pizza" data-item-name="Hot Cheese Pizza" data-price="2999">
         <div class="card-art">
           <span class="badge">Wood-Fired</span>
-          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/imagesmenu-pizza.jpg" alt="Hot Cheese Pizza" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/2.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/imagesmenu-pizza.jpg" alt="Hot Cheese Pizza" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/2.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="pizza"></canvas>
         </div>
         <div class="card-row">
@@ -924,7 +943,7 @@
       <article class="card" data-category="burgers" data-item-name="Crunchy Zinger Burger" data-price="1499">
         <div class="card-art">
           <span class="badge gold">Crispy Crunch</span>
-          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/imagesmenu-zinger.jpg" alt="Crunchy Zinger Burger" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/zinger_burger.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/imagesmenu-zinger.jpg" alt="Crunchy Zinger Burger" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/zinger_burger.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="zinger"></canvas>
         </div>
         <div class="card-row">
@@ -941,7 +960,7 @@
       <article class="card" data-category="burgers" data-item-name="Crispy Fish Burger" data-price="1599">
         <div class="card-art">
           <span class="badge green">Ocean Catch</span>
-          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/Crispy_fish_burger.jpg" alt="Crispy Fish Burger" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/crispy_fish_burger.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/Crispy_fish_burger.jpg" alt="Crispy Fish Burger" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/crispy_fish_burger.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="single"></canvas>
         </div>
         <div class="card-row">
@@ -958,7 +977,7 @@
       <article class="card" data-category="burgers" data-item-name="Double Cheese Smash Burger" data-price="1699">
         <div class="card-art">
           <span class="badge">Chef Special</span>
-          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/smash_burger.jpg" alt="Double Cheese Smash Burger" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/zinger_burger.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/smash_burger.jpg" alt="Double Cheese Smash Burger" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/zinger_burger.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="double"></canvas>
         </div>
         <div class="card-row">
@@ -975,7 +994,7 @@
       <article class="card" data-category="loaded" data-item-name="Loaded Chicken Nuggets" data-price="1299">
         <div class="card-art">
           <span class="badge">Loaded Box</span>
-          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/Loaded_chicken_nuggets.jpg" alt="Loaded Chicken Nuggets" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_nuggets.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/Loaded_chicken_nuggets.jpg" alt="Loaded Chicken Nuggets" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_nuggets.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="double"></canvas>
         </div>
         <div class="card-row">
@@ -992,7 +1011,7 @@
       <article class="card" data-category="loaded" data-item-name="Loaded Crispy Chicken Strips" data-price="1449">
         <div class="card-art">
           <span class="badge gold">Extra Crispy</span>
-          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/Loaded_crispy_chicken_strips.jpg" alt="Loaded Crispy Chicken Strips" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_strips.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/Loaded_crispy_chicken_strips.jpg" alt="Loaded Crispy Chicken Strips" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_strips.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="truffle"></canvas>
         </div>
         <div class="card-row">
@@ -1009,7 +1028,7 @@
       <article class="card" data-category="burgers" data-item-name="Grilled Chicken Shawarma" data-price="999">
         <div class="card-art">
           <span class="badge green">Street Classic</span>
-          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/Grilled_chicken_shawarma.jpg" alt="Grilled Chicken Shawarma" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/grilled_chicken_shawarma.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/Grilled_chicken_shawarma.jpg" alt="Grilled Chicken Shawarma" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/grilled_chicken_shawarma.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="single"></canvas>
         </div>
         <div class="card-row">
@@ -1026,7 +1045,7 @@
       <article class="card" data-category="loaded" data-item-name="Mozzarella Cheese Sticks" data-price="1149">
         <div class="card-art">
           <span class="badge">Cheese Pull</span>
-          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/Mozzarella_cheese_sticks.jpg" alt="Mozzarella Cheese Sticks" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/cheese_sticks.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/Mozzarella_cheese_sticks.jpg" alt="Mozzarella Cheese Sticks" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/cheese_sticks.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="truffle"></canvas>
         </div>
         <div class="card-row">
@@ -1043,7 +1062,7 @@
       <article class="card" data-category="loaded" data-item-name="Loaded Chicken Wings" data-price="1399">
         <div class="card-art">
           <span class="badge gold">Hot &amp; Glazed</span>
-          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/Loaded_chicken_wings.jpg" alt="Loaded Chicken Wings" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_wings.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/Loaded_chicken_wings.jpg" alt="Loaded Chicken Wings" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_wings.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="double"></canvas>
         </div>
         <div class="card-row">
@@ -1057,26 +1076,26 @@
         </div>
       </article>
 
-      <article class="card" data-category="burgers" data-item-name="Famous Crunch Burger" data-price="1099">
+      <article class="card" data-category="loaded" data-item-name="Loaded Cheese Fries" data-price="1099">
         <div class="card-art">
           <span class="badge green">Cheesy Favorite</span>
           <canvas class="mini-canvas" data-variant="zinger"></canvas>
         </div>
         <div class="card-row">
-          <h3>FAMOUS CRUNCH BURGER</h3>
+          <h3>LOADED CHEESE FRIES</h3>
           <span class="price">PKR 1,099</span>
         </div>
-        <p class="desc">Crispy golden crunch fillet layered with melted cheese, fresh toppings, and creamy sauce in a toasted bun.</p>
+        <p class="desc">Golden crispy fries smothered in melted cheese sauce, toppings, and creamy drizzle.</p>
         <div class="card-btns">
-          <button class="btn btn-gold buy-now" type="button" data-name="Famous Crunch Burger" data-price="1099">Buy Now</button>
-          <button class="btn btn-cart add-cart" type="button" data-name="Famous Crunch Burger" data-price="1099">+ Add to Cart</button>
+          <button class="btn btn-gold buy-now" type="button" data-name="Loaded Cheese Fries" data-price="1099">Buy Now</button>
+          <button class="btn btn-cart add-cart" type="button" data-name="Loaded Cheese Fries" data-price="1099">+ Add to Cart</button>
         </div>
       </article>
 
       <article class="card" data-category="loaded" data-item-name="Overloading Creamy Chicken Pasta" data-price="1699">
         <div class="card-art">
           <span class="badge">Creamy Bake</span>
-          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/Overloading_creamy_chickenpasta.jpg" alt="Overloading Creamy Chicken Pasta" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/creamy_pasta.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/Overloading_creamy_chickenpasta.jpg" alt="Overloading Creamy Chicken Pasta" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/creamy_pasta.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="pizza"></canvas>
         </div>
         <div class="card-row">
@@ -1137,6 +1156,17 @@
       <button class="btn btn-gold" id="login-submit-btn" type="button">Login</button>
       <button class="btn btn-ghost" id="logout-btn" type="button" style="display:none;">Logout</button>
     </div>
+
+    <div class="auth-divider" id="google-auth-divider"><span>OR</span></div>
+    <button class="btn btn-google" id="google-login-btn" type="button">
+      <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#EA4335" d="M12 5c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 1.09 14.97 0 12 0 7.31 0 3.26 2.69 1.28 6.61l3.66 2.84C5.8 6.86 8.65 5 12 5z"/>
+        <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+        <path fill="#FBBC05" d="M4.94 14.55c-.22-.66-.35-1.36-.35-2.08s.13-1.42.35-2.08V7.55H1.28C.47 9.16 0 10.98 0 12.92s.47 3.76 1.28 5.37l3.66-2.84z"/>
+        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.35 0-6.2-1.86-7.06-4.45H1.28v2.84C3.26 21.31 7.31 24 12 24z"/>
+      </svg>
+      <span>Continue with Google</span>
+    </button>
   </div>
 </div>
 
@@ -1275,28 +1305,6 @@
   var EMAIL_LOG_STORAGE_KEY = "meat_cheese_email_alerts_v1";
   var ORDER_SIGNAL_KEY = "meat_cheese_order_signal_v1";
 
-  // Supabase cloud orders configuration
-  var SUPABASE_URL = "https://gzrwtjyewhwnhzidoyyi.supabase.co";
-  var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0duVNCN4x1-xvIlAN-wmpw_pqxM4EYe";
-
-  async function supabaseRequest(path, options) {
-    options = options || {};
-    var headers = Object.assign({
-      "apikey": SUPABASE_PUBLISHABLE_KEY,
-      "Authorization": "Bearer " + SUPABASE_PUBLISHABLE_KEY,
-      "Content-Type": "application/json"
-    }, options.headers || {});
-    var response = await fetch(SUPABASE_URL + path, Object.assign({}, options, { headers: headers }));
-    var raw = await response.text();
-    var data = null;
-    try { data = raw ? JSON.parse(raw) : null; } catch (parseError) { data = raw; }
-    if (!response.ok) {
-      var message = data && (data.message || data.error_description || data.error) || ("HTTP " + response.status);
-      throw new Error(message);
-    }
-    return data;
-  }
-
   function formatPKR(amount) {
     var num = Math.round(Number(amount) || 0);
     return "PKR " + num.toLocaleString("en-US");
@@ -1374,7 +1382,7 @@
   }
 
   function extractSprite(img, isBun) {
-    var maxDim = 380;
+    var maxDim = 820;
     var nw = img.naturalWidth || img.width;
     var nh = img.naturalHeight || img.height;
     var sc = Math.min(1, maxDim / Math.max(nw, nh));
@@ -1459,7 +1467,7 @@
   }
 
   function extractPizzaOrTraySprite(img) {
-    var maxDim = 380;
+    var maxDim = 820;
     var nw = img.naturalWidth || img.width;
     var nh = img.naturalHeight || img.height;
     var sc = Math.min(1, maxDim / Math.max(nw, nh));
@@ -1790,7 +1798,7 @@
   ];
 
   var SMOKE_PUFFS = [];
-  for (var spIdx = 0; spIdx < 14; spIdx++) {
+  for (var spIdx = 0; spIdx < 34; spIdx++) {
     SMOKE_PUFFS.push({
       ox: ((spIdx * 47) % 230) - 115,
       oy: ((spIdx * 19) % 44) - 22,
@@ -1802,7 +1810,7 @@
   }
 
   var KEBAB_SMOKE_PUFFS = [];
-  for (var kbIdx = 0; kbIdx < 6; kbIdx++) {
+  for (var kbIdx = 0; kbIdx < 14; kbIdx++) {
     KEBAB_SMOKE_PUFFS.push({
       ox: ((kbIdx * 37) % 170) - 85,
       oy: ((kbIdx * 13) % 14) - 7,
@@ -1825,13 +1833,13 @@
 
   function sizeCanvases() {
     var rect = canvas.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
     vw = Math.max(1, rect.width); vh = Math.max(1, rect.height);
     canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     var prect = pizzaCanvas.getBoundingClientRect();
-    pdpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    pdpr = Math.min(window.devicePixelRatio || 1, 2);
     pvw = Math.max(1, prect.width); pvh = Math.max(1, prect.height);
     pizzaCanvas.width = Math.round(pvw * pdpr); pizzaCanvas.height = Math.round(pvh * pdpr);
     pctx.setTransform(pdpr, 0, 0, pdpr, 0, 0);
@@ -2028,33 +2036,15 @@
     renderHotSmoke(pctx, pizzaX, pizzaY - 16 * s, s);
   }
 
-  function isStageVisible(el) {
-    if (!el) return false;
-    var r = el.getBoundingClientRect();
-    return r.bottom > -250 && r.top < window.innerHeight + 250;
-  }
-
   function tick() {
-    if (document.hidden) {
-      setTimeout(function () { requestAnimationFrame(tick); }, 250);
-      return;
-    }
-    var isTouchSmall = window.innerWidth <= 768;
-    if (isTouchSmall) {
-      tick._skip = (tick._skip || 0) + 1;
-      if (tick._skip % 2 === 1) {
-        requestAnimationFrame(tick);
-        return;
-      }
-    }
-    clock += isTouchSmall ? 0.032 : 0.016;
-    currentP = lerp(currentP, targetP, isTouchSmall ? 0.30 : 0.18);
-    currentPizzaP = lerp(currentPizzaP, targetPizzaP, isTouchSmall ? 0.30 : 0.18);
-    dx = lerp(dx, mx, 0.10);
-    dy = lerp(dy, my, 0.10);
+    clock += 0.016;
+    currentP = lerp(currentP, targetP, 0.16);
+    currentPizzaP = lerp(currentPizzaP, targetPizzaP, 0.16);
+    dx = lerp(dx, mx, 0.08);
+    dy = lerp(dy, my, 0.08);
 
-    if (isStageVisible(stage)) renderBurger();
-    if (isStageVisible(pizzaStage)) renderPizzaIntoTray();
+    renderBurger();
+    renderPizzaIntoTray();
     requestAnimationFrame(tick);
   }
 
@@ -2066,14 +2056,7 @@
     g.drawImage(sprite, -dw / 2, -dh / 2, dw, dh); g.restore();
   }
 
-  var minisRenderedOnce = false;
-  function renderMinis(force) {
-    var menuEl = document.getElementById("menu");
-    if (!force && !minisRenderedOnce && menuEl) {
-      var mr = menuEl.getBoundingClientRect();
-      if (mr.top > window.innerHeight + 500) return;
-    }
-    minisRenderedOnce = true;
+  function renderMinis() {
     var minis = document.querySelectorAll(".mini-canvas");
     for (var i = 0; i < minis.length; i++) {
       (function (cv) {
@@ -2113,7 +2096,7 @@
     }
   }
 
-  window.addEventListener("scroll", function () { readScroll(); if (!minisRenderedOnce) renderMinis(false); }, { passive: true });
+  window.addEventListener("scroll", readScroll, { passive: true });
   window.addEventListener("resize", function () { sizeCanvases(); readScroll(); }, { passive: true });
   window.addEventListener("pointermove", function (e) {
     mx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
@@ -2172,75 +2155,15 @@
   var cart = loadSavedCart();
   var orderHistory = loadJsonStorage(ORDERS_STORAGE_KEY, []);
   var emailAlertLogs = loadJsonStorage(EMAIL_LOG_STORAGE_KEY, []);
-  var userAccounts = [];
-  var SUPABASE_SESSION_KEY = "meat_cheese_supabase_session_v1";
-  var supabaseSession = loadJsonStorage(SUPABASE_SESSION_KEY, null);
-  var currentUser = supabaseSession && supabaseSession.user && supabaseSession.access_token
-    ? {
-        id: supabaseSession.user.id,
-        name: (supabaseSession.user.user_metadata && (supabaseSession.user.user_metadata.full_name || supabaseSession.user.user_metadata.name)) || supabaseSession.user.email || "Customer",
-        email: supabaseSession.user.email || "",
-        phone: (supabaseSession.user.user_metadata && supabaseSession.user.user_metadata.phone) || ""
-      }
-    : null;
+  var userAccounts = loadJsonStorage(ACCOUNTS_STORAGE_KEY, []);
+  if (!Array.isArray(userAccounts)) userAccounts = [];
+  var currentUser = loadJsonStorage(USER_STORAGE_KEY, null);
   var authMode = "login";
 
   var pendingPizzaMode = "cart";
   var selectedPayment = "cod";
   var activeCategory = "all";
   var searchQuery = "";
-
-  function authHeaders() {
-    return { "Authorization": "Bearer " + (supabaseSession && supabaseSession.access_token || "") };
-  }
-
-  function saveSupabaseSession(sessionData) {
-    if (!sessionData || !sessionData.access_token || !sessionData.user) return false;
-    supabaseSession = {
-      access_token: sessionData.access_token,
-      refresh_token: sessionData.refresh_token || (supabaseSession && supabaseSession.refresh_token) || "",
-      expires_at: sessionData.expires_at || (Date.now() + (Number(sessionData.expires_in) || 3600) * 1000),
-      user: sessionData.user
-    };
-    saveJsonStorage(SUPABASE_SESSION_KEY, supabaseSession);
-    var meta = sessionData.user.user_metadata || {};
-    currentUser = {
-      id: sessionData.user.id,
-      name: meta.full_name || meta.name || sessionData.user.email || "Customer",
-      email: sessionData.user.email || "",
-      phone: meta.phone || ""
-    };
-    saveJsonStorage(USER_STORAGE_KEY, currentUser);
-    syncUserUI();
-    return true;
-  }
-
-  function clearSupabaseSession() {
-    supabaseSession = null;
-    currentUser = null;
-    localStorage.removeItem(SUPABASE_SESSION_KEY);
-    localStorage.removeItem(USER_STORAGE_KEY);
-    syncUserUI();
-  }
-
-  async function ensureValidSupabaseSession() {
-    if (!supabaseSession || !supabaseSession.access_token) return false;
-    if (Number(supabaseSession.expires_at || 0) > Date.now() + 60000) return true;
-    if (!supabaseSession.refresh_token) {
-      clearSupabaseSession();
-      return false;
-    }
-    try {
-      var refreshed = await supabaseRequest("/auth/v1/token?grant_type=refresh_token", {
-        method: "POST",
-        body: JSON.stringify({ refresh_token: supabaseSession.refresh_token })
-      });
-      return saveSupabaseSession(refreshed);
-    } catch (error) {
-      clearSupabaseSession();
-      return false;
-    }
-  }
 
   var navMenuToggle = document.getElementById("nav-menu-toggle");
   var navDrawerPanel = document.getElementById("nav-drawer-panel");
@@ -2421,7 +2344,7 @@
         loginActiveBanner.innerHTML =
           "<strong>Signed in as:</strong> " + currentUser.name + "<br>" +
           "<strong>Alert Email:</strong> " + currentUser.email + "<br>" +
-          "<strong>Phone:</strong> " + currentUser.phone;
+          "<strong>Phone:</strong> " + (currentUser.phone || "Not set");
       } else {
         loginActiveBanner.style.display = "none";
       }
@@ -2429,6 +2352,10 @@
     if (logoutBtn) {
       logoutBtn.style.display = currentUser ? "inline-flex" : "none";
     }
+    var googleLoginBtnEl = document.getElementById("google-login-btn");
+    var googleAuthDividerEl = document.getElementById("google-auth-divider");
+    if (googleLoginBtnEl) googleLoginBtnEl.style.display = currentUser ? "none" : "inline-flex";
+    if (googleAuthDividerEl) googleAuthDividerEl.style.display = currentUser ? "none" : "flex";
   }
 
   function openLoginModal(preferredMode) {
@@ -2471,7 +2398,7 @@
   }
 
   if (loginSubmitBtn) {
-    loginSubmitBtn.addEventListener("click", async function () {
+    loginSubmitBtn.addEventListener("click", function () {
       var uName = loginNameInput ? loginNameInput.value.trim() : "";
       var uEmail = loginEmailInput ? loginEmailInput.value.trim().toLowerCase() : "";
       var uPhone = loginPhoneInput ? loginPhoneInput.value.trim() : "";
@@ -2482,11 +2409,12 @@
         if (loginEmailInput) loginEmailInput.focus();
         return;
       }
-      if (uPass.length < 6) {
-        showToast("Password must be at least 6 characters");
+      if (uPass.length < 4) {
+        showToast("Password must be at least 4 characters");
         if (loginPasswordInput) loginPasswordInput.focus();
         return;
       }
+
       if (authMode === "register") {
         if (!uName) {
           showToast("Enter your full name");
@@ -2498,55 +2426,103 @@
           if (loginPhoneInput) loginPhoneInput.focus();
           return;
         }
+        var exists = userAccounts.some(function (acc) { return acc.email === uEmail; });
+        if (exists) {
+          showToast("Account already exists. Please login.");
+          setAuthMode("login");
+          return;
+        }
+
+        var newAcc = { name: uName, email: uEmail, phone: uPhone, password: uPass };
+        userAccounts.push(newAcc);
+        saveAccounts();
+        currentUser = { name: newAcc.name, email: newAcc.email, phone: newAcc.phone };
+        saveJsonStorage(USER_STORAGE_KEY, currentUser);
+        if (loginPasswordInput) loginPasswordInput.value = "";
+        syncUserUI();
+        closeLoginModal();
+        showToast("Account created • Logged in as " + newAcc.name);
+        return;
       }
 
-      var oldLabel = loginSubmitBtn.textContent;
-      loginSubmitBtn.disabled = true;
-      loginSubmitBtn.textContent = authMode === "register" ? "CREATING ACCOUNT..." : "SIGNING IN...";
-      try {
-        if (authMode === "register") {
-          var signup = await supabaseRequest("/auth/v1/signup", {
-            method: "POST",
-            body: JSON.stringify({ email: uEmail, password: uPass, data: { full_name: uName, phone: uPhone } })
-          });
-          if (signup && signup.access_token && signup.user) {
-            saveSupabaseSession(signup);
-            showToast("Account created • Logged in as " + uName);
-            closeLoginModal();
-          } else {
-            showToast("Account created. Please verify your email, then login.");
-            setAuthMode("login");
-          }
-        } else {
-          var login = await supabaseRequest("/auth/v1/token?grant_type=password", {
-            method: "POST",
-            body: JSON.stringify({ email: uEmail, password: uPass })
-          });
-          if (!saveSupabaseSession(login)) throw new Error("Login session was not received.");
-          showToast("Logged in as " + currentUser.name);
-          closeLoginModal();
-        }
-        if (loginPasswordInput) loginPasswordInput.value = "";
-      } catch (authError) {
-        showToast(authError.message || "Authentication failed. Please try again.");
-      } finally {
-        loginSubmitBtn.disabled = false;
-        loginSubmitBtn.textContent = oldLabel;
+      var matched = userAccounts.find(function (acc) {
+        return acc.email === uEmail && acc.password === uPass;
+      });
+      if (!matched) {
+        showToast("Account not found or wrong password. Create account first.");
+        return;
       }
+
+      currentUser = { name: matched.name, email: matched.email, phone: matched.phone };
+      saveJsonStorage(USER_STORAGE_KEY, currentUser);
+      if (loginPasswordInput) loginPasswordInput.value = "";
+      syncUserUI();
+      closeLoginModal();
+      showToast("Logged in as " + matched.name);
     });
   }
 
   if (logoutBtn) {
-    logoutBtn.addEventListener("click", async function () {
-      try {
-        if (await ensureValidSupabaseSession()) {
-          await supabaseRequest("/auth/v1/logout", { method: "POST", headers: authHeaders() });
-        }
-      } catch (logoutError) {}
-      clearSupabaseSession();
+    logoutBtn.addEventListener("click", function () {
+      currentUser = null;
+      localStorage.removeItem(USER_STORAGE_KEY);
       if (loginPasswordInput) loginPasswordInput.value = "";
+      syncUserUI();
       showToast("Logged out");
     });
+  }
+
+  var googleLoginBtn = document.getElementById("google-login-btn");
+  if (googleLoginBtn) {
+    googleLoginBtn.addEventListener("click", function () {
+      var redirectUrl = window.location.origin + window.location.pathname;
+      if (window.location.protocol === "file:") {
+        showToast("Run website via localhost or https://meatandcheese.github.io for Google Login");
+        return;
+      }
+      googleLoginBtn.disabled = true;
+      googleLoginBtn.textContent = "REDIRECTING TO GOOGLE...";
+      var authUrl = SUPABASE_URL + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(redirectUrl);
+      window.location.assign(authUrl);
+    });
+  }
+
+  async function handleGoogleOAuthCallback() {
+    var hash = window.location.hash || "";
+    if (hash.indexOf("access_token=") === -1 && hash.indexOf("error=") === -1) return;
+
+    var params = new URLSearchParams(hash.replace(/^#/, ""));
+    var oauthError = params.get("error_description") || params.get("error");
+    if (oauthError) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+      showToast("Google Login failed: " + oauthError);
+      return;
+    }
+
+    var accessToken = params.get("access_token");
+    var refreshToken = params.get("refresh_token") || "";
+    var expiresIn = Number(params.get("expires_in")) || 3600;
+    if (!accessToken) return;
+
+    try {
+      var userObj = await supabaseRequest("/auth/v1/user", {
+        method: "GET",
+        headers: { "Authorization": "Bearer " + accessToken }
+      });
+      if (userObj && userObj.id) {
+        saveSupabaseSession({
+          access_token: accessToken,
+          refresh_token: refreshToken,
+          expires_in: expiresIn,
+          user: userObj
+        });
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+        showToast("Signed in with Google as " + currentUser.name);
+      }
+    } catch (err) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+      showToast("Google session error: " + (err.message || "Please try again"));
+    }
   }
 
   var overlay = document.getElementById("cart-overlay"), drawer = document.getElementById("cart-drawer");
@@ -2653,47 +2629,25 @@
     if (navOrdersCount) navOrdersCount.textContent = String(orderHistory.length);
   }
 
-  async function openOrdersHistoryModal() {
+  function openOrdersHistoryModal() {
     if (!ordersOverlay || !ordersHistoryList) return;
-    if (!currentUser || !currentUser.id || !(await ensureValidSupabaseSession())) {
-      clearSupabaseSession();
-      openLoginModal("login");
-      showToast("Please login to view your orders");
-      return;
+    if (orderHistory.length === 0) {
+      ordersHistoryList.innerHTML = '<div class="cart-empty">No recent orders yet.<br>Place a delivery order from the cart to see it here.</div>';
+    } else {
+      ordersHistoryList.innerHTML = orderHistory.map(function (ord) {
+        var summaryText = ord.items.map(function (it) { return it.qty + "x " + it.name; }).join(", ");
+        return (
+          '<div class="history-card">' +
+            '<div class="history-card-head"><span>#' + ord.code + ' • ' + (ord.status || "Pending") + '</span><span>' + formatPKR(ord.total) + '</span></div>' +
+            '<div class="history-card-meta"><strong>' + summaryText + '</strong><br>' +
+            ord.paymentLabel + ' • ' + ord.phone + '<br>' +
+            ord.address + (ord.note ? ' • Note: ' + ord.note : '') + '</div>' +
+          '</div>'
+        );
+      }).join("");
     }
     ordersOverlay.classList.add("open");
     ordersOverlay.setAttribute("aria-hidden", "false");
-    ordersHistoryList.innerHTML = '<div class="cart-empty">Loading your orders...</div>';
-    try {
-      var rows = await supabaseRequest(
-        "/rest/v1/orders?select=*&user_id=eq." + encodeURIComponent(currentUser.id) + "&order=created_at.desc",
-        { method: "GET", headers: authHeaders() }
-      );
-      if (!Array.isArray(rows) || rows.length === 0) {
-        ordersHistoryList.innerHTML = '<div class="cart-empty">No orders yet.<br>Your placed orders will appear here.</div>';
-        if (navOrdersCount) navOrdersCount.textContent = "0";
-        return;
-      }
-      if (navOrdersCount) navOrdersCount.textContent = String(rows.length);
-      function safeText(value) {
-        return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
-          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[ch];
-        });
-      }
-      ordersHistoryList.innerHTML = rows.map(function (ord) {
-        var items = Array.isArray(ord.items) ? ord.items : [];
-        var summaryText = items.map(function (it) { return safeText(it.qty) + "x " + safeText(it.name); }).join(", ");
-        var payment = ord.payment_label || ord.paymentLabel || "";
-        return '<div class="history-card">' +
-          '<div class="history-card-head"><span>#' + safeText(ord.code) + ' • ' + safeText(ord.status || "Pending") + '</span><span>' + formatPKR(ord.total) + '</span></div>' +
-          '<div class="history-card-meta"><strong>' + summaryText + '</strong><br>' +
-          safeText(payment) + ' • ' + safeText(ord.phone) + '<br>' +
-          safeText(ord.address) + (ord.note ? ' • Note: ' + safeText(ord.note) : '') + '</div>' +
-          '</div>';
-      }).join("");
-    } catch (historyError) {
-      ordersHistoryList.innerHTML = '<div class="cart-empty">Could not load orders: ' + String(historyError.message || "Please try again").replace(/[&<>"']/g, "") + '</div>';
-    }
   }
 
   function closeOrdersHistoryModal() {
@@ -3000,15 +2954,9 @@
 
   var checkoutBtn = document.getElementById("checkout-btn");
   if (checkoutBtn) {
-    checkoutBtn.addEventListener("click", async function () {
+    checkoutBtn.addEventListener("click", function () {
       if (cart.length === 0) {
         showToast("Your cart is empty");
-        return;
-      }
-      if (!currentUser || !currentUser.id || !(await ensureValidSupabaseSession())) {
-        clearSupabaseSession();
-        openLoginModal("login");
-        showToast("Please login before placing your order");
         return;
       }
       var nameInput = document.getElementById("cust-name");
@@ -3061,43 +3009,6 @@
         fee: DELIVERY_FEE,
         total: subtotal + DELIVERY_FEE
       };
-
-      // Save the order to Supabase before showing a successful receipt.
-      checkoutBtn.disabled = true;
-      checkoutBtn.textContent = "SENDING ORDER...";
-      try {
-        var savedRows = await supabaseRequest("/rest/v1/orders", {
-          method: "POST",
-          headers: Object.assign({ "Prefer": "return=representation" }, authHeaders()),
-          body: JSON.stringify({
-            code: snapshot.code,
-            status: "Pending",
-            items: snapshot.items,
-            name: snapshot.name,
-            phone: snapshot.phone,
-            address: snapshot.address,
-            note: snapshot.note,
-            payment_label: snapshot.paymentLabel,
-            fee: snapshot.fee,
-            total: snapshot.total,
-            decision: null,
-            user_notified: false,
-            user_id: currentUser.id
-          })
-        });
-        if (!Array.isArray(savedRows) || !savedRows[0] || !savedRows[0].id) {
-          throw new Error("Order save confirmation was not received.");
-        }
-        snapshot.id = savedRows[0].id;
-        snapshot.created_at = savedRows[0].created_at || new Date().toISOString();
-      } catch (cloudError) {
-        console.error("Supabase order save failed:", cloudError);
-        showToast("Order not sent: " + (cloudError.message || "Please try again"));
-        return;
-      } finally {
-        checkoutBtn.disabled = false;
-        checkoutBtn.textContent = "Place Delivery Order";
-      }
 
       orderHistory.unshift(snapshot);
       if (orderHistory.length > 15) orderHistory = orderHistory.slice(0, 15);
@@ -3228,19 +3139,13 @@
   readScroll();
   applyMenuFilterAndSearch();
   syncUserUI();
-  if (supabaseSession && supabaseSession.access_token) {
-    ensureValidSupabaseSession().then(function (valid) {
-      if (!valid) syncUserUI();
-    });
-  }
+  handleGoogleOAuthCallback();
   updateCartUI();
   updateOrdersBadge();
   checkOrderDecisionUpdates();
+  loadBurgerSprites();
+  loadPizzaAndTraySprites();
   requestAnimationFrame(tick);
-  setTimeout(function () {
-    loadBurgerSprites();
-    loadPizzaAndTraySprites();
-  }, window.innerWidth <= 768 ? 120 : 20);
 })();
 </script>
 </body>
