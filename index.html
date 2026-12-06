@@ -715,10 +715,22 @@
 
   .payment-options {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 9px;
     margin-top: 6px;
   }
+  @media (max-width: 420px) {
+    .payment-options { grid-template-columns: 1fr; }
+  }
+  .online-details {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #fff9f0;
+    border: 1px dashed rgba(194, 81, 31, 0.35);
+  }
+  .online-details.show { display: block; }
   .pay-card {
     display: flex;
     flex-direction: column;
@@ -1263,8 +1275,23 @@
       <div class="payment-options" role="radiogroup" aria-label="Payment method">
         <button type="button" class="pay-card active" data-pay="cod">
           <span class="pay-name">Cash on Delivery</span>
-          <span class="pay-desc">Pay cash at doorstep upon delivery</span>
+          <span class="pay-desc">Pay cash at doorstep</span>
         </button>
+        <button type="button" class="pay-card" data-pay="jazzcash">
+          <span class="pay-name">JazzCash</span>
+          <span class="pay-desc">Mobile wallet transfer</span>
+        </button>
+        <button type="button" class="pay-card" data-pay="easypaisa">
+          <span class="pay-name">EasyPaisa</span>
+          <span class="pay-desc">Mobile wallet transfer</span>
+        </button>
+      </div>
+
+      <div class="online-details" id="online-payment-details">
+        <div class="field-group" style="margin-bottom:0;">
+          <label for="cust-txid">Transaction ID (TID)</label>
+          <input class="field-input" id="cust-txid" type="text" placeholder="Enter JazzCash / EasyPaisa TID">
+        </div>
       </div>
     </div>
   </div>
@@ -2619,6 +2646,8 @@
   var menuCards = document.querySelectorAll("#menu-cards-grid .card");
 
   var payCards = document.querySelectorAll(".pay-card");
+  var onlineDetailsBox = document.getElementById("online-payment-details");
+  var txidInput = document.getElementById("cust-txid");
 
   function setPaymentMethod(method) {
     selectedPayment = method || "cod";
@@ -2626,6 +2655,10 @@
       var isMatch = card.getAttribute("data-pay") === selectedPayment;
       card.classList.toggle("active", isMatch);
     });
+    var isWallet = selectedPayment === "jazzcash" || selectedPayment === "easypaisa";
+    if (onlineDetailsBox) {
+      onlineDetailsBox.classList.toggle("show", isWallet);
+    }
   }
 
   payCards.forEach(function (card) {
@@ -3026,6 +3059,8 @@
       var phoneVal = phoneInput ? phoneInput.value.trim() : "";
       var addressVal = addressInput ? addressInput.value.trim() : "";
       var noteVal = noteInput ? noteInput.value.trim() : "";
+      var txidVal = txidInput ? txidInput.value.trim() : "";
+      var isWallet = selectedPayment === "jazzcash" || selectedPayment === "easypaisa";
 
       if (!isValidPKPhone(phoneVal)) {
         showToast("Enter valid 11-digit phone (03XX...)");
@@ -3037,12 +3072,21 @@
         if (addressInput) addressInput.focus();
         return;
       }
+      if (isWallet && !txidVal) {
+        showToast("Please enter Transaction ID");
+        if (txidInput) txidInput.focus();
+        return;
+      }
 
       var subtotal = 0;
       for (var i = 0; i < cart.length; i++) {
         subtotal += cart[i].qty * cart[i].price;
       }
-      var payLabel = "Cash on Delivery";
+      var payLabel = selectedPayment === "jazzcash"
+        ? "JazzCash (TID: " + txidVal + ")"
+        : selectedPayment === "easypaisa"
+          ? "EasyPaisa (TID: " + txidVal + ")"
+          : "Cash on Delivery";
 
       var snapshot = {
         code: "MC-" + String(Math.floor(1000 + Math.random() * 9000)),
@@ -3068,6 +3112,8 @@
 
       cart = [];
       if (noteInput) noteInput.value = "";
+      if (txidInput) txidInput.value = "";
+      setPaymentMethod("cod");
       updateCartUI();
       closeCart();
       openReceiptModal(snapshot);
