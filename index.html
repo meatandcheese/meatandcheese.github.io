@@ -880,6 +880,8 @@
       <span>Orders</span>
       <span class="drawer-pill-badge" id="nav-orders-count">0</span>
     </a>
+    <a href="./admin.html" class="drawer-link" id="nav-admin-page"><span>Admin Page</span><span class="drawer-pill-badge">Live</span></a>
+    <a href="#admin" class="drawer-link" id="nav-admin" data-drawer-action><span>Admin Panel</span><span class="drawer-pill-badge">Orders</span></a>
     <a href="#login" class="drawer-link" id="nav-login" data-drawer-action>
       <span>Account</span>
       <span class="drawer-pill-badge" id="nav-login-label">Login</span>
@@ -2556,6 +2558,20 @@
   }
 
   var adminOverlay = document.getElementById("admin-modal-overlay");
+
+  var navAdmin = document.getElementById("nav-admin");
+  if (navAdmin) {
+    navAdmin.addEventListener("click", function (e) {
+      e.preventDefault();
+      setNavDrawerOpen(false);
+      if (adminOverlay) {
+        syncAdminGate();
+        adminOverlay.classList.add("open");
+        adminOverlay.setAttribute("aria-hidden", "false");
+      }
+    });
+  }
+
   var adminClose = document.getElementById("admin-modal-close");
   var adminGateBox = document.getElementById("admin-gate-box");
   var adminDashboardBox = document.getElementById("admin-dashboard-box");
@@ -3180,6 +3196,9 @@
       try {
         localStorage.setItem(ORDER_SIGNAL_KEY, JSON.stringify({ code: snapshot.code, ts: Date.now() }));
       } catch (e) {}
+      if (adminUnlocked) {
+        renderAdminDashboard();
+      }
 
       cart = [];
       if (noteInput) noteInput.value = "";
@@ -3298,7 +3317,12 @@
 
   window.addEventListener("storage", function (e) {
     if (e.key === ORDERS_STORAGE_KEY || e.key === ORDER_SIGNAL_KEY) {
+      orderHistory = loadJsonStorage(ORDERS_STORAGE_KEY, []);
+      updateOrdersBadge();
       checkOrderDecisionUpdates();
+      if (adminUnlocked) {
+        renderAdminDashboard();
+      }
     }
   });
 
