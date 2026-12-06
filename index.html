@@ -1275,6 +1275,27 @@
   var EMAIL_LOG_STORAGE_KEY = "meat_cheese_email_alerts_v1";
   var ORDER_SIGNAL_KEY = "meat_cheese_order_signal_v1";
 
+  // Supabase cloud orders configuration
+  var SUPABASE_URL = "https://gzrwtjyewhwnhzidoyyi.supabase.co";
+  var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0duVNCN4x1-xvIlAN-wmpw_pqxM4EYe";
+
+  async function supabaseRequest(path, options) {
+    options = options || {};
+    var headers = Object.assign({
+      "apikey": SUPABASE_PUBLISHABLE_KEY,
+      "Authorization": "Bearer " + SUPABASE_PUBLISHABLE_KEY,
+      "Content-Type": "application/json"
+    }, options.headers || {});
+    var response = await fetch(SUPABASE_URL + path, Object.assign({}, options, { headers: headers }));
+    var raw = await response.text();
+    var data = raw ? JSON.parse(raw) : null;
+    if (!response.ok) {
+      var message = data && (data.message || data.error_description || data.error) || ("HTTP " + response.status);
+      throw new Error(message);
+    }
+    return data;
+  }
+
   function formatPKR(amount) {
     var num = Math.round(Number(amount) || 0);
     return "PKR " + num.toLocaleString("en-US");
@@ -2892,7 +2913,7 @@
 
   var checkoutBtn = document.getElementById("checkout-btn");
   if (checkoutBtn) {
-    checkoutBtn.addEventListener("click", function () {
+    checkoutBtn.addEventListener("click", async function () {
       if (cart.length === 0) {
         showToast("Your cart is empty");
         return;
@@ -2947,6 +2968,42 @@
         fee: DELIVERY_FEE,
         total: subtotal + DELIVERY_FEE
       };
+
+      // Save the order to Supabase before showing a successful receipt.
+      checkoutBtn.disabled = true;
+      checkoutBtn.textContent = "SENDING ORDER...";
+      try {
+        var savedRows = await supabaseRequest("/rest/v1/orders", {
+          method: "POST",
+          headers: { "Prefer": "return=representation" },
+          body: JSON.stringify({
+            code: snapshot.code,
+            status: "Pending",
+            items: snapshot.items,
+            name: snapshot.name,
+            phone: snapshot.phone,
+            address: snapshot.address,
+            note: snapshot.note,
+            payment_label: snapshot.paymentLabel,
+            fee: snapshot.fee,
+            total: snapshot.total,
+            decision: null,
+            user_notified: false
+          })
+        });
+        if (!Array.isArray(savedRows) || !savedRows[0] || !savedRows[0].id) {
+          throw new Error("Order save confirmation was not received.");
+        }
+        snapshot.id = savedRows[0].id;
+        snapshot.created_at = savedRows[0].created_at || new Date().toISOString();
+      } catch (cloudError) {
+        console.error("Supabase order save failed:", cloudError);
+        showToast("Order not sent: " + (cloudError.message || "Please try again"));
+        return;
+      } finally {
+        checkoutBtn.disabled = false;
+        checkoutBtn.textContent = "Place Delivery Order";
+      }
 
       orderHistory.unshift(snapshot);
       if (orderHistory.length > 15) orderHistory = orderHistory.slice(0, 15);
