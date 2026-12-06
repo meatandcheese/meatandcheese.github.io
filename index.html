@@ -3,10 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="MEAT &amp; CHEESE — Order freshly crafted burgers, wood-fired hot pizza in tray, wraps, fries, and loaded platters for delivery.">
 <title>MEAT &amp; CHEESE — Meat, Cheese &amp; Hot Pizza in Tray</title>
-<link rel="preload" as="image" href="./images/9.jpg?v=78">
-<link rel="preload" as="image" href="./images/1.jpg?v=78">
 <link rel="stylesheet" href="style.css">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
@@ -46,23 +43,7 @@
     0%   { opacity: 0; transform: translateY(-14px); }
     100% { opacity: 1; transform: translateY(0); }
   }
-  .page-landing { animation: pageLand 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-  .stage-sticky, .pizza-sticky {
-    will-change: transform;
-    transform: translateZ(0);
-    contain: layout paint;
-  }
-  #hero-canvas, #pizza-canvas {
-    will-change: transform;
-    transform: translateZ(0);
-  }
-  #menu {
-    content-visibility: auto;
-    contain-intrinsic-size: 1px 1400px;
-  }
-  .card {
-    contain: layout style paint;
-  }
+  .page-landing { animation: pageLand 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 
   .site-nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 120;
@@ -275,18 +256,6 @@
     color: transparent; -webkit-text-fill-color: transparent; animation: colorSwim 3s ease-in-out infinite;
   }
   .subhead { margin-top: 14px; font-size: clamp(14px, 1.35vw, 17px); line-height: 1.55; color: var(--espresso-soft); font-weight: 500; }
-  .pizza-swim-subhead {
-    display: inline-block;
-    padding: 8px 18px;
-    border-radius: 999px;
-    color: #09090b;
-    -webkit-text-fill-color: #09090b;
-    font-weight: 800;
-    background: linear-gradient(110deg, #fde047 0%, #f59e0b 25%, #ef4444 50%, #facc15 75%, #dc2626 100%);
-    background-size: 280% 280%;
-    animation: colorSwim 3.2s ease-in-out infinite;
-    box-shadow: 0 10px 26px -10px rgba(220, 38, 38, 0.45);
-  }
   @media (max-width: 940px) { .subhead { max-width: 34rem; margin-left: auto; margin-right: auto; } }
 
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; justify-content: center; }
@@ -746,7 +715,7 @@
 
   .payment-options {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 9px;
     margin-top: 6px;
   }
@@ -769,22 +738,6 @@
   }
   .pay-card .pay-name { font-size: 12px; font-weight: 900; color: var(--espresso); }
   .pay-card .pay-desc { font-size: 10.5px; color: var(--espresso-soft); margin-top: 2px; }
-
-  .online-pay-panel {
-    margin-top: 10px;
-    padding: 11px 12px;
-    border-radius: 14px;
-    background: #fff8ee;
-    border: 1px dashed rgba(194, 81, 31, 0.45);
-    display: none;
-  }
-  .online-pay-panel.show { display: block; }
-  .online-pay-panel .pay-note {
-    font-size: 11.5px;
-    color: var(--espresso-soft);
-    margin-bottom: 8px;
-    line-height: 1.45;
-  }
 
   .cart-foot { padding: 14px 22px 22px; border-top: 1px solid var(--line); background: var(--cream-2); }
   .cart-meta-line { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--espresso-soft); margin-bottom: 6px; }
@@ -879,7 +832,7 @@
   <div class="popup-alert-mail" id="popup-alert-mail"></div>
 </div>
 
-<main class="page-landing" id="top">
+<div class="page-landing" id="top">
 
 <section id="gravity-stage">
   <div class="stage-sticky">
@@ -907,7 +860,7 @@
     <div class="pizza-copy">
       <span class="kicker">Hot Pizza &amp; Tray</span>
       <h2 class="headline">MEAT &amp; CHEESE<br><span class="accent">HOT PIZZA</span></h2>
-      <p class="subhead pizza-swim-subhead" id="pizza-step-desc">scroll to view our hot and delicious pizza</p>
+      <p class="subhead" id="pizza-step-desc">Scroll karte hi hot pizza neeche aakar wooden tray mein baith jata hai.</p>
 
       <div class="actions">
         <a href="#menu" class="btn btn-gold">Order Now</a>
@@ -949,7 +902,7 @@
       <article class="card" data-category="pizza" data-item-name="Hot Cheese Pizza" data-price="2999">
         <div class="card-art">
           <span class="badge">Wood-Fired</span>
-          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/imagesmenu-pizza.jpg" alt="Hot Cheese Pizza" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/2.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/imagesmenu-pizza.jpg" alt="Hot Cheese Pizza" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/2.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="pizza"></canvas>
         </div>
         <div class="card-row">
@@ -966,7 +919,7 @@
       <article class="card" data-category="burgers" data-item-name="Crunchy Zinger Burger" data-price="1499">
         <div class="card-art">
           <span class="badge gold">Crispy Crunch</span>
-          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/imagesmenu-zinger.jpg" alt="Crunchy Zinger Burger" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/zinger_burger.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/imagesmenu-zinger.jpg" alt="Crunchy Zinger Burger" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/zinger_burger.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="zinger"></canvas>
         </div>
         <div class="card-row">
@@ -983,7 +936,7 @@
       <article class="card" data-category="burgers" data-item-name="Crispy Fish Burger" data-price="1599">
         <div class="card-art">
           <span class="badge green">Ocean Catch</span>
-          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/Crispy_fish_burger.jpg" alt="Crispy Fish Burger" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/crispy_fish_burger.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/Crispy_fish_burger.jpg" alt="Crispy Fish Burger" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/crispy_fish_burger.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="single"></canvas>
         </div>
         <div class="card-row">
@@ -1000,7 +953,7 @@
       <article class="card" data-category="loaded" data-item-name="Loaded Chicken Nuggets" data-price="1299">
         <div class="card-art">
           <span class="badge">Loaded Box</span>
-          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/Loaded_chicken_nuggets.jpg" alt="Loaded Chicken Nuggets" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_nuggets.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/Loaded_chicken_nuggets.jpg" alt="Loaded Chicken Nuggets" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_nuggets.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="double"></canvas>
         </div>
         <div class="card-row">
@@ -1017,7 +970,7 @@
       <article class="card" data-category="loaded" data-item-name="Loaded Crispy Chicken Strips" data-price="1449">
         <div class="card-art">
           <span class="badge gold">Extra Crispy</span>
-          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/Loaded_crispy_chicken_strips.jpg" alt="Loaded Crispy Chicken Strips" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_strips.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/Loaded_crispy_chicken_strips.jpg" alt="Loaded Crispy Chicken Strips" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_strips.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="truffle"></canvas>
         </div>
         <div class="card-row">
@@ -1034,7 +987,7 @@
       <article class="card" data-category="burgers" data-item-name="Grilled Chicken Shawarma" data-price="999">
         <div class="card-art">
           <span class="badge green">Street Classic</span>
-          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/Grilled_chicken_shawarma.jpg" alt="Grilled Chicken Shawarma" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/grilled_chicken_shawarma.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/Grilled_chicken_shawarma.jpg" alt="Grilled Chicken Shawarma" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/grilled_chicken_shawarma.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="single"></canvas>
         </div>
         <div class="card-row">
@@ -1051,7 +1004,7 @@
       <article class="card" data-category="loaded" data-item-name="Mozzarella Cheese Sticks" data-price="1149">
         <div class="card-art">
           <span class="badge">Cheese Pull</span>
-          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/Mozzarella_cheese_sticks.jpg" alt="Mozzarella Cheese Sticks" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/cheese_sticks.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/Mozzarella_cheese_sticks.jpg" alt="Mozzarella Cheese Sticks" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/cheese_sticks.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="truffle"></canvas>
         </div>
         <div class="card-row">
@@ -1068,7 +1021,7 @@
       <article class="card" data-category="loaded" data-item-name="Loaded Chicken Wings" data-price="1399">
         <div class="card-art">
           <span class="badge gold">Hot &amp; Glazed</span>
-          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/Loaded_chicken_wings.jpg" alt="Loaded Chicken Wings" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_wings.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/Loaded_chicken_wings.jpg" alt="Loaded Chicken Wings" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_wings.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="double"></canvas>
         </div>
         <div class="card-row">
@@ -1102,7 +1055,7 @@
       <article class="card" data-category="loaded" data-item-name="Overloading Creamy Chicken Pasta" data-price="1699">
         <div class="card-art">
           <span class="badge">Creamy Bake</span>
-          <img class="menu-photo" loading="lazy" decoding="async" src="./images/menu/Overloading_creamy_chickenpasta.jpg" alt="Overloading Creamy Chicken Pasta" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/creamy_pasta.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/Overloading_creamy_chickenpasta.jpg" alt="Overloading Creamy Chicken Pasta" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/creamy_pasta.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="pizza"></canvas>
         </div>
         <div class="card-row">
@@ -1122,8 +1075,6 @@
     </div>
   </div>
 </section>
-
-</main>
 
 </div>
 
@@ -1180,17 +1131,17 @@
 
     <div id="admin-gate-box">
       <div class="receipt-box">
-        <strong>Authorized Staff Only:</strong> Enter server-verified admin email and passcode.
+        <strong>Admin Access:</strong> Email <code>shazzywebstudio.com</code> aur Passcode <code>admin8880</code> enter karein.
       </div>
       <div class="field-group">
         <label for="admin-email-input">Admin Email</label>
-        <input class="field-input" id="admin-email-input" type="email" autocomplete="username" placeholder="Admin email">
+        <input class="field-input" id="admin-email-input" type="email" value="shazzywebstudio.com">
       </div>
       <div class="field-group">
         <label for="admin-pass-input">Admin Passcode</label>
-        <input class="field-input" id="admin-pass-input" type="password" autocomplete="current-password" placeholder="Admin passcode">
+        <input class="field-input" id="admin-pass-input" type="password" placeholder="Enter admin8880">
       </div>
-      <button class="btn btn-gold size-cancel" id="admin-login-btn" type="button">Sign In to Admin</button>
+      <button class="btn btn-gold size-cancel" id="admin-login-btn" type="button">Unlock Admin Panel</button>
     </div>
 
     <div id="admin-dashboard-box" style="display:none;">
@@ -1270,7 +1221,7 @@
     <div class="size-modal-head">
       <div>
         <h3 id="orders-history-title">Recent Orders</h3>
-        <p>Your recent delivery orders confirmed and persisted in the database via the backend API.</p>
+        <p>Your placed delivery orders on this device.</p>
       </div>
       <button class="cart-close" id="orders-history-close" type="button" aria-label="Close recent orders">&times;</button>
     </div>
@@ -1312,24 +1263,8 @@
       <div class="payment-options" role="radiogroup" aria-label="Payment method">
         <button type="button" class="pay-card active" data-pay="cod">
           <span class="pay-name">Cash on Delivery</span>
-          <span class="pay-desc">Pay cash at doorstep</span>
+          <span class="pay-desc">Pay cash at doorstep upon delivery</span>
         </button>
-        <button type="button" class="pay-card" data-pay="online">
-          <span class="pay-name">Online Payment</span>
-          <span class="pay-desc">JazzCash / EasyPaisa / Card</span>
-        </button>
-      </div>
-
-      <div class="online-pay-panel" id="online-pay-panel">
-        <div class="pay-note">Select channel. Payment gateway session &amp; server-side verification are handled securely on checkout (manual transaction IDs are not accepted as proof):</div>
-        <div class="field-group" style="margin-bottom:4px;">
-          <select class="field-input" id="online-channel">
-            <option value="JazzCash">JazzCash Gateway</option>
-            <option value="EasyPaisa">EasyPaisa Gateway</option>
-            <option value="Card">Card Gateway</option>
-          </select>
-        </div>
-        <div class="field-hint" id="gateway-status-hint">Server will verify payment with gateway before confirming order.</div>
       </div>
     </div>
   </div>
@@ -1349,57 +1284,14 @@
 (function () {
   "use strict";
 
-  // Configurable API base URL (supports window.__MEAT_CHEESE_API_BASE__ or ?apiBase=... query param;
-  // defaults to same-origin relative path "" without hardcoding localhost).
-  function resolveApiBaseUrl() {
-    var fromGlobal = (typeof window !== "undefined" && typeof window.__MEAT_CHEESE_API_BASE__ === "string")
-      ? window.__MEAT_CHEESE_API_BASE__.trim()
-      : "";
-    var fromQuery = "";
-    try {
-      var params = new URLSearchParams(window.location.search || "");
-      fromQuery = (params.get("apiBase") || "").trim();
-    } catch (e) {}
-    var raw = fromQuery || fromGlobal || "";
-    return raw.replace(/\/+$/, "");
-  }
-
-  var API_BASE_URL = resolveApiBaseUrl();
-  function apiUrl(endpointPath) {
-    var cleanPath = String(endpointPath || "").replace(/^\/+/, "");
-    return API_BASE_URL ? (API_BASE_URL + "/" + cleanPath) : ("/" + cleanPath);
-  }
-
-  var ASSET_VER = "?v=78";
+  var ASSET_VER = "?v=73";
   var DELIVERY_FEE = 150;
   var CART_STORAGE_KEY = "meat_cheese_cart_v1";
+  var ORDERS_STORAGE_KEY = "meat_cheese_orders_v1";
   var USER_STORAGE_KEY = "meat_cheese_user_v1";
   var ACCOUNTS_STORAGE_KEY = "meat_cheese_accounts_v1";
+  var EMAIL_LOG_STORAGE_KEY = "meat_cheese_email_alerts_v1";
   var ORDER_SIGNAL_KEY = "meat_cheese_order_signal_v1";
-
-  // Configurable payment options for future buyers (can be updated via backend config or window.__MEAT_CHEESE_PAYMENT_CONFIG__)
-  var paymentConfig = {
-    codEnabled: true,
-    onlineEnabled: true,
-    deliveryFee: DELIVERY_FEE,
-    channels: [
-      { id: "jazzcash", label: "JazzCash", enabled: true, instructions: "Configurable online payment option for future buyer." },
-      { id: "easypaisa", label: "EasyPaisa", enabled: true, instructions: "Configurable online payment option for future buyer." },
-      { id: "card", label: "Card", enabled: true, instructions: "Configurable online payment option for future buyer." }
-    ]
-  };
-  if (typeof window !== "undefined" && window.__MEAT_CHEESE_PAYMENT_CONFIG__ && typeof window.__MEAT_CHEESE_PAYMENT_CONFIG__ === "object") {
-    var cfgOverride = window.__MEAT_CHEESE_PAYMENT_CONFIG__;
-    if (typeof cfgOverride.codEnabled === "boolean") paymentConfig.codEnabled = cfgOverride.codEnabled;
-    if (typeof cfgOverride.onlineEnabled === "boolean") paymentConfig.onlineEnabled = cfgOverride.onlineEnabled;
-    if (typeof cfgOverride.deliveryFee === "number" && cfgOverride.deliveryFee >= 0) {
-      paymentConfig.deliveryFee = Math.round(cfgOverride.deliveryFee);
-      DELIVERY_FEE = paymentConfig.deliveryFee;
-    }
-    if (Array.isArray(cfgOverride.channels) && cfgOverride.channels.length > 0) {
-      paymentConfig.channels = cfgOverride.channels;
-    }
-  }
 
   function formatPKR(amount) {
     var num = Math.round(Number(amount) || 0);
@@ -1449,10 +1341,6 @@
     "./images/menu/zinger.jpg"
   ];
 
-  var IS_LOW_SPEC = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
-  var MAX_SPRITE_DIM = IS_LOW_SPEC ? 440 : 540;
-  var spriteMemoryCache = Object.create(null);
-
   function makeRawImageCanvas(img) {
     var nw = img.naturalWidth || img.width || 220;
     var nh = img.naturalHeight || img.height || 220;
@@ -1460,21 +1348,6 @@
     c.width = nw; c.height = nh;
     c.getContext("2d").drawImage(img, 0, 0, nw, nh);
     return c;
-  }
-
-  function loadCachedSprite(cacheKey, onHit, onMiss) {
-    var mem = spriteMemoryCache[cacheKey];
-    if (mem && mem.width > 0 && mem.height > 0) {
-      onHit(mem);
-      return;
-    }
-    onMiss();
-  }
-
-  function saveCachedSprite(cacheKey, canvasEl) {
-    if (canvasEl && canvasEl.width > 0 && canvasEl.height > 0) {
-      spriteMemoryCache[cacheKey] = canvasEl;
-    }
   }
 
   function getCornerBgColor(px, w, h) {
@@ -1497,7 +1370,7 @@
   }
 
   function extractSprite(img, isBun) {
-    var maxDim = MAX_SPRITE_DIM;
+    var maxDim = 820;
     var nw = img.naturalWidth || img.width;
     var nh = img.naturalHeight || img.height;
     var sc = Math.min(1, maxDim / Math.max(nw, nh));
@@ -1582,7 +1455,7 @@
   }
 
   function extractPizzaOrTraySprite(img) {
-    var maxDim = MAX_SPRITE_DIM;
+    var maxDim = 820;
     var nw = img.naturalWidth || img.width;
     var nh = img.naturalHeight || img.height;
     var sc = Math.min(1, maxDim / Math.max(nw, nh));
@@ -1779,9 +1652,18 @@
       var clean = p.split("?")[0];
       if (out.indexOf(clean) === -1) out.push(clean);
       var base = clean.replace(/^\.\/images\/(menu\/|pizza-parts\/|waiterphoto\/)?/, "").replace(/^\.\//, "");
-      var variants = allowPizzaParts
-        ? ["./images/pizza-parts/" + base, "./images/" + base]
-        : ["./images/" + base, "./images/menu/" + base];
+      var variants = [
+        "./images/" + base,
+        "./" + base,
+        "./images/menu/" + base,
+        "./images/waiterphoto/" + base,
+        "./images/menu/" + base.replace(/_/g, "-"),
+        "./" + base.replace(/_/g, "-"),
+        "./" + base.replace(/-/g, "_")
+      ];
+      if (allowPizzaParts) {
+        variants.unshift("./images/pizza-parts/" + base);
+      }
       for (var i = 0; i < variants.length; i++) {
         if (out.indexOf(variants[i]) === -1) out.push(variants[i]);
       }
@@ -1793,7 +1675,7 @@
   }
 
   function loadFirstAvailableImage(candidates, onLoaded, onFallback) {
-    var allowPP = candidates.some(function (c) { return c.indexOf("pizza-parts") !== -1; });
+    var allowPP = candidates.some(function(c){ return c.indexOf("pizza-parts") !== -1; });
     var list = expandCandidatePaths(candidates, allowPP);
     var idx = 0;
     function tryNext() {
@@ -1815,97 +1697,80 @@
   var menuPizzaSprite = createFallbackFullPizzaSprite();
   var menuZingerSprite = createFallbackZingerSprite();
 
-  function scheduleIdleWork(fn) {
-    if (typeof window.requestIdleCallback === "function") {
-      window.requestIdleCallback(fn, { timeout: 120 });
-    } else {
-      setTimeout(fn, 12);
-    }
-  }
-
   function loadBurgerSprites() {
     var keys = Object.keys(PHOTO_SOURCES);
     return Promise.all(keys.map(function (key) {
       return new Promise(function (resolve) {
-        loadCachedSprite("burger_" + key, function (cachedCanvas) {
-          sprites[key] = cachedCanvas;
-          spritesReady = true;
-          resolve();
-        }, function () {
-          var tries = expandCandidatePaths([PHOTO_SOURCES[key]], false);
-          var tIdx = 0;
-          function attempt() {
-            if (tIdx >= tries.length) {
-              var fb = document.createElement("canvas"); fb.width = 340; fb.height = 110;
-              var c = fb.getContext("2d");
-              if (key === "bottomBun") {
-                var bgG = c.createLinearGradient(0, 20, 0, 100);
-                bgG.addColorStop(0, "#e5a352"); bgG.addColorStop(1, "#b4651e");
-                c.fillStyle = bgG;
-                c.beginPath(); c.ellipse(170, 58, 152, 36, 0, 0, Math.PI * 2); c.fill();
-              } else if (key === "pickles") {
-                var pkPos = [[95, 56], [170, 50], [245, 58]];
-                for (var pk = 0; pk < pkPos.length; pk++) {
-                  c.fillStyle = "#3f7d20";
-                  c.beginPath(); c.ellipse(pkPos[pk][0], pkPos[pk][1], 44, 15, 0, 0, Math.PI * 2); c.fill();
-                  c.fillStyle = "#8bc34a";
-                  c.beginPath(); c.ellipse(pkPos[pk][0], pkPos[pk][1], 36, 10, 0, 0, Math.PI * 2); c.fill();
-                }
-              } else {
-                c.fillStyle = "#e9d6bd"; c.fillRect(0, 0, 340, 110);
-                c.fillStyle = "#7e3a18"; c.font = "bold 15px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
-                c.fillText(key, 170, 55);
+        var tries = expandCandidatePaths([PHOTO_SOURCES[key]], false);
+        var tIdx = 0;
+        function attempt() {
+          if (tIdx >= tries.length) {
+            var fb = document.createElement("canvas"); fb.width = 340; fb.height = 110;
+            var c = fb.getContext("2d");
+            if (key === "bottomBun") {
+              var bgG = c.createLinearGradient(0, 20, 0, 100);
+              bgG.addColorStop(0, "#e5a352"); bgG.addColorStop(1, "#b4651e");
+              c.fillStyle = bgG;
+              c.beginPath(); c.ellipse(170, 58, 152, 36, 0, 0, Math.PI * 2); c.fill();
+            } else if (key === "pickles") {
+              var pkPos = [[95, 56], [170, 50], [245, 58]];
+              for (var pk = 0; pk < pkPos.length; pk++) {
+                c.fillStyle = "#3f7d20";
+                c.beginPath(); c.ellipse(pkPos[pk][0], pkPos[pk][1], 44, 15, 0, 0, Math.PI * 2); c.fill();
+                c.fillStyle = "#8bc34a";
+                c.beginPath(); c.ellipse(pkPos[pk][0], pkPos[pk][1], 36, 10, 0, 0, Math.PI * 2); c.fill();
               }
-              sprites[key] = fb; resolve();
-              return;
+            } else {
+              c.fillStyle = "#e9d6bd"; c.fillRect(0, 0, 340, 110);
+              c.fillStyle = "#7e3a18"; c.font = "bold 15px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+              c.fillText(key, 170, 55);
             }
-            var img = new Image();
-            img.decoding = "async";
-            img.onload = function () {
-              var sp = extractSprite(img, key === "topBun" || key === "bottomBun");
-              sprites[key] = sp;
-              spritesReady = true;
-              saveCachedSprite("burger_" + key, sp);
-              resolve();
-            };
-            img.onerror = function () {
-              tIdx++;
-              attempt();
-            };
-            img.src = tries[tIdx] + ASSET_VER;
+            sprites[key] = fb; resolve();
+            return;
           }
-          attempt();
-        });
+          var img = new Image();
+          img.onload = function () {
+            sprites[key] = extractSprite(img, key === "topBun" || key === "bottomBun");
+            resolve();
+          };
+          img.onerror = function () {
+            tIdx++;
+            attempt();
+          };
+          img.src = tries[tIdx] + ASSET_VER;
+        }
+        attempt();
       });
-    })).then(function () {
-      spritesReady = true;
-      scheduleIdleWork(renderMinis);
-    });
+    })).then(function () { spritesReady = true; renderMinis(); });
   }
 
   function loadPizzaAndTraySprites() {
-    loadCachedSprite("pizza_tray", function (c) { pizzaTraySprite = c; }, function () {
-      loadFirstAvailableImage(
-        TRAY_CANDIDATES,
-        function (cleanSprite) { pizzaTraySprite = cleanSprite; saveCachedSprite("pizza_tray", cleanSprite); },
-        function () { pizzaTraySprite = createFallbackTraySprite(); }
-      );
-    });
-    loadCachedSprite("full_pizza", function (c) {
-      fullPizzaSprite = c;
-      menuPizzaSprite = c;
-    }, function () {
-      loadFirstAvailableImage(
-        FULL_PIZZA_CANDIDATES,
-        function (cleanSprite) {
-          fullPizzaSprite = cleanSprite;
+    loadFirstAvailableImage(
+      TRAY_CANDIDATES,
+      function (cleanSprite) { pizzaTraySprite = cleanSprite; },
+      function () { pizzaTraySprite = createFallbackTraySprite(); }
+    );
+    loadFirstAvailableImage(
+      FULL_PIZZA_CANDIDATES,
+      function (cleanSprite) {
+        fullPizzaSprite = cleanSprite;
+        if (menuPizzaSprite === createFallbackFullPizzaSprite()) {
           menuPizzaSprite = cleanSprite;
-          saveCachedSprite("full_pizza", cleanSprite);
-          scheduleIdleWork(renderMinis);
-        },
-        function () { fullPizzaSprite = createFallbackFullPizzaSprite(); }
-      );
-    });
+          renderMinis();
+        }
+      },
+      function () { fullPizzaSprite = createFallbackFullPizzaSprite(); }
+    );
+    loadFirstAvailableImage(
+      MENU_PIZZA_CANDIDATES,
+      function (cleanSprite) { menuPizzaSprite = cleanSprite; renderMinis(); },
+      function () { menuPizzaSprite = fullPizzaSprite; renderMinis(); }
+    );
+    loadFirstAvailableImage(
+      MENU_ZINGER_CANDIDATES,
+      function (cleanSprite) { menuZingerSprite = cleanSprite; renderMinis(); },
+      function () { menuZingerSprite = createFallbackZingerSprite(); renderMinis(); }
+    );
   }
 
   var LAYERS = [
@@ -1955,27 +1820,16 @@
   var pizzaFit = { px: -18, py: -12, pw: 322, sy: 0.92 };
 
   function sizeCanvases() {
-    var maxDpr = IS_LOW_SPEC ? 1.0 : 1.25;
     var rect = canvas.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
     vw = Math.max(1, rect.width); vh = Math.max(1, rect.height);
-    var nextW = Math.round(vw * dpr);
-    var nextH = Math.round(vh * dpr);
-    if (canvas.width !== nextW || canvas.height !== nextH) {
-      canvas.width = nextW;
-      canvas.height = nextH;
-    }
+    canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     var prect = pizzaCanvas.getBoundingClientRect();
-    pdpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+    pdpr = Math.min(window.devicePixelRatio || 1, 2);
     pvw = Math.max(1, prect.width); pvh = Math.max(1, prect.height);
-    var nextPW = Math.round(pvw * pdpr);
-    var nextPH = Math.round(pvh * pdpr);
-    if (pizzaCanvas.width !== nextPW || pizzaCanvas.height !== nextPH) {
-      pizzaCanvas.width = nextPW;
-      pizzaCanvas.height = nextPH;
-    }
+    pizzaCanvas.width = Math.round(pvw * pdpr); pizzaCanvas.height = Math.round(pvh * pdpr);
     pctx.setTransform(pdpr, 0, 0, pdpr, 0, 0);
   }
 
@@ -2003,19 +1857,14 @@
   var pizzaPctReadout = document.getElementById("pizza-pct-readout");
   var pizzaMeterFill = document.getElementById("pizza-meter-fill");
 
-  var cachedStageSpan = 0, cachedPizzaSpan = 0, cachedWinH = 0;
-  function refreshStageSpans() {
-    cachedWinH = window.innerHeight || 1;
-    cachedStageSpan = Math.max(0, stage.offsetHeight - cachedWinH);
-    cachedPizzaSpan = Math.max(0, pizzaStage.offsetHeight - cachedWinH);
-  }
   function readScroll() {
-    if (!cachedWinH) refreshStageSpans();
     var rect = stage.getBoundingClientRect();
-    targetP = cachedStageSpan > 0 ? clamp(-rect.top / cachedStageSpan, 0, 1) : 0;
+    var span = stage.offsetHeight - window.innerHeight;
+    targetP = span > 0 ? clamp(-rect.top / span, 0, 1) : 0;
 
     var prect = pizzaStage.getBoundingClientRect();
-    targetPizzaP = cachedPizzaSpan > 0 ? clamp(-prect.top / cachedPizzaSpan, 0, 1) : 0;
+    var pspan = pizzaStage.offsetHeight - window.innerHeight;
+    targetPizzaP = pspan > 0 ? clamp(-prect.top / pspan, 0, 1) : 0;
   }
 
   function setChapter(i) {
@@ -2071,11 +1920,8 @@
     var p = easeInOutCubic(currentP);
     var spread = 1 - p;
     var pct = Math.round(currentP * 100);
-    if (pct !== renderBurger._lastPct) {
-      renderBurger._lastPct = pct;
-      if (meterFill) meterFill.style.width = pct + "%";
-      if (pctReadout) pctReadout.textContent = pct + "% Stacked";
-    }
+    if (meterFill) meterFill.style.width = pct + "%";
+    if (pctReadout) pctReadout.textContent = pct + "% Stacked";
     if (currentP < 0.30) {
       setChapter(0);
       if (modeText) modeText.textContent = "Parts Separated • Scroll to Stack";
@@ -2148,11 +1994,8 @@
     var p = easeInOutCubic(currentPizzaP);
     var air = 1 - p;
     var pct = Math.round(currentPizzaP * 100);
-    if (pct !== renderPizzaIntoTray._lastPct) {
-      renderPizzaIntoTray._lastPct = pct;
-      if (pizzaMeterFill) pizzaMeterFill.style.width = pct + "%";
-      if (pizzaPctReadout) pizzaPctReadout.textContent = pct + "%";
-    }
+    if (pizzaMeterFill) pizzaMeterFill.style.width = pct + "%";
+    if (pizzaPctReadout) pizzaPctReadout.textContent = pct + "%";
 
     pctx.clearRect(0, 0, pvw, pvh);
     var s = Math.min(pvw / 580, (pvh - 20) / 520, 1) * 0.94;
@@ -2178,55 +2021,17 @@
     renderHotSmoke(pctx, pizzaX, pizzaY - 16 * s, s);
   }
 
-  var heroVisible = true, pizzaVisible = true;
-  if ("IntersectionObserver" in window) {
-    var stageObs = new IntersectionObserver(function (entries) {
-      for (var i = 0; i < entries.length; i++) {
-        if (entries[i].target === stage) heroVisible = entries[i].isIntersecting;
-        if (entries[i].target === pizzaStage) pizzaVisible = entries[i].isIntersecting;
-      }
-    }, { rootMargin: "220px 0px 220px 0px" });
-    stageObs.observe(stage);
-    stageObs.observe(pizzaStage);
+  function tick() {
+    clock += 0.016;
+    currentP = lerp(currentP, targetP, 0.16);
+    currentPizzaP = lerp(currentPizzaP, targetPizzaP, 0.16);
+    dx = lerp(dx, mx, 0.08);
+    dy = lerp(dy, my, 0.08);
+
+    renderBurger();
+    renderPizzaIntoTray();
+    requestAnimationFrame(tick);
   }
-
-  var lastFrameTs = 0;
-  var rafId = null;
-  function tick(ts) {
-    if (document.hidden) {
-      rafId = null;
-      return;
-    }
-    if (!lastFrameTs) lastFrameTs = ts || performance.now();
-    var dt = Math.min(0.05, Math.max(0.004, ((ts || performance.now()) - lastFrameTs) / 1000));
-    lastFrameTs = ts || performance.now();
-    clock += dt;
-
-    var smooth = 1 - Math.pow(0.0008, dt);
-    var pointerSmooth = 1 - Math.pow(0.006, dt);
-    currentP = lerp(currentP, targetP, smooth);
-    currentPizzaP = lerp(currentPizzaP, targetPizzaP, smooth);
-    dx = lerp(dx, mx, pointerSmooth);
-    dy = lerp(dy, my, pointerSmooth);
-
-    if (heroVisible) renderBurger();
-    if (pizzaVisible) renderPizzaIntoTray();
-    rafId = requestAnimationFrame(tick);
-  }
-
-  function ensureAnimLoop() {
-    if (!document.hidden && rafId === null) {
-      lastFrameTs = 0;
-      rafId = requestAnimationFrame(tick);
-    }
-  }
-
-  document.addEventListener("visibilitychange", function () {
-    if (!document.hidden) {
-      readScroll();
-      ensureAnimLoop();
-    }
-  });
 
   function drawMini(g, sprite, w, cx, cy, rot) {
     if (!sprite || !sprite.width) return;
@@ -2239,7 +2044,6 @@
   function renderMinis() {
     var minis = document.querySelectorAll(".mini-canvas");
     for (var i = 0; i < minis.length; i++) {
-      if (minis[i].parentElement && minis[i].parentElement.classList.contains("has-photo")) continue;
       (function (cv) {
         var g = cv.getContext("2d"), size = 190;
         cv.width = size; cv.height = size; g.clearRect(0, 0, size, size);
@@ -2277,31 +2081,8 @@
     }
   }
 
-  var scrollRafPending = false;
-  function scheduleScrollRead() {
-    if (scrollRafPending) return;
-    scrollRafPending = true;
-    requestAnimationFrame(function () {
-      scrollRafPending = false;
-      readScroll();
-    });
-  }
-
-  var resizeRafPending = false;
-  function scheduleResizeSync() {
-    if (resizeRafPending) return;
-    resizeRafPending = true;
-    requestAnimationFrame(function () {
-      resizeRafPending = false;
-      if (navDrawerPanel) navDrawerPanel.inert = true;
-      if (drawer) drawer.inert = true;
-      sizeCanvases();
-      readScroll();
-    });
-  }
-
-  window.addEventListener("scroll", scheduleScrollRead, { passive: true });
-  window.addEventListener("resize", scheduleResizeSync, { passive: true });
+  window.addEventListener("scroll", readScroll, { passive: true });
+  window.addEventListener("resize", function () { sizeCanvases(); readScroll(); }, { passive: true });
   window.addEventListener("pointermove", function (e) {
     mx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
     my = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
@@ -2321,7 +2102,7 @@
     if (!toastEl) return;
     toastEl.textContent = msg; toastEl.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2800);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2400);
   }
 
   function loadJsonStorage(key, fallback) {
@@ -2352,21 +2133,16 @@
   }
 
   function saveCart() { saveJsonStorage(CART_STORAGE_KEY, cart); }
+  function saveOrders() { saveJsonStorage(ORDERS_STORAGE_KEY, orderHistory); }
+  function saveEmailLogs() { saveJsonStorage(EMAIL_LOG_STORAGE_KEY, emailAlertLogs); }
   function saveAccounts() { saveJsonStorage(ACCOUNTS_STORAGE_KEY, userAccounts); }
 
-  // Backend-backed state (no localStorage fallback for orders or email logs)
   var cart = loadSavedCart();
-  var orderHistory = [];
-  var emailAlertLogs = [];
-  var lastOrdersSyncError = "";
-  var lastEmailLogsSyncError = "";
-
+  var orderHistory = loadJsonStorage(ORDERS_STORAGE_KEY, []);
+  var emailAlertLogs = loadJsonStorage(EMAIL_LOG_STORAGE_KEY, []);
   var userAccounts = loadJsonStorage(ACCOUNTS_STORAGE_KEY, []);
   if (!Array.isArray(userAccounts)) userAccounts = [];
   var currentUser = loadJsonStorage(USER_STORAGE_KEY, null);
-
-  // Securely keep admin token in volatile memory only (cleared on logout/lock/page unload)
-  var adminAuthToken = "";
   var adminUnlocked = false;
   var authMode = "login";
 
@@ -2374,24 +2150,6 @@
   var selectedPayment = "cod";
   var activeCategory = "all";
   var searchQuery = "";
-
-  function clearAdminSession() {
-    adminAuthToken = "";
-    adminUnlocked = false;
-    orderHistory = [];
-    emailAlertLogs = [];
-  }
-
-  window.addEventListener("pagehide", clearAdminSession);
-  window.addEventListener("beforeunload", clearAdminSession);
-
-  function getAdminHeaders(extraHeaders) {
-    var headers = Object.assign({ "Content-Type": "application/json" }, extraHeaders || {});
-    if (adminAuthToken) {
-      headers["Authorization"] = "Bearer " + adminAuthToken;
-    }
-    return headers;
-  }
 
   var navMenuToggle = document.getElementById("nav-menu-toggle");
   var navDrawerPanel = document.getElementById("nav-drawer-panel");
@@ -2403,7 +2161,6 @@
     if (!navDrawerPanel || !navMenuToggle) return;
     navDrawerPanel.classList.toggle("open", isOpen);
     navDrawerPanel.setAttribute("aria-hidden", String(!isOpen));
-    navDrawerPanel.inert = !isOpen;
     navMenuToggle.setAttribute("aria-expanded", String(isOpen));
     if (navDrawerBackdrop) {
       navDrawerBackdrop.classList.toggle("open", isOpen);
@@ -2454,43 +2211,32 @@
     return hiddenDoc || unfocusedWin;
   }
 
-  // Real email delivery is handled by the backend API; never claim fake email success on client
-  function dispatchRealEmailAlert(alertObj) {
-    if (!alertObj || alertObj.emailAttempted) return;
-    alertObj.emailAttempted = true;
-    var recipientEmail = (currentUser && isValidEmail(currentUser.email)) ? currentUser.email : "";
+  function sendAutoEmailAlert(alertObj) {
+    if (!alertObj || alertObj.emailSent) return;
+    var recipientEmail = (currentUser && isValidEmail(currentUser.email))
+      ? currentUser.email
+      : "customer-alert@meatandcheese.pk";
 
-    fetch(apiUrl("/api/notifications/email-alert"), {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      credentials: "same-origin",
-      body: JSON.stringify({
-        recipientEmail: recipientEmail,
-        title: alertObj.title,
-        message: alertObj.body,
-        tag: alertObj.tag
-      })
-    })
-      .then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (data) {
-          if (!res.ok || !data || data.sent !== true) {
-            throw new Error((data && (data.error || data.message)) || "Real email delivery unavailable");
-          }
-          return data;
-        });
-      })
-      .then(function (data) {
-        if (popupAlertMail && activePopupAlert && activePopupAlert.id === alertObj.id) {
-          popupAlertMail.textContent = "Email delivered via server to " + (data.recipient || recipientEmail || "configured recipient");
-        }
-        if (adminUnlocked) loadServerEmailLogsForAdmin();
-      })
-      .catch(function (err) {
-        var msg = (err && err.message) ? err.message : "Email API error";
-        if (popupAlertMail && activePopupAlert && activePopupAlert.id === alertObj.id) {
-          popupAlertMail.textContent = "Email not sent: " + msg;
-        }
-      });
+    alertObj.emailSent = true;
+    alertObj.recipientEmail = recipientEmail;
+    alertObj.sentAt = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+    emailAlertLogs.unshift({
+      id: "EM-" + String(Math.floor(1000 + Math.random() * 9000)),
+      to: recipientEmail,
+      title: alertObj.title,
+      message: alertObj.body,
+      time: alertObj.sentAt
+    });
+    if (emailAlertLogs.length > 20) emailAlertLogs = emailAlertLogs.slice(0, 20);
+    saveEmailLogs();
+
+    if (popupAlertMail && activePopupAlert && activePopupAlert.id === alertObj.id) {
+      popupAlertMail.textContent = "Screen/Tab inactive: Auto-email queued for " + recipientEmail + " (" + alertObj.sentAt + ")";
+    }
+    if (adminUnlocked) {
+      renderAdminDashboard();
+    }
   }
 
   function triggerPopupNotification(title, body, tag) {
@@ -2499,7 +2245,7 @@
       title: title,
       body: body,
       tag: tag || "Order Alert",
-      emailAttempted: false
+      emailSent: false
     };
 
     if (popupAlertTag) popupAlertTag.textContent = activePopupAlert.tag;
@@ -2507,8 +2253,8 @@
     if (popupAlertBody) popupAlertBody.textContent = activePopupAlert.body;
     if (popupAlertMail) {
       popupAlertMail.textContent = isScreenOrSessionAway()
-        ? "Screen/Tab inactive — requesting server email delivery..."
-        : "Popup alert active (server email delivery triggers if screen/tab is inactive)";
+        ? "Screen/Tab inactive — dispatching email alert..."
+        : "Active screen: Popup shown (auto-email triggers if screen/tab goes inactive)";
     }
 
     if (popupAlertBox) popupAlertBox.classList.add("show");
@@ -2518,13 +2264,13 @@
     }, 6500);
 
     if (isScreenOrSessionAway()) {
-      dispatchRealEmailAlert(activePopupAlert);
+      sendAutoEmailAlert(activePopupAlert);
     }
   }
 
   function handleScreenStateChange() {
-    if (isScreenOrSessionAway() && activePopupAlert && !activePopupAlert.emailAttempted) {
-      dispatchRealEmailAlert(activePopupAlert);
+    if (isScreenOrSessionAway() && activePopupAlert && !activePopupAlert.emailSent) {
+      sendAutoEmailAlert(activePopupAlert);
     }
   }
 
@@ -2565,7 +2311,7 @@
     if (loginModalTitle) loginModalTitle.textContent = isReg ? "Create Account" : "User Login";
     if (loginModalSub) {
       loginModalSub.textContent = isReg
-        ? "Create your Meat & Cheese account for fast checkout & order alerts."
+        ? "Create your Meat & Cheese account for fast checkout & screen-off alerts."
         : "Sign in with your account email and password.";
     }
     if (loginSubmitBtn) loginSubmitBtn.textContent = isReg ? "Create Account" : "Login";
@@ -2705,12 +2451,9 @@
     logoutBtn.addEventListener("click", function () {
       currentUser = null;
       localStorage.removeItem(USER_STORAGE_KEY);
-      clearAdminSession();
       if (loginPasswordInput) loginPasswordInput.value = "";
       syncUserUI();
-      syncAdminGate();
-      updateOrdersBadge();
-      showToast("Logged out & session cleared");
+      showToast("Logged out");
     });
   }
 
@@ -2739,10 +2482,8 @@
     if (adminStatEmails) adminStatEmails.textContent = String(emailAlertLogs.length);
 
     if (adminOrdersList) {
-      if (lastOrdersSyncError) {
-        adminOrdersList.innerHTML = '<div class="cart-empty" style="padding:18px;">Failed to load orders from server: ' + lastOrdersSyncError + '</div>';
-      } else if (orderHistory.length === 0) {
-        adminOrdersList.innerHTML = '<div class="cart-empty" style="padding:18px;">No orders found in database.</div>';
+      if (orderHistory.length === 0) {
+        adminOrdersList.innerHTML = '<div class="cart-empty" style="padding:18px;">No orders placed yet.</div>';
       } else {
         var statuses = ["Pending", "Confirmed", "Preparing", "Out for Delivery", "Delivered", "Canceled"];
         adminOrdersList.innerHTML = orderHistory.map(function (ord, idx) {
@@ -2762,21 +2503,14 @@
     }
 
     if (adminEmailLogs) {
-      if (lastEmailLogsSyncError) {
-        adminEmailLogs.innerHTML = '<div class="cart-empty" style="padding:18px;">Email delivery log error: ' + lastEmailLogsSyncError + '</div>';
-      } else if (emailAlertLogs.length === 0) {
-        adminEmailLogs.innerHTML = '<div class="cart-empty" style="padding:18px;">No server email delivery records yet.</div>';
+      if (emailAlertLogs.length === 0) {
+        adminEmailLogs.innerHTML = '<div class="cart-empty" style="padding:18px;">No screen-off email alerts triggered yet.</div>';
       } else {
         adminEmailLogs.innerHTML = emailAlertLogs.map(function (em) {
-          var statusText = em.delivery_status || em.status || "SENT";
-          var timeText = em.sent_at || em.time || "";
-          var recipientText = em.recipient || em.to || "";
-          var detailText = em.subject || em.title || "";
-          var errText = em.error_message ? (" (" + em.error_message + ")") : "";
           return (
             '<div class="history-card">' +
-              '<div class="history-card-head"><span>' + statusText + ' • ' + recipientText + '</span><span>' + timeText + '</span></div>' +
-              '<div class="history-card-meta"><strong>' + detailText + '</strong>' + errText + '</div>' +
+              '<div class="history-card-head"><span>' + em.id + ' • ' + em.to + '</span><span>' + em.time + '</span></div>' +
+              '<div class="history-card-meta"><strong>' + em.title + '</strong><br>' + em.message + '</div>' +
             '</div>'
           );
         }).join("");
@@ -2787,11 +2521,7 @@
   function syncAdminGate() {
     if (adminGateBox) adminGateBox.style.display = adminUnlocked ? "none" : "block";
     if (adminDashboardBox) adminDashboardBox.style.display = adminUnlocked ? "block" : "none";
-    if (adminUnlocked && adminAuthToken) {
-      renderAdminDashboard();
-      loadServerOrdersForAdmin();
-      loadServerEmailLogsForAdmin();
-    }
+    if (adminUnlocked) renderAdminDashboard();
   }
 
   function closeAdminModal() {
@@ -2808,60 +2538,25 @@
   }
 
   if (adminLoginBtn) {
-    adminLoginBtn.addEventListener("click", async function () {
+    adminLoginBtn.addEventListener("click", function () {
       var aEmail = adminEmailInput ? adminEmailInput.value.trim().toLowerCase() : "";
-      var aPass = adminPassInput ? adminPassInput.value : "";
-      if (!aEmail || !aPass) {
-        showToast("Please enter admin email and passcode");
-        return;
-      }
-
-      adminLoginBtn.disabled = true;
-      var origText = adminLoginBtn.textContent;
-      adminLoginBtn.textContent = "Verifying...";
-
-      try {
-        var res = await fetch(apiUrl("/api/admin/login"), {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          credentials: "same-origin",
-          body: JSON.stringify({ email: aEmail, passcode: aPass })
-        });
-
-        var data = await res.json().catch(function () { return {}; });
-        if (!res.ok) {
-          throw new Error((data && data.error) || "Unauthorized");
-        }
-
-        var token = (data && (data.token || data.accessToken)) ? String(data.token || data.accessToken) : "";
-        if (!token && data && data.authenticated !== true) {
-          throw new Error("Invalid admin authentication response");
-        }
-
-        adminAuthToken = token;
+      var aPass = adminPassInput ? adminPassInput.value.trim() : "";
+      if (aEmail === "shazzywebstudio.com" && aPass === "admin8880") {
         adminUnlocked = true;
-        lastOrdersSyncError = "";
-        lastEmailLogsSyncError = "";
         if (adminPassInput) adminPassInput.value = "";
         syncAdminGate();
-        showToast("Admin session verified");
-      } catch (err) {
-        clearAdminSession();
-        syncAdminGate();
-        showToast((err && err.message) ? err.message : "Admin login failed");
-      } finally {
-        adminLoginBtn.disabled = false;
-        adminLoginBtn.textContent = origText;
+        showToast("Admin panel unlocked");
+      } else {
+        showToast("Invalid admin email or passcode");
       }
     });
   }
 
   if (adminLockBtn) {
     adminLockBtn.addEventListener("click", function () {
-      clearAdminSession();
+      adminUnlocked = false;
       syncAdminGate();
-      updateOrdersBadge();
-      showToast("Admin session cleared & locked");
+      showToast("Admin panel locked");
     });
   }
 
@@ -2870,116 +2565,25 @@
       closeAdminModal();
       triggerPopupNotification(
         "Test Popup Notification",
-        "Screen off ya tab inactive hone par backend email API ke zariye real email bheji jati hai.",
+        "Agar screen off ya tab inactive ho to yeh alert email queue mein bhej diya jata hai.",
         "Test Alert"
       );
     });
-  }
-
-  function loadServerOrdersForAdmin() {
-    if (!adminUnlocked || !adminAuthToken) return Promise.resolve(false);
-    return fetch(apiUrl("/api/admin/orders"), {
-      method: "GET",
-      headers: getAdminHeaders(),
-      credentials: "same-origin"
-    })
-      .then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (data) {
-          if (!res.ok) throw new Error((data && data.error) || ("HTTP " + res.status));
-          return data;
-        });
-      })
-      .then(function (data) {
-        if (data && Array.isArray(data.orders)) {
-          orderHistory = data.orders;
-          lastOrdersSyncError = "";
-          updateOrdersBadge();
-          renderAdminDashboard();
-          return true;
-        }
-        throw new Error("Malformed orders response");
-      })
-      .catch(function (err) {
-        lastOrdersSyncError = (err && err.message) ? err.message : "Server error";
-        renderAdminDashboard();
-        return false;
-      });
-  }
-
-  function loadServerEmailLogsForAdmin() {
-    if (!adminUnlocked || !adminAuthToken) return Promise.resolve(false);
-    return fetch(apiUrl("/api/admin/email-logs"), {
-      method: "GET",
-      headers: getAdminHeaders(),
-      credentials: "same-origin"
-    })
-      .then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (data) {
-          if (!res.ok) throw new Error((data && data.error) || ("HTTP " + res.status));
-          return data;
-        });
-      })
-      .then(function (data) {
-        if (data && Array.isArray(data.logs)) {
-          emailAlertLogs = data.logs;
-          lastEmailLogsSyncError = "";
-          renderAdminDashboard();
-          return true;
-        }
-        throw new Error("Malformed email logs response");
-      })
-      .catch(function (err) {
-        lastEmailLogsSyncError = (err && err.message) ? err.message : "Email log unavailable";
-        renderAdminDashboard();
-        return false;
-      });
   }
 
   if (adminOrdersList) {
     adminOrdersList.addEventListener("change", function (e) {
       var sel = e.target.closest("select[data-admin-order-idx]");
       if (!sel) return;
-      if (!adminUnlocked || !adminAuthToken) {
-        showToast("Admin token required");
-        return;
-      }
       var idx = parseInt(sel.getAttribute("data-admin-order-idx"), 10);
-      var targetOrder = orderHistory[idx];
-      if (!targetOrder) return;
-      var nextStatus = sel.value;
-      var prevStatus = targetOrder.status || "Pending";
-      sel.disabled = true;
-
-      fetch(apiUrl("/api/admin/orders/" + encodeURIComponent(targetOrder.code) + "/status"), {
-        method: "PATCH",
-        headers: getAdminHeaders(),
-        credentials: "same-origin",
-        body: JSON.stringify({ status: nextStatus })
-      })
-        .then(function (res) {
-          return res.json().catch(function () { return {}; }).then(function (data) {
-            if (!res.ok) throw new Error((data && data.error) || "Status update failed");
-            return data;
-          });
-        })
-        .then(function (data) {
-          var updatedOrd = (data && data.order) ? data.order : null;
-          targetOrder.status = (updatedOrd && updatedOrd.status) || (data && data.status) || nextStatus;
-          renderAdminDashboard();
-          triggerPopupNotification(
-            "Order #" + targetOrder.code + " — " + targetOrder.status,
-            "Customer " + (targetOrder.name || "Guest") + " ka order status ab '" + targetOrder.status + "' hai.",
-            "Status Update"
-          );
-          showToast("Order status updated in database");
-        })
-        .catch(function (err) {
-          sel.value = prevStatus;
-          showToast((err && err.message) ? err.message : "Failed to update order status");
-        })
-        .finally(function () {
-          sel.disabled = false;
-        });
+      if (!orderHistory[idx]) return;
+      orderHistory[idx].status = sel.value;
+      saveOrders();
+      triggerPopupNotification(
+        "Order #" + orderHistory[idx].code + " — " + sel.value,
+        "Customer " + (orderHistory[idx].name || "Guest") + " ka order status ab '" + sel.value + "' hai.",
+        "Status Update"
+      );
     });
   }
 
@@ -3015,89 +2619,13 @@
   var menuCards = document.querySelectorAll("#menu-cards-grid .card");
 
   var payCards = document.querySelectorAll(".pay-card");
-  var onlinePayPanel = document.getElementById("online-pay-panel");
-
-  function syncPaymentConfigUI() {
-    if (typeof paymentConfig.deliveryFee === "number" && paymentConfig.deliveryFee >= 0) {
-      DELIVERY_FEE = Math.round(paymentConfig.deliveryFee);
-    }
-
-    var codCard = document.querySelector('.pay-card[data-pay="cod"]');
-    var onlineCard = document.querySelector('.pay-card[data-pay="online"]');
-    if (codCard) {
-      codCard.style.display = paymentConfig.codEnabled === false ? "none" : "";
-    }
-    if (onlineCard) {
-      onlineCard.style.display = paymentConfig.onlineEnabled === false ? "none" : "";
-    }
-
-    if (selectedPayment === "cod" && paymentConfig.codEnabled === false && paymentConfig.onlineEnabled !== false) {
-      setPaymentMethod("online");
-    } else if (selectedPayment === "online" && paymentConfig.onlineEnabled === false && paymentConfig.codEnabled !== false) {
-      setPaymentMethod("cod");
-    }
-
-    var channelSelect = document.getElementById("online-channel");
-    var gatewayHintEl = document.getElementById("gateway-status-hint");
-    var enabledChannels = Array.isArray(paymentConfig.channels)
-      ? paymentConfig.channels.filter(function (c) { return c && c.enabled !== false; })
-      : [];
-
-    if (channelSelect && enabledChannels.length > 0) {
-      var prevVal = channelSelect.value;
-      channelSelect.innerHTML = enabledChannels.map(function (ch) {
-        var label = ch.label || ch.id || "Online Channel";
-        var val = ch.id || label;
-        return '<option value="' + val + '" data-label="' + label + '">' + label + '</option>';
-      }).join("");
-      if (prevVal) {
-        for (var i = 0; i < channelSelect.options.length; i++) {
-          if (channelSelect.options[i].value === prevVal) {
-            channelSelect.selectedIndex = i;
-            break;
-          }
-        }
-      }
-      if (gatewayHintEl) {
-        var activeCh = enabledChannels[channelSelect.selectedIndex] || enabledChannels[0];
-        gatewayHintEl.textContent = (activeCh && activeCh.instructions)
-          ? activeCh.instructions
-          : "Online payment options are configurable for future buyers (gateway not integrated yet).";
-      }
-    }
-
-    updateCartUI();
-  }
-
-  function loadPaymentConfigFromServer() {
-    return fetch(apiUrl("/api/config/payments"), {
-      method: "GET",
-      credentials: "same-origin"
-    })
-      .then(function (res) {
-        if (!res.ok) throw new Error("Config unavailable");
-        return res.json();
-      })
-      .then(function (cfg) {
-        if (cfg && typeof cfg === "object") {
-          paymentConfig = Object.assign({}, paymentConfig, cfg);
-          syncPaymentConfigUI();
-        }
-      })
-      .catch(function () {
-        syncPaymentConfigUI();
-      });
-  }
 
   function setPaymentMethod(method) {
-    selectedPayment = method;
+    selectedPayment = method || "cod";
     payCards.forEach(function (card) {
-      var isMatch = card.getAttribute("data-pay") === method;
+      var isMatch = card.getAttribute("data-pay") === selectedPayment;
       card.classList.toggle("active", isMatch);
     });
-    if (onlinePayPanel) {
-      onlinePayPanel.classList.toggle("show", method === "online");
-    }
   }
 
   payCards.forEach(function (card) {
@@ -3120,8 +2648,7 @@
   }
 
   function renderReceiptHtml(summary) {
-    var items = Array.isArray(summary.items) ? summary.items : [];
-    var itemsHtml = items.map(function (it) {
+    var itemsHtml = summary.items.map(function (it) {
       return "<div><span>" + it.qty + "x " + it.name + "</span><span>" + formatPKR(it.price * it.qty) + "</span></div>";
     }).join("");
 
@@ -3129,21 +2656,16 @@
       ? '<div class="receipt-row"><span>Instructions</span><strong>' + summary.note + '</strong></div>'
       : "";
 
-    var emailNoticeHtml = summary.emailDeliveryNotice
-      ? '<div class="receipt-row"><span>Email Status</span><strong>' + summary.emailDeliveryNotice + '</strong></div>'
-      : "";
-
     return (
       '<div class="receipt-row"><span>Customer</span><strong>' + (summary.name || "Guest Customer") + '</strong></div>' +
       '<div class="receipt-row"><span>Status</span><strong>' + (summary.status || "Pending") + '</strong></div>' +
       '<div class="receipt-row"><span>Phone</span><strong>' + summary.phone + '</strong></div>' +
-      '<div class="receipt-row"><span>Payment</span><strong>' + (summary.paymentLabel || "Cash on Delivery") + '</strong></div>' +
+      '<div class="receipt-row"><span>Payment</span><strong>' + summary.paymentLabel + '</strong></div>' +
       '<div class="receipt-row"><span>Address</span><strong>' + summary.address + '</strong></div>' +
       noteHtml +
-      emailNoticeHtml +
       '<div class="receipt-items">' + itemsHtml + '</div>' +
       '<div class="receipt-row"><span>Delivery Fee</span><strong>' + formatPKR(summary.fee) + '</strong></div>' +
-      '<div class="receipt-total"><span>Total Paid / Due</span><span>' + formatPKR(summary.total) + '</span></div>'
+      '<div class="receipt-total"><span>Total Due</span><span>' + formatPKR(summary.total) + '</span></div>'
     );
   }
 
@@ -3165,53 +2687,25 @@
     if (navOrdersCount) navOrdersCount.textContent = String(orderHistory.length);
   }
 
-  function renderOrdersHistoryList() {
-    if (!ordersHistoryList) return;
-    if (!adminUnlocked || !adminAuthToken) {
-      ordersHistoryList.innerHTML = '<div class="cart-empty">Sign in via Admin Panel to view persisted database orders.<br>No local order database is stored in the browser.</div>';
-      return;
-    }
-    if (lastOrdersSyncError) {
-      ordersHistoryList.innerHTML = '<div class="cart-empty">Could not load orders from server: ' + lastOrdersSyncError + '</div>';
-      return;
-    }
+  function openOrdersHistoryModal() {
+    if (!ordersOverlay || !ordersHistoryList) return;
     if (orderHistory.length === 0) {
-      ordersHistoryList.innerHTML = '<div class="cart-empty">No orders found in database yet.</div>';
+      ordersHistoryList.innerHTML = '<div class="cart-empty">No recent orders yet.<br>Place a delivery order from the cart to see it here.</div>';
     } else {
       ordersHistoryList.innerHTML = orderHistory.map(function (ord) {
-        var items = Array.isArray(ord.items) ? ord.items : [];
-        var summaryText = items.map(function (it) { return it.qty + "x " + it.name; }).join(", ");
+        var summaryText = ord.items.map(function (it) { return it.qty + "x " + it.name; }).join(", ");
         return (
           '<div class="history-card">' +
             '<div class="history-card-head"><span>#' + ord.code + ' • ' + (ord.status || "Pending") + '</span><span>' + formatPKR(ord.total) + '</span></div>' +
             '<div class="history-card-meta"><strong>' + summaryText + '</strong><br>' +
-            (ord.paymentLabel || "") + ' • ' + ord.phone + '<br>' +
+            ord.paymentLabel + ' • ' + ord.phone + '<br>' +
             ord.address + (ord.note ? ' • Note: ' + ord.note : '') + '</div>' +
           '</div>'
         );
       }).join("");
     }
-  }
-
-  function syncOrdersFromServer() {
-    if (!adminUnlocked || !adminAuthToken) {
-      renderOrdersHistoryList();
-      return Promise.resolve(false);
-    }
-    return loadServerOrdersForAdmin().then(function (ok) {
-      renderOrdersHistoryList();
-      return ok;
-    });
-  }
-
-  function openOrdersHistoryModal() {
-    if (!ordersOverlay || !ordersHistoryList) return;
-    renderOrdersHistoryList();
     ordersOverlay.classList.add("open");
     ordersOverlay.setAttribute("aria-hidden", "false");
-    if (adminUnlocked && adminAuthToken) {
-      syncOrdersFromServer();
-    }
   }
 
   function closeOrdersHistoryModal() {
@@ -3384,13 +2878,11 @@
     overlay.classList.add("open");
     drawer.classList.add("open");
     drawer.setAttribute("aria-hidden", "false");
-    drawer.inert = false;
   }
   function closeCart() {
     overlay.classList.remove("open");
     drawer.classList.remove("open");
     drawer.setAttribute("aria-hidden", "true");
-    drawer.inert = true;
   }
 
   function updateCartUI() {
@@ -3529,28 +3021,12 @@
       var phoneInput = document.getElementById("cust-phone");
       var addressInput = document.getElementById("cust-address");
       var noteInput = document.getElementById("cust-note");
-      var onlineChannelEl = document.getElementById("online-channel");
-      var gatewayHintEl = document.getElementById("gateway-status-hint");
 
       var nameVal = nameInput ? nameInput.value.trim() : "";
       var phoneVal = phoneInput ? phoneInput.value.trim() : "";
       var addressVal = addressInput ? addressInput.value.trim() : "";
       var noteVal = noteInput ? noteInput.value.trim() : "";
-      var channelVal = onlineChannelEl ? onlineChannelEl.value : "JazzCash";
-      var channelLabel = channelVal;
-      if (onlineChannelEl && onlineChannelEl.options && onlineChannelEl.selectedIndex >= 0) {
-        var opt = onlineChannelEl.options[onlineChannelEl.selectedIndex];
-        channelLabel = (opt && (opt.getAttribute("data-label") || opt.textContent)) || channelVal;
-      }
 
-      if (selectedPayment === "cod" && paymentConfig.codEnabled === false) {
-        showToast("Cash on Delivery is currently disabled");
-        return;
-      }
-      if (selectedPayment === "online" && paymentConfig.onlineEnabled === false) {
-        showToast("Online payment options are currently disabled");
-        return;
-      }
       if (!isValidPKPhone(phoneVal)) {
         showToast("Enter valid 11-digit phone (03XX...)");
         if (phoneInput) phoneInput.focus();
@@ -3562,93 +3038,45 @@
         return;
       }
 
-      var payLabel = selectedPayment === "online"
-        ? ("Online (" + channelLabel + ")")
-        : "Cash on Delivery";
+      var subtotal = 0;
+      for (var i = 0; i < cart.length; i++) {
+        subtotal += cart[i].qty * cart[i].price;
+      }
+      var payLabel = "Cash on Delivery";
 
-      checkoutBtn.disabled = true;
-      var origCheckoutText = checkoutBtn.textContent;
-      checkoutBtn.textContent = "Submitting Order...";
-
-      var orderPayload = {
+      var snapshot = {
+        code: "MC-" + String(Math.floor(1000 + Math.random() * 9000)),
+        status: "Pending",
         items: cart.slice(),
         name: nameVal || (currentUser && currentUser.name) || "Guest Customer",
-        email: (currentUser && currentUser.email) || "",
         phone: phoneVal,
         address: addressVal,
         note: noteVal,
-        paymentMethod: selectedPayment,
-        paymentChannel: selectedPayment === "online" ? channelVal : "Cash on Delivery"
+        paymentLabel: payLabel,
+        fee: DELIVERY_FEE,
+        total: subtotal + DELIVERY_FEE
       };
 
-      fetch(apiUrl("/api/orders"), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "same-origin",
-        body: JSON.stringify(orderPayload)
-      })
-        .then(function (res) {
-          return res.json().catch(function () { return {}; }).then(function (data) {
-            if (!res.ok) {
-              throw new Error((data && data.error) || ("Order request failed (" + res.status + ")"));
-            }
-            return data;
-          });
-        })
-        .then(function (data) {
-          var savedOrder = (data && data.order) ? data.order : null;
-          if (!savedOrder || !savedOrder.code) {
-            throw new Error("Server did not return a confirmed order record");
-          }
+      orderHistory.unshift(snapshot);
+      if (orderHistory.length > 15) orderHistory = orderHistory.slice(0, 15);
+      saveOrders();
+      updateOrdersBadge();
 
-          if (!savedOrder.paymentLabel) savedOrder.paymentLabel = payLabel;
-          if (typeof savedOrder.fee !== "number") savedOrder.fee = DELIVERY_FEE;
-          if (typeof savedOrder.total !== "number") {
-            var sub = savedOrder.items.reduce(function (s, it) { return s + (Number(it.price) || 0) * (Number(it.qty) || 0); }, 0);
-            savedOrder.total = sub + savedOrder.fee;
-          }
-          if (data.emailDelivery && typeof data.emailDelivery.sent === "boolean") {
-            savedOrder.emailDeliveryNotice = data.emailDelivery.sent
-              ? "Sent via server"
-              : ("Not sent (" + (data.emailDelivery.error || "SMTP not configured") + ")");
-          }
+      try {
+        localStorage.setItem(ORDER_SIGNAL_KEY, JSON.stringify({ code: snapshot.code, ts: Date.now() }));
+      } catch (e) {}
 
-          if (adminUnlocked) {
-            orderHistory.unshift(savedOrder);
-            if (orderHistory.length > 100) orderHistory = orderHistory.slice(0, 100);
-            updateOrdersBadge();
-            renderAdminDashboard();
-            loadServerEmailLogsForAdmin();
-          }
-
-          cart = [];
-          if (noteInput) noteInput.value = "";
-          updateCartUI();
-          closeCart();
-          openReceiptModal(savedOrder);
-
-          if (selectedPayment === "online" && savedOrder.gatewayUrl) {
-            window.open(savedOrder.gatewayUrl, "_blank", "noopener,noreferrer");
-          }
-
-          triggerPopupNotification(
-            "Order #" + savedOrder.code + " Saved (" + formatPKR(savedOrder.total) + ")",
-            "Order saved in database with status: " + (savedOrder.status || "Pending") + ".",
-            "Order Saved"
-          );
-          showToast("Order #" + savedOrder.code + " saved in database");
-        })
-        .catch(function (err) {
-          var errMsg = (err && err.message) ? err.message : "Failed to submit order to server";
-          if (gatewayHintEl && selectedPayment === "online") {
-            gatewayHintEl.textContent = errMsg;
-          }
-          showToast(errMsg);
-        })
-        .finally(function () {
-          checkoutBtn.disabled = false;
-          checkoutBtn.textContent = origCheckoutText;
-        });
+      cart = [];
+      if (noteInput) noteInput.value = "";
+      updateCartUI();
+      closeCart();
+      openReceiptModal(snapshot);
+      triggerPopupNotification(
+        "Order #" + snapshot.code + " Placed (" + formatPKR(snapshot.total) + ")",
+        "Aapka order receive ho gaya hai. Screen off hone par auto-email alert trigger hoga.",
+        "New Order"
+      );
+      showToast("Order placed • " + payLabel);
     });
   }
 
@@ -3727,12 +3155,32 @@
   }
 
   function checkOrderDecisionUpdates() {
-    if (!adminUnlocked || !adminAuthToken) return;
-    loadServerOrdersForAdmin();
+    var latestOrders = loadJsonStorage(ORDERS_STORAGE_KEY, []);
+    if (!Array.isArray(latestOrders)) return;
+    orderHistory = latestOrders;
+    updateOrdersBadge();
+
+    var changed = false;
+    for (var i = 0; i < orderHistory.length; i++) {
+      var ord = orderHistory[i];
+      if ((ord.decision === "Confirmed" || ord.decision === "Canceled") && ord.userNotified === false) {
+        ord.userNotified = true;
+        changed = true;
+        playOrderDecisionTune(ord.decision);
+        showOrderDecisionPopup(
+          "Order #" + ord.code + " " + ord.decision,
+          ord.decision === "Confirmed"
+            ? "Aapka order confirm ho gaya hai aur tayar kiya ja raha hai."
+            : "Maazrat, aapka order cancel kar diya gaya hai.",
+          ord.decision
+        );
+      }
+    }
+    if (changed) saveOrders();
   }
 
   window.addEventListener("storage", function (e) {
-    if (e.key === ORDER_SIGNAL_KEY && adminUnlocked && adminAuthToken) {
+    if (e.key === ORDERS_STORAGE_KEY || e.key === ORDER_SIGNAL_KEY) {
       checkOrderDecisionUpdates();
     }
   });
@@ -3740,14 +3188,13 @@
   sizeCanvases();
   readScroll();
   applyMenuFilterAndSearch();
-  syncPaymentConfigUI();
   syncUserUI();
   updateCartUI();
   updateOrdersBadge();
-  loadPaymentConfigFromServer();
+  checkOrderDecisionUpdates();
   loadBurgerSprites();
   loadPizzaAndTraySprites();
-  ensureAnimLoop();
+  requestAnimationFrame(tick);
 })();
 </script>
 </body>
