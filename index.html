@@ -1279,80 +1279,23 @@
   var SUPABASE_URL = "https://gzrwtjyewhwnhzidoyyi.supabase.co";
   var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0duVNCN4x1-xvIlAN-wmpw_pqxM4EYe";
 
-
-async function supabaseRequest(path, options) {
-  options = options || {};
-
-  var headers = Object.assign({
-    "apikey": SUPABASE_PUBLISHABLE_KEY,
-    "Content-Type": "application/json"
-  }, options.headers || {});
-
-  if (!options.noAuth && !headers.Authorization && supabaseSession && supabaseSession.access_token) {
-    headers.Authorization = "Bearer " + supabaseSession.access_token;
+  async function supabaseRequest(path, options) {
+    options = options || {};
+    var headers = Object.assign({
+      "apikey": SUPABASE_PUBLISHABLE_KEY,
+      "Authorization": "Bearer " + SUPABASE_PUBLISHABLE_KEY,
+      "Content-Type": "application/json"
+    }, options.headers || {});
+    var response = await fetch(SUPABASE_URL + path, Object.assign({}, options, { headers: headers }));
+    var raw = await response.text();
+    var data = null;
+    try { data = raw ? JSON.parse(raw) : null; } catch (parseError) { data = raw; }
+    if (!response.ok) {
+      var message = data && (data.message || data.error_description || data.error) || ("HTTP " + response.status);
+      throw new Error(message);
+    }
+    return data;
   }
-
-  var fetchOptions = Object.assign({}, options, {
-    headers: headers
-  });
-
-  delete fetchOptions.noAuth;
-  delete fetchOptions.authToken;
-
-  var response;
-
-  try {
-    response = await fetch(SUPABASE_URL + path, fetchOptions);
-  } catch (error) {
-    throw new Error("Network error: " + error.message);
-  }
-
-  var raw = await response.text();
-  var data = null;
-
-  try {
-    data = raw ? JSON.parse(raw) : null;
-  } catch (error) {
-    data = raw;
-  }
-
-  if (!response.ok) {
-    var message = data && typeof data === "object"
-      ? data.message || data.error_description || data.error
-      : data;
-
-    throw new Error("Supabase HTTP " + response.status + ": " + (message || "Unknown error"));
-  }
-
-  return data;
-}
-
-function saveSupabaseSession(session) {
-  supabaseSession = session;
-  saveJsonStorage("meat_cheese_supabase_session_v1", session);
-}
-
-function clearSupabaseSession() {
-  supabaseSession = null;
-  localStorage.removeItem("meat_cheese_supabase_session_v1");
-  localStorage.removeItem(USER_STORAGE_KEY);
-}
-
-function setAuthenticatedUser(user) {
-  if (!user) throw new Error("User information missing.");
-
-  var metadata = user.user_metadata || {};
-
-  currentUser = {
-    id: user.id,
-    name: metadata.full_name || metadata.name || user.email || "Customer",
-    email: user.email || "",
-    phone: metadata.phone || ""
-  };
-
-  saveJsonStorage(USER_STORAGE_KEY, currentUser);
-  syncUserUI();
-}
 
   function formatPKR(amount) {
     var num = Math.round(Number(amount) || 0);
@@ -2229,29 +2172,75 @@ function setAuthenticatedUser(user) {
   var cart = loadSavedCart();
   var orderHistory = loadJsonStorage(ORDERS_STORAGE_KEY, []);
   var emailAlertLogs = loadJsonStorage(EMAIL_LOG_STORAGE_KEY, []);
-  var userAccounts = loadJsonStorage(ACCOUNTS_STORAGE_KEY, []);
-  if (!Array.isArray(userAccounts)) userAccounts = [];
- 
-var currentUser = loadJsonStorage(USER_STORAGE_KEY, null);
-var authMode = "login";
-
-supabaseSession = loadJsonStorage("meat_cheese_supabase_session_v1", null);
-
-if (
-  !supabaseSession ||
-  !supabaseSession.access_token ||
-  !supabaseSession.user
-) {
-  clearSupabaseSession();
-  currentUser = null;
-} else {
-  setAuthenticatedUser(supabaseSession.user);
-}
+  var userAccounts = [];
+  var SUPABASE_SESSION_KEY = "meat_cheese_supabase_session_v1";
+  var supabaseSession = loadJsonStorage(SUPABASE_SESSION_KEY, null);
+  var currentUser = supabaseSession && supabaseSession.user && supabaseSession.access_token
+    ? {
+        id: supabaseSession.user.id,
+        name: (supabaseSession.user.user_metadata && (supabaseSession.user.user_metadata.full_name || supabaseSession.user.user_metadata.name)) || supabaseSession.user.email || "Customer",
+        email: supabaseSession.user.email || "",
+        phone: (supabaseSession.user.user_metadata && supabaseSession.user.user_metadata.phone) || ""
+      }
+    : null;
+  var authMode = "login";
 
   var pendingPizzaMode = "cart";
   var selectedPayment = "cod";
   var activeCategory = "all";
   var searchQuery = "";
+
+  function authHeaders() {
+    return { "Authorization": "Bearer " + (supabaseSession && supabaseSession.access_token || "") };
+  }
+
+  function saveSupabaseSession(sessionData) {
+    if (!sessionData || !sessionData.access_token || !sessionData.user) return false;
+    supabaseSession = {
+      access_token: sessionData.access_token,
+      refresh_token: sessionData.refresh_token || (supabaseSession && supabaseSession.refresh_token) || "",
+      expires_at: sessionData.expires_at || (Date.now() + (Number(sessionData.expires_in) || 3600) * 1000),
+      user: sessionData.user
+    };
+    saveJsonStorage(SUPABASE_SESSION_KEY, supabaseSession);
+    var meta = sessionData.user.user_metadata || {};
+    currentUser = {
+      id: sessionData.user.id,
+      name: meta.full_name || meta.name || sessionData.user.email || "Customer",
+      email: sessionData.user.email || "",
+      phone: meta.phone || ""
+    };
+    saveJsonStorage(USER_STORAGE_KEY, currentUser);
+    syncUserUI();
+    return true;
+  }
+
+  function clearSupabaseSession() {
+    supabaseSession = null;
+    currentUser = null;
+    localStorage.removeItem(SUPABASE_SESSION_KEY);
+    localStorage.removeItem(USER_STORAGE_KEY);
+    syncUserUI();
+  }
+
+  async function ensureValidSupabaseSession() {
+    if (!supabaseSession || !supabaseSession.access_token) return false;
+    if (Number(supabaseSession.expires_at || 0) > Date.now() + 60000) return true;
+    if (!supabaseSession.refresh_token) {
+      clearSupabaseSession();
+      return false;
+    }
+    try {
+      var refreshed = await supabaseRequest("/auth/v1/token?grant_type=refresh_token", {
+        method: "POST",
+        body: JSON.stringify({ refresh_token: supabaseSession.refresh_token })
+      });
+      return saveSupabaseSession(refreshed);
+    } catch (error) {
+      clearSupabaseSession();
+      return false;
+    }
+  }
 
   var navMenuToggle = document.getElementById("nav-menu-toggle");
   var navDrawerPanel = document.getElementById("nav-drawer-panel");
@@ -2444,7 +2433,7 @@ if (
 
   function openLoginModal(preferredMode) {
     if (!loginOverlay) return;
-    setAuthMode(preferredMode || (currentUser ? "login" : "register"));
+    setAuthMode(preferredMode || (currentUser ? "login" : (userAccounts.length === 0 ? "register" : "login")));
     if (currentUser) {
       if (loginEmailInput) loginEmailInput.value = currentUser.email || "";
     }
@@ -2482,7 +2471,7 @@ if (
   }
 
   if (loginSubmitBtn) {
-    loginSubmitBtn.addEventListener("click", function () {
+    loginSubmitBtn.addEventListener("click", async function () {
       var uName = loginNameInput ? loginNameInput.value.trim() : "";
       var uEmail = loginEmailInput ? loginEmailInput.value.trim().toLowerCase() : "";
       var uPhone = loginPhoneInput ? loginPhoneInput.value.trim() : "";
@@ -2493,12 +2482,11 @@ if (
         if (loginEmailInput) loginEmailInput.focus();
         return;
       }
-      if (uPass.length < 4) {
-        showToast("Password must be at least 4 characters");
+      if (uPass.length < 6) {
+        showToast("Password must be at least 6 characters");
         if (loginPasswordInput) loginPasswordInput.focus();
         return;
       }
-
       if (authMode === "register") {
         if (!uName) {
           showToast("Enter your full name");
@@ -2510,48 +2498,53 @@ if (
           if (loginPhoneInput) loginPhoneInput.focus();
           return;
         }
-        var exists = userAccounts.some(function (acc) { return acc.email === uEmail; });
-        if (exists) {
-          showToast("Account already exists. Please login.");
-          setAuthMode("login");
-          return;
+      }
+
+      var oldLabel = loginSubmitBtn.textContent;
+      loginSubmitBtn.disabled = true;
+      loginSubmitBtn.textContent = authMode === "register" ? "CREATING ACCOUNT..." : "SIGNING IN...";
+      try {
+        if (authMode === "register") {
+          var signup = await supabaseRequest("/auth/v1/signup", {
+            method: "POST",
+            body: JSON.stringify({ email: uEmail, password: uPass, data: { full_name: uName, phone: uPhone } })
+          });
+          if (signup && signup.access_token && signup.user) {
+            saveSupabaseSession(signup);
+            showToast("Account created • Logged in as " + uName);
+            closeLoginModal();
+          } else {
+            showToast("Account created. Please verify your email, then login.");
+            setAuthMode("login");
+          }
+        } else {
+          var login = await supabaseRequest("/auth/v1/token?grant_type=password", {
+            method: "POST",
+            body: JSON.stringify({ email: uEmail, password: uPass })
+          });
+          if (!saveSupabaseSession(login)) throw new Error("Login session was not received.");
+          showToast("Logged in as " + currentUser.name);
+          closeLoginModal();
         }
-
-        var newAcc = { name: uName, email: uEmail, phone: uPhone, password: uPass };
-        userAccounts.push(newAcc);
-        saveAccounts();
-        currentUser = { name: newAcc.name, email: newAcc.email, phone: newAcc.phone };
-        saveJsonStorage(USER_STORAGE_KEY, currentUser);
         if (loginPasswordInput) loginPasswordInput.value = "";
-        syncUserUI();
-        closeLoginModal();
-        showToast("Account created • Logged in as " + newAcc.name);
-        return;
+      } catch (authError) {
+        showToast(authError.message || "Authentication failed. Please try again.");
+      } finally {
+        loginSubmitBtn.disabled = false;
+        loginSubmitBtn.textContent = oldLabel;
       }
-
-      var matched = userAccounts.find(function (acc) {
-        return acc.email === uEmail && acc.password === uPass;
-      });
-      if (!matched) {
-        showToast("Account not found or wrong password. Create account first.");
-        return;
-      }
-
-      currentUser = { name: matched.name, email: matched.email, phone: matched.phone };
-      saveJsonStorage(USER_STORAGE_KEY, currentUser);
-      if (loginPasswordInput) loginPasswordInput.value = "";
-      syncUserUI();
-      closeLoginModal();
-      showToast("Logged in as " + matched.name);
     });
   }
 
   if (logoutBtn) {
-    logoutBtn.addEventListener("click", function () {
-      currentUser = null;
-      localStorage.removeItem(USER_STORAGE_KEY);
+    logoutBtn.addEventListener("click", async function () {
+      try {
+        if (await ensureValidSupabaseSession()) {
+          await supabaseRequest("/auth/v1/logout", { method: "POST", headers: authHeaders() });
+        }
+      } catch (logoutError) {}
+      clearSupabaseSession();
       if (loginPasswordInput) loginPasswordInput.value = "";
-      syncUserUI();
       showToast("Logged out");
     });
   }
@@ -2660,25 +2653,47 @@ if (
     if (navOrdersCount) navOrdersCount.textContent = String(orderHistory.length);
   }
 
-  function openOrdersHistoryModal() {
+  async function openOrdersHistoryModal() {
     if (!ordersOverlay || !ordersHistoryList) return;
-    if (orderHistory.length === 0) {
-      ordersHistoryList.innerHTML = '<div class="cart-empty">No recent orders yet.<br>Place a delivery order from the cart to see it here.</div>';
-    } else {
-      ordersHistoryList.innerHTML = orderHistory.map(function (ord) {
-        var summaryText = ord.items.map(function (it) { return it.qty + "x " + it.name; }).join(", ");
-        return (
-          '<div class="history-card">' +
-            '<div class="history-card-head"><span>#' + ord.code + ' • ' + (ord.status || "Pending") + '</span><span>' + formatPKR(ord.total) + '</span></div>' +
-            '<div class="history-card-meta"><strong>' + summaryText + '</strong><br>' +
-            ord.paymentLabel + ' • ' + ord.phone + '<br>' +
-            ord.address + (ord.note ? ' • Note: ' + ord.note : '') + '</div>' +
-          '</div>'
-        );
-      }).join("");
+    if (!currentUser || !currentUser.id || !(await ensureValidSupabaseSession())) {
+      clearSupabaseSession();
+      openLoginModal("login");
+      showToast("Please login to view your orders");
+      return;
     }
     ordersOverlay.classList.add("open");
     ordersOverlay.setAttribute("aria-hidden", "false");
+    ordersHistoryList.innerHTML = '<div class="cart-empty">Loading your orders...</div>';
+    try {
+      var rows = await supabaseRequest(
+        "/rest/v1/orders?select=*&user_id=eq." + encodeURIComponent(currentUser.id) + "&order=created_at.desc",
+        { method: "GET", headers: authHeaders() }
+      );
+      if (!Array.isArray(rows) || rows.length === 0) {
+        ordersHistoryList.innerHTML = '<div class="cart-empty">No orders yet.<br>Your placed orders will appear here.</div>';
+        if (navOrdersCount) navOrdersCount.textContent = "0";
+        return;
+      }
+      if (navOrdersCount) navOrdersCount.textContent = String(rows.length);
+      function safeText(value) {
+        return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[ch];
+        });
+      }
+      ordersHistoryList.innerHTML = rows.map(function (ord) {
+        var items = Array.isArray(ord.items) ? ord.items : [];
+        var summaryText = items.map(function (it) { return safeText(it.qty) + "x " + safeText(it.name); }).join(", ");
+        var payment = ord.payment_label || ord.paymentLabel || "";
+        return '<div class="history-card">' +
+          '<div class="history-card-head"><span>#' + safeText(ord.code) + ' • ' + safeText(ord.status || "Pending") + '</span><span>' + formatPKR(ord.total) + '</span></div>' +
+          '<div class="history-card-meta"><strong>' + summaryText + '</strong><br>' +
+          safeText(payment) + ' • ' + safeText(ord.phone) + '<br>' +
+          safeText(ord.address) + (ord.note ? ' • Note: ' + safeText(ord.note) : '') + '</div>' +
+          '</div>';
+      }).join("");
+    } catch (historyError) {
+      ordersHistoryList.innerHTML = '<div class="cart-empty">Could not load orders: ' + String(historyError.message || "Please try again").replace(/[&<>"']/g, "") + '</div>';
+    }
   }
 
   function closeOrdersHistoryModal() {
@@ -2990,6 +3005,12 @@ if (
         showToast("Your cart is empty");
         return;
       }
+      if (!currentUser || !currentUser.id || !(await ensureValidSupabaseSession())) {
+        clearSupabaseSession();
+        openLoginModal("login");
+        showToast("Please login before placing your order");
+        return;
+      }
       var nameInput = document.getElementById("cust-name");
       var phoneInput = document.getElementById("cust-phone");
       var addressInput = document.getElementById("cust-address");
@@ -3041,36 +3062,29 @@ if (
         total: subtotal + DELIVERY_FEE
       };
 
-     
-// Save the order to Supabase before showing a successful receipt.
-checkoutBtn.disabled = true;
-checkoutBtn.textContent = "SENDING ORDER...";
-
-try {
-  await supabaseRequest("/rest/v1/orders", {
-    method: "POST",
-    headers: {
-      "Prefer": "return=minimal"
-    },
-    body: JSON.stringify({
-      code: snapshot.code,
-      status: "Pending",
-      items: snapshot.items,
-      name: snapshot.name,
-      phone: snapshot.phone,
-      address: snapshot.address,
-      note: snapshot.note,
-      payment_label: snapshot.paymentLabel,
-      fee: snapshot.fee,
-      total: snapshot.total,
-      decision: null,
-      user_notified: false
-    })
-  });
-
-  // Continue with your existing successful receipt code here.
-
-
+      // Save the order to Supabase before showing a successful receipt.
+      checkoutBtn.disabled = true;
+      checkoutBtn.textContent = "SENDING ORDER...";
+      try {
+        var savedRows = await supabaseRequest("/rest/v1/orders", {
+          method: "POST",
+          headers: Object.assign({ "Prefer": "return=representation" }, authHeaders()),
+          body: JSON.stringify({
+            code: snapshot.code,
+            status: "Pending",
+            items: snapshot.items,
+            name: snapshot.name,
+            phone: snapshot.phone,
+            address: snapshot.address,
+            note: snapshot.note,
+            payment_label: snapshot.paymentLabel,
+            fee: snapshot.fee,
+            total: snapshot.total,
+            decision: null,
+            user_notified: false,
+            user_id: currentUser.id
+          })
+        });
         if (!Array.isArray(savedRows) || !savedRows[0] || !savedRows[0].id) {
           throw new Error("Order save confirmation was not received.");
         }
@@ -3214,6 +3228,11 @@ try {
   readScroll();
   applyMenuFilterAndSearch();
   syncUserUI();
+  if (supabaseSession && supabaseSession.access_token) {
+    ensureValidSupabaseSession().then(function (valid) {
+      if (!valid) syncUserUI();
+    });
+  }
   updateCartUI();
   updateOrdersBadge();
   checkOrderDecisionUpdates();
