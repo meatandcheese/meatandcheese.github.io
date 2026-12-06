@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow, noarchive">
-<title>MEAT &amp; CHEESE — Delivery &amp; Admin</title>
+<title>MEAT &amp; CHEESE — Admin Panel</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   :root {
@@ -17,294 +16,176 @@
     --terracotta: #e8743c;
     --terracotta-deep: #c2511f;
     --emerald: #059669;
-    --crimson: #b91c1c;
+    --danger: #b91c1c;
     --line: rgba(95, 44, 19, 0.14);
   }
   body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: linear-gradient(180deg, var(--cream) 0%, #fff3e2 100%);
+    background: linear-gradient(180deg, #fff9f0 0%, #fff3e2 100%);
     color: var(--espresso);
     min-height: 100vh;
+    padding: 20px clamp(14px, 4vw, 40px) 48px;
   }
+  .wrap { max-width: 1080px; margin: 0 auto; }
   .topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    padding: 14px clamp(16px, 4vw, 48px);
-    background: rgba(255, 253, 248, 0.94);
-    border-bottom: 1px solid var(--line);
-    position: sticky;
-    top: 0;
-    z-index: 20;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--cream-2); border: 1px solid var(--line); border-radius: 22px;
+    padding: 16px 22px; margin-bottom: 20px;
+    box-shadow: 0 14px 32px -22px rgba(43, 22, 12, 0.35);
   }
-  .brand-title {
-    font-weight: 900;
-    letter-spacing: 0.14em;
-    font-size: clamp(14px, 1.5vw, 18px);
-    text-transform: uppercase;
-  }
-  .brand-title span { color: var(--terracotta-deep); }
+  .brand { font-family: ui-serif, Georgia, serif; font-size: clamp(18px, 2.4vw, 26px); font-weight: 900; letter-spacing: 0.08em; }
+  .brand span { color: var(--terracotta-deep); }
+  .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
   .btn {
-    border: none;
-    cursor: pointer;
-    border-radius: 999px;
-    font-weight: 800;
-    font-size: 11.5px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 11px 20px;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    transition: transform 0.15s ease, background 0.2s ease, opacity 0.2s ease;
+    border: none; cursor: pointer; border-radius: 999px; font-weight: 800; font-size: 11.5px;
+    letter-spacing: 0.1em; text-transform: uppercase; padding: 11px 18px;
+    text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform 0.15s ease, background 0.18s ease, opacity 0.18s ease;
   }
   .btn:active { transform: scale(0.96); }
   .btn-gold { background: var(--gold); color: #fff; }
   .btn-gold:hover { background: var(--gold-deep); }
-  .btn-ghost {
-    background: #fff;
-    color: var(--espresso);
-    border: 1px solid rgba(95, 44, 19, 0.22);
-  }
+  .btn-dark { background: var(--espresso); color: #fff; }
+  .btn-dark:hover { background: var(--terracotta-deep); }
+  .btn-ghost { background: #fff; color: var(--espresso); border: 1px solid rgba(95,44,19,0.2); }
   .btn-ghost:hover { background: #fff3e2; }
   .btn-confirm { background: var(--emerald); color: #fff; padding: 8px 14px; font-size: 10.5px; }
-  .btn-cancel { background: var(--crimson); color: #fff; padding: 8px 14px; font-size: 10.5px; }
+  .btn-cancel { background: var(--danger); color: #fff; padding: 8px 14px; font-size: 10.5px; }
+  .btn-sm { padding: 8px 14px; font-size: 10.5px; }
 
-  .wrap {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 28px clamp(16px, 4vw, 40px) 60px;
+  .panel-card {
+    background: var(--cream-2); border: 1px solid var(--line); border-radius: 24px;
+    padding: 22px; margin-bottom: 20px;
+    box-shadow: 0 18px 40px -28px rgba(43, 22, 12, 0.4);
   }
-  .login-card {
-    max-width: 460px;
-    margin: 36px auto 0;
-    background: var(--cream-2);
-    border: 1px solid var(--line);
-    border-radius: 24px;
-    padding: 28px;
-    box-shadow: 0 22px 48px -24px rgba(43, 22, 12, 0.35);
-  }
-  .login-card h1 {
-    margin: 0 0 8px;
-    font-family: ui-serif, Georgia, serif;
-    font-size: 26px;
-  }
-  @keyframes adminColorSwim {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-  .welcome-color {
-    margin: 0 0 20px !important;
-    font-family: ui-serif, Georgia, "Times New Roman", serif;
-    font-size: 18px !important;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-    display: inline-block;
-    background: linear-gradient(95deg, #c2511f, #d4a017, #e8743c, #2b160c, #c2511f);
-    background-size: 260% 260%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    animation: adminColorSwim 3.6s ease-in-out infinite;
-  }
-  .login-card p {
-    margin: 0 0 20px;
-    color: var(--espresso-soft);
-    font-size: 13.5px;
-    line-height: 1.5;
+  .gate-box { max-width: 460px; margin: 24px auto; }
+  .gate-hint {
+    background: #fff3e2; border: 1px dashed rgba(194,81,31,0.35);
+    border-radius: 14px; padding: 12px 14px; font-size: 12.5px; margin-bottom: 16px;
   }
   .field-group { margin-bottom: 14px; }
-  .field-group label {
-    display: block;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-    color: var(--espresso-soft);
-  }
+  .field-group label { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 5px; color: var(--espresso-soft); }
   .field-input {
-    width: 100%;
-    padding: 11px 14px;
-    border-radius: 12px;
-    border: 1px solid rgba(95, 44, 19, 0.22);
-    background: #fff;
-    color: var(--espresso);
-    font-size: 14px;
-    font-family: inherit;
-    outline: none;
+    width: 100%; padding: 11px 14px; border-radius: 12px;
+    border: 1px solid rgba(95,44,19,0.22); background: #fff; color: var(--espresso);
+    font-family: inherit; font-size: 13.5px;
   }
-  .field-input:focus { border-color: var(--terracotta); }
 
-  .dash-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    margin-bottom: 22px;
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .stat-box { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+  .stat-label { font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--espresso-soft); }
+  .stat-val { font-size: 22px; font-weight: 900; color: var(--terracotta-deep); margin-top: 6px; }
+
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    border: 1px solid rgba(95,44,19,0.18); background: #fff; color: var(--espresso);
+    border-radius: 999px; padding: 7px 14px; font-size: 10.5px; font-weight: 800;
+    letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
   }
-  .dash-head h1 {
-    margin: 0;
-    font-family: ui-serif, Georgia, serif;
-    font-size: clamp(24px, 3vw, 34px);
+  .pill.active { background: var(--espresso); color: #fff; border-color: var(--espresso); }
+
+  .order-card {
+    background: #fff; border: 1px solid var(--line); border-radius: 18px;
+    padding: 16px 18px; margin-bottom: 12px;
   }
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 14px;
-    margin-bottom: 24px;
+  .order-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .order-code { font-weight: 900; font-size: 15px; }
+  .status-badge {
+    padding: 4px 11px; border-radius: 999px; font-size: 10.5px; font-weight: 900;
+    text-transform: uppercase; letter-spacing: 0.08em; background: #fff3e2; color: var(--terracotta-deep);
   }
-  .stat-card {
-    background: var(--cream-2);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 16px 18px;
+  .status-badge.Confirmed, .status-badge.Delivered { background: rgba(5,150,105,0.14); color: #047857; }
+  .status-badge.Canceled { background: rgba(185,28,28,0.14); color: #b91c1c; }
+
+  .order-meta { font-size: 13px; color: var(--espresso-soft); line-height: 1.5; margin-bottom: 8px; }
+  .order-items { font-size: 13px; font-weight: 700; background: var(--cream); padding: 10px 12px; border-radius: 12px; margin-bottom: 10px; }
+  .order-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .status-select {
+    padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(95,44,19,0.22);
+    background: var(--cream); color: var(--espresso); font-weight: 700; font-size: 12px;
   }
-  .stat-label {
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--espresso-soft);
-  }
-  .stat-val {
-    font-size: 22px;
-    font-weight: 900;
-    margin-top: 6px;
-    color: var(--terracotta-deep);
-  }
-  .orders-panel {
-    background: var(--cream-2);
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    padding: 20px;
-  }
-  .orders-panel h2 {
-    margin: 0 0 14px;
-    font-family: ui-serif, Georgia, serif;
-    font-size: 20px;
-  }
-  .order-item {
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 14px 16px;
-    margin-bottom: 12px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .order-code { font-weight: 900; font-size: 14px; }
-  .order-meta { font-size: 12.5px; color: var(--espresso-soft); margin-top: 4px; line-height: 1.45; }
-  .order-notice {
-    margin-top: 8px;
-    padding: 7px 12px;
-    border-radius: 10px;
-    background: #ecfdf5;
-    border: 1px solid rgba(5, 150, 105, 0.25);
-    color: #065f46;
-    font-size: 12px;
-    font-weight: 700;
-  }
-  .order-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .status-pill {
-    display: inline-block;
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 800;
-    background: #fff3e2;
-    color: var(--terracotta-deep);
-    margin-left: 8px;
-  }
-  .status-pill.confirmed {
-    background: #d1fae5;
-    color: #065f46;
-  }
+
+  .empty { text-align: center; padding: 32px 14px; color: var(--espresso-soft); font-size: 14px; }
   .toast {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translate(-50%, 140%);
-    background: var(--espresso);
-    color: #fff;
-    padding: 12px 20px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    transition: transform 0.25s ease;
-    z-index: 60;
+    position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 140%);
+    background: var(--espresso); color: #fff; padding: 12px 20px; border-radius: 999px;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: transform 0.28s ease; z-index: 999;
   }
   .toast.show { transform: translate(-50%, 0); }
 </style>
 </head>
 <body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">MEAT <span>&amp; CHEESE</span> • ADMIN</div>
+    <div class="top-actions">
+      <a href="./index.html" class="btn btn-ghost btn-sm">Back to Store</a>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-refresh">Refresh Orders</button>
+      <button type="button" class="btn btn-dark btn-sm" id="btn-lock" style="display:none;">Lock Panel</button>
+    </div>
+  </header>
 
-<header class="topbar">
-  <div class="brand-title">MEAT &amp; CHEESE <span>DELIVERY ADMIN</span></div>
-  <a href="index.html" class="btn btn-ghost">Open Storefront</a>
-</header>
-
-<main class="wrap">
-  <section class="login-card" id="admin-login-card">
-    <h1>Admin Login</h1>
-    <p class="welcome-color">Welcome dear admin</p>
-
+  <section class="panel-card gate-box" id="admin-gate">
+    <h2 style="margin:0 0 6px; font-family:ui-serif,Georgia,serif;">Admin Sign In</h2>
+    <p style="margin:0 0 14px; font-size:13px; color:var(--espresso-soft);">Live orders dekhne aur status update karne ke liye login karein.</p>
+    <div class="gate-hint">
+      <strong>Email:</strong> <code>shazzywebstudio.com</code><br>
+      <strong>Passcode:</strong> <code>admin8880</code>
+    </div>
     <div class="field-group">
       <label for="admin-email">Admin Email</label>
-      <input type="text" class="field-input" id="admin-email" value="shazzywebstudio.com" autocomplete="username">
+      <input type="email" class="field-input" id="admin-email" value="shazzywebstudio.com">
     </div>
-
     <div class="field-group">
-      <label for="admin-passcode">Passcode</label>
-      <input type="password" class="field-input" id="admin-passcode" placeholder="Enter passcode" autocomplete="current-password">
+      <label for="admin-pass">Passcode</label>
+      <input type="password" class="field-input" id="admin-pass" placeholder="Enter passcode">
     </div>
-
-    <button type="button" class="btn btn-gold" id="unlock-admin-btn" style="width:100%;">Unlock Admin Panel</button>
+    <button type="button" class="btn btn-gold" style="width:100%;" id="btn-unlock">Unlock Admin Panel</button>
   </section>
 
-  <section id="admin-dashboard" style="display:none;">
-    <div class="dash-head">
-      <div>
-        <h1>Orders Dashboard</h1>
-        <div class="order-meta">Signed in as shazzywebstudio.com</div>
+  <main id="admin-dashboard" style="display:none;">
+    <section class="stats">
+      <div class="stat-box">
+        <div class="stat-label">Total Orders</div>
+        <div class="stat-val" id="stat-count">0</div>
       </div>
-      <button type="button" class="btn btn-ghost" id="lock-admin-btn">Lock Panel</button>
-    </div>
-
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-label">Active Orders</div>
-        <div class="stat-val" id="stat-total-orders">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Confirmed Orders</div>
-        <div class="stat-val" id="stat-confirmed-orders">0</div>
-      </div>
-      <div class="stat-card">
+      <div class="stat-box">
         <div class="stat-label">Total Revenue</div>
         <div class="stat-val" id="stat-revenue">PKR 0</div>
       </div>
-    </div>
+      <div class="stat-box">
+        <div class="stat-label">Pending / Active</div>
+        <div class="stat-val" id="stat-active">0</div>
+      </div>
+    </section>
 
-    <div class="orders-panel">
-      <h2>Recent Delivery Orders</h2>
+    <section class="panel-card">
+      <div class="toolbar">
+        <div class="filter-pills" id="status-filters">
+          <button type="button" class="pill active" data-filter="All">All</button>
+          <button type="button" class="pill" data-filter="Pending">Pending</button>
+          <button type="button" class="pill" data-filter="Confirmed">Confirmed</button>
+          <button type="button" class="pill" data-filter="Preparing">Preparing</button>
+          <button type="button" class="pill" data-filter="Out for Delivery">Out for Delivery</button>
+          <button type="button" class="pill" data-filter="Delivered">Delivered</button>
+          <button type="button" class="pill" data-filter="Canceled">Canceled</button>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-orders">Clear All Orders</button>
+      </div>
+
       <div id="orders-container"></div>
-    </div>
-  </section>
-</main>
+    </section>
+
+    <section class="panel-card">
+      <h3 style="margin:0 0 10px; font-family:ui-serif,Georgia,serif;">Auto-Email / Alert Log</h3>
+      <div id="email-logs-container"></div>
+    </section>
+  </main>
+</div>
 
 <div class="toast" id="toast"></div>
 
@@ -312,228 +193,224 @@
 (function () {
   "use strict";
 
-  var ADMIN_EMAIL = "shazzywebstudio.com";
-  var ADMIN_PASSCODE = "admin8880";
-  var ADMIN_AUTH_KEY = "meat_cheese_admin_auth_v1";
-  var ORDERS_STORAGE_KEY = "meat_cheese_orders_v1";
-  var ORDER_SIGNAL_KEY = "meat_cheese_order_signal_v1";
+  var ORDERS_KEY = "meat_cheese_orders_v1";
+  var SIGNAL_KEY = "meat_cheese_order_signal_v1";
+  var EMAIL_LOG_KEY = "meat_cheese_email_alerts_v1";
+  var SESSION_KEY = "meat_cheese_admin_session_v1";
 
-  var loginCard = document.getElementById("admin-login-card");
-  var dashboard = document.getElementById("admin-dashboard");
+  var unlocked = sessionStorage.getItem(SESSION_KEY) === "1";
+  var activeFilter = "All";
+
+  var gateEl = document.getElementById("admin-gate");
+  var dashEl = document.getElementById("admin-dashboard");
+  var lockBtn = document.getElementById("btn-lock");
+  var unlockBtn = document.getElementById("btn-unlock");
   var emailInput = document.getElementById("admin-email");
-  var passInput = document.getElementById("admin-passcode");
-  var unlockBtn = document.getElementById("unlock-admin-btn");
-  var lockBtn = document.getElementById("lock-admin-btn");
+  var passInput = document.getElementById("admin-pass");
+  var refreshBtn = document.getElementById("btn-refresh");
+  var clearBtn = document.getElementById("btn-clear-orders");
   var ordersContainer = document.getElementById("orders-container");
+  var emailLogsContainer = document.getElementById("email-logs-container");
   var toastEl = document.getElementById("toast");
   var toastTimer = null;
 
   function showToast(msg) {
-    if (!toastEl) return;
     toastEl.textContent = msg;
     toastEl.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () {
-      toastEl.classList.remove("show");
-    }, 2200);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2400);
   }
 
-  function formatPKR(amount) {
-    return "PKR " + Math.round(Number(amount) || 0).toLocaleString("en-US");
+  function formatPKR(n) {
+    return "PKR " + Math.round(Number(n) || 0).toLocaleString("en-US");
   }
 
-  function loadAllOrders() {
+  function readJson(key, fb) {
     try {
-      var raw = localStorage.getItem(ORDERS_STORAGE_KEY);
-      var parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
+      var raw = localStorage.getItem(key);
+      if (!raw) return fb;
+      var parsed = JSON.parse(raw);
+      return parsed !== null && parsed !== undefined ? parsed : fb;
     } catch (e) {
-      return [];
+      return fb;
     }
   }
 
-  function getActiveOrders() {
-    return loadAllOrders().filter(function (ord) {
-      var st = (ord && (ord.decision || ord.status)) || "";
-      return st !== "Canceled" && st !== "Cancelled";
-    });
-  }
-
-  function saveOrders(list) {
+  function writeJson(key, val) {
     try {
-      localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(list));
-      localStorage.setItem(ORDER_SIGNAL_KEY, String(Date.now()));
+      localStorage.setItem(key, JSON.stringify(val));
+      localStorage.setItem(SIGNAL_KEY, JSON.stringify({ ts: Date.now(), src: "admin" }));
     } catch (e) {}
   }
 
-  function setOrderDecision(orderCode, decision) {
-    var all = loadAllOrders();
-    var idx = -1;
-    for (var i = 0; i < all.length; i++) {
-      if ((all[i].code || "MC-0000") === orderCode) {
-        idx = i;
-        break;
-      }
-    }
-    if (idx === -1) return;
-
-    var target = all[idx];
-    var codeLabel = target.code || "MC-0000";
-
-    if (decision === "Canceled") {
-      target.decision = "Canceled";
-      target.status = "Canceled";
-      target.cancelMessage = "Order #" + codeLabel + " canceled by admin.";
-      target.canceledAt = Date.now();
-      target.userNotified = false;
-      saveOrders(all);
-      renderDashboard();
-      showToast("Order #" + codeLabel + " canceled");
-      return;
-    }
-
-    target.decision = "Confirmed";
-    target.status = "Confirmed";
-    target.adminMessage = "Order #" + codeLabel + " confirmed — preparing & out for delivery.";
-    target.confirmedAt = Date.now();
-    target.userNotified = false;
-    saveOrders(all);
-    renderDashboard();
-    showToast("Order #" + codeLabel + " confirmed");
+  function syncGate() {
+    gateEl.style.display = unlocked ? "none" : "block";
+    dashEl.style.display = unlocked ? "block" : "none";
+    lockBtn.style.display = unlocked ? "inline-flex" : "none";
+    if (unlocked) renderAll();
   }
 
-  function renderDashboard() {
-    var list = getActiveOrders();
-    var confirmedCount = 0;
+  function updateOrderDecision(index, newStatus, decisionFlag) {
+    var orders = readJson(ORDERS_KEY, []);
+    if (!orders[index]) return;
+    orders[index].status = newStatus;
+    if (decisionFlag === "Confirmed" || decisionFlag === "Canceled") {
+      orders[index].decision = decisionFlag;
+      orders[index].userNotified = false;
+    }
+    writeJson(ORDERS_KEY, orders);
+    renderAll();
+    showToast("Order #" + orders[index].code + " -> " + newStatus);
+  }
+
+  function renderAll() {
+    var orders = readJson(ORDERS_KEY, []);
+    if (!Array.isArray(orders)) orders = [];
+
     var revenue = 0;
-
-    for (var i = 0; i < list.length; i++) {
-      var total = Number(list[i].total) || 0;
-      revenue += total;
-      if (list[i].decision === "Confirmed" || list[i].status === "Confirmed") {
-        confirmedCount++;
-      }
+    var activeCount = 0;
+    for (var i = 0; i < orders.length; i++) {
+      revenue += Number(orders[i].total) || 0;
+      var st = orders[i].status || "Pending";
+      if (st !== "Delivered" && st !== "Canceled") activeCount++;
     }
 
-    document.getElementById("stat-total-orders").textContent = String(list.length);
-    document.getElementById("stat-confirmed-orders").textContent = String(confirmedCount);
+    document.getElementById("stat-count").textContent = String(orders.length);
     document.getElementById("stat-revenue").textContent = formatPKR(revenue);
+    document.getElementById("stat-active").textContent = String(activeCount);
 
-    if (!ordersContainer) return;
-    if (list.length === 0) {
-      ordersContainer.innerHTML = '<p class="order-meta">Abhi koi active delivery order mojood nahi.</p>';
-      return;
-    }
+    var filtered = orders.map(function (ord, origIdx) {
+      return { ord: ord, origIdx: origIdx };
+    }).filter(function (entry) {
+      if (activeFilter === "All") return true;
+      return (entry.ord.status || "Pending") === activeFilter;
+    });
 
-    ordersContainer.innerHTML = list.map(function (ord) {
-      var itemsSummary = Array.isArray(ord.items)
-        ? ord.items.map(function (it) { return it.qty + "x " + it.name; }).join(", ")
-        : "";
-      var currentStatus = ord.decision || ord.status || "Pending";
-      var isConfirmed = currentStatus === "Confirmed";
-      var codeLabel = ord.code || "MC-0000";
-      var confirmMsg = ord.adminMessage || ("Order #" + codeLabel + " confirmed — preparing & out for delivery.");
+    if (filtered.length === 0) {
+      ordersContainer.innerHTML = '<div class="empty">Koi order nahi mila. Jab customer store se order dega to yahan show hoga.</div>';
+    } else {
+      var statuses = ["Pending", "Confirmed", "Preparing", "Out for Delivery", "Delivered", "Canceled"];
+      ordersContainer.innerHTML = filtered.map(function (entry) {
+        var ord = entry.ord;
+        var idx = entry.origIdx;
+        var st = ord.status || "Pending";
+        var itemsText = Array.isArray(ord.items)
+          ? ord.items.map(function (it) { return it.qty + "x " + it.name + " (" + formatPKR(it.price * it.qty) + ")"; }).join(" • ")
+          : "Order details";
 
-      return (
-        '<div class="order-item">' +
-          '<div>' +
-            '<div class="order-code">Order #' + codeLabel +
-              '<span class="status-pill' + (isConfirmed ? " confirmed" : "") + '">' + currentStatus + '</span>' +
+        var optionsHtml = statuses.map(function (s) {
+          return '<option value="' + s + '"' + (st === s ? " selected" : "") + '>' + s + '</option>';
+        }).join("");
+
+        return (
+          '<article class="order-card">' +
+            '<div class="order-top">' +
+              '<span class="order-code">Order #' + (ord.code || "MC-0000") + ' — ' + (ord.name || "Customer") + '</span>' +
+              '<span class="status-badge ' + st.replace(/\s+/g, "") + '">' + st + '</span>' +
             '</div>' +
             '<div class="order-meta">' +
-              '<strong>' + (ord.name || "Customer") + '</strong> • ' + (ord.phone || "") + '<br>' +
-              (ord.address || "") + '<br>' +
-              itemsSummary + ' — <strong>' + formatPKR(ord.total) + '</strong>' +
-              (ord.paymentLabel ? '<br><strong>Payment:</strong> ' + String(ord.paymentLabel).replace(/\bRef:/gi, 'Transaction ID / TRC ID:') : '') +
+              '<strong>Phone:</strong> ' + (ord.phone || "-") + ' &nbsp;|&nbsp; ' +
+              '<strong>Payment:</strong> ' + (ord.paymentLabel || "Cash on Delivery") + ' &nbsp;|&nbsp; ' +
+              '<strong>Total:</strong> ' + formatPKR(ord.total) + '<br>' +
+              '<strong>Address:</strong> ' + (ord.address || "-") +
               (ord.note ? '<br><strong>Note:</strong> ' + ord.note : '') +
             '</div>' +
-            (isConfirmed ? '<div class="order-notice">' + confirmMsg + '</div>' : '') +
-          '</div>' +
-          '<div class="order-actions">' +
-            '<button type="button" class="btn btn-confirm" data-code="' + codeLabel + '" data-decision="Confirmed">Confirm</button>' +
-            '<button type="button" class="btn btn-cancel" data-code="' + codeLabel + '" data-decision="Canceled">Cancel</button>' +
-          '</div>' +
-        '</div>'
-      );
-    }).join("");
-  }
-
-  function showUnlockedDashboard(silent) {
-    if (passInput) passInput.value = "";
-    if (loginCard) loginCard.style.display = "none";
-    if (dashboard) dashboard.style.display = "block";
-    renderDashboard();
-    if (!silent) showToast("Admin panel unlocked");
-  }
-
-  function isAdminSessionSaved() {
-    try {
-      return localStorage.getItem(ADMIN_AUTH_KEY) === "1";
-    } catch (e) {
-      return false;
+            '<div class="order-items">' + itemsText + '</div>' +
+            '<div class="order-controls">' +
+              '<button type="button" class="btn btn-confirm" data-action="confirm" data-idx="' + idx + '">Confirm Order</button>' +
+              '<button type="button" class="btn btn-cancel" data-action="cancel" data-idx="' + idx + '">Cancel Order</button>' +
+              '<select class="status-select" data-status-idx="' + idx + '">' + optionsHtml + '</select>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
     }
-  }
 
-  function setAdminSessionSaved(active) {
-    try {
-      if (active) localStorage.setItem(ADMIN_AUTH_KEY, "1");
-      else localStorage.removeItem(ADMIN_AUTH_KEY);
-    } catch (e) {}
-  }
-
-  function unlockPanel() {
-    var enteredEmail = (emailInput ? emailInput.value : "").trim().toLowerCase();
-    var enteredPass = (passInput ? passInput.value : "").trim();
-
-    if (enteredEmail === ADMIN_EMAIL && enteredPass === ADMIN_PASSCODE) {
-      setAdminSessionSaved(true);
-      showUnlockedDashboard(false);
+    var logs = readJson(EMAIL_LOG_KEY, []);
+    if (!Array.isArray(logs) || logs.length === 0) {
+      emailLogsContainer.innerHTML = '<div class="empty" style="padding:18px;">Abhi koi alert log save nahi hua.</div>';
     } else {
-      showToast("Invalid admin email or passcode");
+      emailLogsContainer.innerHTML = logs.map(function (em) {
+        return (
+          '<div class="order-card" style="padding:12px 14px;">' +
+            '<div class="order-top"><span style="font-weight:800;font-size:13px;">' + em.id + ' • ' + em.to + '</span><span style="font-size:12px;color:var(--espresso-soft);">' + em.time + '</span></div>' +
+            '<div style="font-size:12.5px;color:var(--espresso-soft);"><strong>' + em.title + '</strong> — ' + em.message + '</div>' +
+          '</div>'
+        );
+      }).join("");
     }
   }
 
-  function lockPanel() {
-    setAdminSessionSaved(false);
-    if (dashboard) dashboard.style.display = "none";
-    if (loginCard) loginCard.style.display = "block";
-    if (passInput) passInput.value = "";
-    showToast("Admin panel locked");
-  }
-
-  if (unlockBtn) unlockBtn.addEventListener("click", unlockPanel);
-  if (lockBtn) lockBtn.addEventListener("click", lockPanel);
-  if (passInput) {
-    passInput.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") unlockPanel();
-    });
-  }
-  if (ordersContainer) {
-    ordersContainer.addEventListener("click", function (e) {
-      var btn = e.target.closest("button[data-decision]");
-      if (!btn) return;
-      var code = btn.getAttribute("data-code");
-      var decision = btn.getAttribute("data-decision");
-      setOrderDecision(code, decision);
-    });
-  }
-  window.addEventListener("storage", function (e) {
-    if (e.key === ORDERS_STORAGE_KEY || e.key === ORDER_SIGNAL_KEY) {
-      if (dashboard && dashboard.style.display !== "none") {
-        renderDashboard();
-      }
-    } else if (e.key === ADMIN_AUTH_KEY) {
-      if (isAdminSessionSaved()) showUnlockedDashboard(true);
-      else {
-        if (dashboard) dashboard.style.display = "none";
-        if (loginCard) loginCard.style.display = "block";
-      }
+  unlockBtn.addEventListener("click", function () {
+    var em = (emailInput.value || "").trim().toLowerCase();
+    var pw = (passInput.value || "").trim();
+    if (em === "shazzywebstudio.com" && pw === "admin8880") {
+      unlocked = true;
+      sessionStorage.setItem(SESSION_KEY, "1");
+      passInput.value = "";
+      syncGate();
+      showToast("Admin unlocked");
+    } else {
+      showToast("Wrong email or passcode");
     }
   });
 
-  if (isAdminSessionSaved()) {
-    showUnlockedDashboard(true);
-  }
+  lockBtn.addEventListener("click", function () {
+    unlocked = false;
+    sessionStorage.removeItem(SESSION_KEY);
+    syncGate();
+    showToast("Admin locked");
+  });
+
+  refreshBtn.addEventListener("click", function () {
+    renderAll();
+    showToast("Orders refreshed");
+  });
+
+  clearBtn.addEventListener("click", function () {
+    writeJson(ORDERS_KEY, []);
+    renderAll();
+    showToast("All orders cleared");
+  });
+
+  document.querySelectorAll("#status-filters .pill").forEach(function (pill) {
+    pill.addEventListener("click", function () {
+      activeFilter = pill.getAttribute("data-filter") || "All";
+      document.querySelectorAll("#status-filters .pill").forEach(function (p) {
+        p.classList.toggle("active", p === pill);
+      });
+      renderAll();
+    });
+  });
+
+  ordersContainer.addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-action]");
+    if (!btn) return;
+    var idx = parseInt(btn.getAttribute("data-idx"), 10);
+    var act = btn.getAttribute("data-action");
+    if (act === "confirm") {
+      updateOrderDecision(idx, "Confirmed", "Confirmed");
+    } else if (act === "cancel") {
+      updateOrderDecision(idx, "Canceled", "Canceled");
+    }
+  });
+
+  ordersContainer.addEventListener("change", function (e) {
+    var sel = e.target.closest("select[data-status-idx]");
+    if (!sel) return;
+    var idx = parseInt(sel.getAttribute("data-status-idx"), 10);
+    var val = sel.value;
+    var flag = (val === "Confirmed" || val === "Canceled") ? val : null;
+    updateOrderDecision(idx, val, flag);
+  });
+
+  window.addEventListener("storage", function (e) {
+    if ((e.key === ORDERS_KEY || e.key === SIGNAL_KEY || e.key === EMAIL_LOG_KEY) && unlocked) {
+      renderAll();
+    }
+  });
+
+  syncGate();
 })();
 </script>
 </body>
