@@ -293,8 +293,8 @@
   .static-waiter-band {
     position: relative;
     z-index: 4;
-    padding: 12px 16px 14px;
-    margin-top: -12px;
+    padding: 0 16px 6px;
+    margin-top: -36px;
     width: 100%;
     background: transparent;
     display: flex;
@@ -307,7 +307,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 2px;
     text-align: center;
   }
   .waiter-static-img {
@@ -339,8 +339,18 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
-    margin-top: 2px;
+    gap: 0;
+    margin-top: 0;
+  }
+  .gold-red-swim-text {
+    display: inline-block;
+    background: linear-gradient(110deg, #f6c445 0%, #ffd966 25%, #e62e2d 48%, #ff5a36 55%, #eab308 78%, #f6c445 100%);
+    background-size: 260% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: colorSwim 4.2s ease-in-out infinite;
   }
   .green-swim-text {
     display: inline-block;
@@ -368,7 +378,7 @@
     font-size: clamp(26px, 3.2vw, 40px);
     font-weight: 900;
     letter-spacing: 0.08em;
-    line-height: 1.1;
+    line-height: 1.05;
   }
   .between-h2 {
     margin: 0;
@@ -847,12 +857,8 @@
 <div id="between-stages-band" class="static-waiter-band">
   <div class="waiter-static-card">
     <img src="./images/waiterphoto/waiter.jpg?v=69" alt="MEAT &amp; CHEESE Waiter" class="waiter-static-img" onerror="if(!this.dataset.wf){this.dataset.wf='1';this.src='./images/waiter.jpg?v=69';}else{this.remove();}">
-    <p class="waiter-caption">try our delicious foods</p>
     <div class="between-promo-copy">
-      <h2 class="between-h1 green-swim-text">MEAT &amp; CHEESE</h2>
-      <h3 class="between-h2 green-swim-text">BIG TASTE. BIGGER CRAVINGS.</h3>
-      <p class="between-body black-red-swim-text">Freshly Loaded. Perfectly Crafted. Unforgettable Every Bite.</p>
-      <h3 class="between-h2 green-swim-text">MORE THAN FOOD — IT'S A FLAVOR EXPERIENCE.</h3>
+      <h2 class="between-h1 gold-red-swim-text">MEAT &amp; CHEESE</h2>
     </div>
   </div>
 </div>
