@@ -3009,28 +3009,36 @@ async function supabaseRequest(path, options) {
         total: subtotal + DELIVERY_FEE
       };
 
-      // Save the order to Supabase before showing a successful receipt.
-      checkoutBtn.disabled = true;
-      checkoutBtn.textContent = "SENDING ORDER...";
-      try {
-        var savedRows = await supabaseRequest("/rest/v1/orders", {
-          method: "POST",
-          headers: { "Prefer": "return=representation" },
-          body: JSON.stringify({
-            code: snapshot.code,
-            status: "Pending",
-            items: snapshot.items,
-            name: snapshot.name,
-            phone: snapshot.phone,
-            address: snapshot.address,
-            note: snapshot.note,
-            payment_label: snapshot.paymentLabel,
-            fee: snapshot.fee,
-            total: snapshot.total,
-            decision: null,
-            user_notified: false
-          })
-        });
+     
+// Save the order to Supabase before showing a successful receipt.
+checkoutBtn.disabled = true;
+checkoutBtn.textContent = "SENDING ORDER...";
+
+try {
+  await supabaseRequest("/rest/v1/orders", {
+    method: "POST",
+    headers: {
+      "Prefer": "return=minimal"
+    },
+    body: JSON.stringify({
+      code: snapshot.code,
+      status: "Pending",
+      items: snapshot.items,
+      name: snapshot.name,
+      phone: snapshot.phone,
+      address: snapshot.address,
+      note: snapshot.note,
+      payment_label: snapshot.paymentLabel,
+      fee: snapshot.fee,
+      total: snapshot.total,
+      decision: null,
+      user_notified: false
+    })
+  });
+
+  // Continue with your existing successful receipt code here.
+
+
         if (!Array.isArray(savedRows) || !savedRows[0] || !savedRows[0].id) {
           throw new Error("Order save confirmation was not received.");
         }
