@@ -3,6 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MEAT &amp; CHEESE — Freshly stacked burgers, wood-fired pizza, crispy zinger, shawarma, loaded wings &amp; fast doorstep delivery.">
+<meta name="keywords" content="MEAT &amp; CHEESE, burgers, hot cheese pizza, crunchy zinger burger, grilled chicken shawarma, loaded wings, food delivery">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://meatandcheese.github.io/">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="MEAT &amp; CHEESE — Meat, Cheese &amp; Hot Pizza in Tray">
+<meta property="og:description" content="Freshly stacked burgers, wood-fired pizza, and loaded fast-food platters delivered hot.">
+<meta property="og:url" content="https://meatandcheese.github.io/">
+<meta name="theme-color" content="#fff9f0">
 <title>MEAT &amp; CHEESE — Meat, Cheese &amp; Hot Pizza in Tray</title>
 <link rel="stylesheet" href="style.css">
 <style>
@@ -782,6 +791,29 @@
   .cart-total .amt { color: var(--terracotta-deep); }
   .cart-foot .btn { width: 100%; margin-bottom: 8px; }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "MEAT & CHEESE",
+  "url": "https://meatandcheese.github.io/",
+  "servesCuisine": ["Burgers", "Pizza", "Fast Food"],
+  "priceRange": "PKR 999 - PKR 3,999",
+  "hasMenu": {
+    "@type": "Menu",
+    "hasMenuSection": {
+      "@type": "MenuSection",
+      "name": "Signature Menu",
+      "hasMenuItem": [
+        { "@type": "MenuItem", "name": "Hot Cheese Pizza", "offers": { "@type": "Offer", "price": "2999", "priceCurrency": "PKR" } },
+        { "@type": "MenuItem", "name": "Crunchy Zinger Burger", "offers": { "@type": "Offer", "price": "1499", "priceCurrency": "PKR" } },
+        { "@type": "MenuItem", "name": "Crispy Fish Burger", "offers": { "@type": "Offer", "price": "1599", "priceCurrency": "PKR" } },
+        { "@type": "MenuItem", "name": "Grilled Chicken Shawarma", "offers": { "@type": "Offer", "price": "999", "priceCurrency": "PKR" } }
+      ]
+    }
+  }
+}
+</script>
 </head>
 <body>
 
@@ -940,7 +972,7 @@
       <article class="card" data-category="pizza" data-item-name="Hot Cheese Pizza" data-price="2999">
         <div class="card-art">
           <span class="badge">Wood-Fired</span>
-          <img class="menu-photo" src="./images/menu/imagesmenu-pizza.jpg" alt="Hot Cheese Pizza" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/2.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/imagesmenu-pizza.jpg" alt="Hot Cheese Pizza" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/2.jpg?v=69';}else{this.remove();}" loading="lazy" decoding="async">
           <canvas class="mini-canvas" data-variant="pizza"></canvas>
         </div>
         <div class="card-row">
@@ -957,7 +989,7 @@
       <article class="card" data-category="burgers" data-item-name="Crunchy Zinger Burger" data-price="1499">
         <div class="card-art">
           <span class="badge gold">Crispy Crunch</span>
-          <img class="menu-photo" src="./images/menu/imagesmenu-zinger.jpg" alt="Crunchy Zinger Burger" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/zinger_burger.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/imagesmenu-zinger.jpg" alt="Crunchy Zinger Burger" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/zinger_burger.jpg?v=69';}else{this.remove();}" loading="lazy" decoding="async">
           <canvas class="mini-canvas" data-variant="zinger"></canvas>
         </div>
         <div class="card-row">
@@ -974,7 +1006,7 @@
       <article class="card" data-category="burgers" data-item-name="Crispy Fish Burger" data-price="1599">
         <div class="card-art">
           <span class="badge green">Ocean Catch</span>
-          <img class="menu-photo" src="./images/menu/Crispy_fish_burger.jpg" alt="Crispy Fish Burger" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/crispy_fish_burger.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/Crispy_fish_burger.jpg" alt="Crispy Fish Burger" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/crispy_fish_burger.jpg?v=69';}else{this.remove();}" loading="lazy" decoding="async">
           <canvas class="mini-canvas" data-variant="single"></canvas>
         </div>
         <div class="card-row">
@@ -991,7 +1023,7 @@
       <article class="card" data-category="loaded" data-item-name="Loaded Chicken Nuggets" data-price="1299">
         <div class="card-art">
           <span class="badge">Loaded Box</span>
-          <img class="menu-photo" src="./images/menu/Loaded_chicken_nuggets.jpg" alt="Loaded Chicken Nuggets" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_nuggets.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/Loaded_chicken_nuggets.jpg" alt="Loaded Chicken Nuggets" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_nuggets.jpg?v=69';}else{this.remove();}" loading="lazy" decoding="async">
           <canvas class="mini-canvas" data-variant="double"></canvas>
         </div>
         <div class="card-row">
@@ -1008,7 +1040,7 @@
       <article class="card" data-category="loaded" data-item-name="Loaded Crispy Chicken Strips" data-price="1449">
         <div class="card-art">
           <span class="badge gold">Extra Crispy</span>
-          <img class="menu-photo" src="./images/menu/Loaded_crispy_chicken_strips.jpg" alt="Loaded Crispy Chicken Strips" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_strips.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/Loaded_crispy_chicken_strips.jpg" alt="Loaded Crispy Chicken Strips" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_strips.jpg?v=69';}else{this.remove();}" loading="lazy" decoding="async">
           <canvas class="mini-canvas" data-variant="truffle"></canvas>
         </div>
         <div class="card-row">
@@ -1025,7 +1057,7 @@
       <article class="card" data-category="burgers" data-item-name="Grilled Chicken Shawarma" data-price="999">
         <div class="card-art">
           <span class="badge green">Street Classic</span>
-          <img class="menu-photo" src="./images/menu/Grilled_chicken_shawarma.jpg" alt="Grilled Chicken Shawarma" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/grilled_chicken_shawarma.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/Grilled_chicken_shawarma.jpg" alt="Grilled Chicken Shawarma" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/grilled_chicken_shawarma.jpg?v=69';}else{this.remove();}" loading="lazy" decoding="async">
           <canvas class="mini-canvas" data-variant="single"></canvas>
         </div>
         <div class="card-row">
@@ -1042,7 +1074,7 @@
       <article class="card" data-category="loaded" data-item-name="Mozzarella Cheese Sticks" data-price="1149">
         <div class="card-art">
           <span class="badge">Cheese Pull</span>
-          <img class="menu-photo" src="./images/menu/Mozzarella_cheese_sticks.jpg" alt="Mozzarella Cheese Sticks" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/cheese_sticks.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/Mozzarella_cheese_sticks.jpg" alt="Mozzarella Cheese Sticks" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/cheese_sticks.jpg?v=69';}else{this.remove();}" loading="lazy" decoding="async">
           <canvas class="mini-canvas" data-variant="truffle"></canvas>
         </div>
         <div class="card-row">
@@ -1059,7 +1091,7 @@
       <article class="card" data-category="loaded" data-item-name="Loaded Chicken Wings" data-price="1399">
         <div class="card-art">
           <span class="badge gold">Hot &amp; Glazed</span>
-          <img class="menu-photo" src="./images/menu/Loaded_chicken_wings.jpg" alt="Loaded Chicken Wings" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_wings.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/Loaded_chicken_wings.jpg" alt="Loaded Chicken Wings" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_wings.jpg?v=69';}else{this.remove();}" loading="lazy" decoding="async">
           <canvas class="mini-canvas" data-variant="double"></canvas>
         </div>
         <div class="card-row">
@@ -1093,7 +1125,7 @@
       <article class="card" data-category="loaded" data-item-name="Overloading Creamy Chicken Pasta" data-price="1699">
         <div class="card-art">
           <span class="badge">Creamy Bake</span>
-          <img class="menu-photo" src="./images/menu/Overloading_creamy_chickenpasta.jpg" alt="Overloading Creamy Chicken Pasta" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/creamy_pasta.jpg?v=69';}else{this.remove();}">
+          <img class="menu-photo" src="./images/menu/Overloading_creamy_chickenpasta.jpg" alt="Overloading Creamy Chicken Pasta" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/creamy_pasta.jpg?v=69';}else{this.remove();}" loading="lazy" decoding="async">
           <canvas class="mini-canvas" data-variant="pizza"></canvas>
         </div>
         <div class="card-row">
@@ -1874,13 +1906,13 @@
 
   function sizeCanvases() {
     var rect = canvas.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     vw = Math.max(1, rect.width); vh = Math.max(1, rect.height);
     canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     var prect = pizzaCanvas.getBoundingClientRect();
-    pdpr = Math.min(window.devicePixelRatio || 1, 2);
+    pdpr = Math.min(window.devicePixelRatio || 1, 1.5);
     pvw = Math.max(1, prect.width); pvh = Math.max(1, prect.height);
     pizzaCanvas.width = Math.round(pvw * pdpr); pizzaCanvas.height = Math.round(pvh * pdpr);
     pctx.setTransform(pdpr, 0, 0, pdpr, 0, 0);
