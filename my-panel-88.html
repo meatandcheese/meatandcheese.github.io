@@ -131,14 +131,11 @@
 
   <section class="panel-card gate-box" id="admin-gate">
     <h2 style="margin:0 0 6px; font-family:ui-serif,Georgia,serif;">Admin Sign In</h2>
-    <p style="margin:0 0 14px; font-size:13px; color:var(--espresso-soft);">Live orders dekhne aur status update karne ke liye login karein.</p>
-    <div class="gate-hint">
-      <strong>Email:</strong> <code>shazzywebstudio.com</code><br>
-      <strong>Passcode:</strong> <code>admin8880</code>
-    </div>
+    <p style="margin:0 0 14px; font-size:13px; color:var(--espresso-soft);">Sign in to view live orders and update order status.</p>
+    
     <div class="field-group">
       <label for="admin-email">Admin Email</label>
-      <input type="email" class="field-input" id="admin-email" value="shazzywebstudio.com">
+      <input type="email" class="field-input" id="admin-email" autocomplete="off" placeholder="Enter admin email">
     </div>
     <div class="field-group">
       <label for="admin-pass">Passcode</label>
@@ -287,7 +284,7 @@
     });
 
     if (filtered.length === 0) {
-      ordersContainer.innerHTML = '<div class="empty">Koi order nahi mila. Jab customer store se order dega to yahan show hoga.</div>';
+      ordersContainer.innerHTML = '<div class="empty">No orders found yet. Orders placed from the store will appear here.</div>';
     } else {
       var statuses = ["Pending", "Confirmed", "Preparing", "Out for Delivery", "Delivered", "Canceled"];
       ordersContainer.innerHTML = filtered.map(function (entry) {
@@ -328,7 +325,7 @@
 
     var logs = readJson(EMAIL_LOG_KEY, []);
     if (!Array.isArray(logs) || logs.length === 0) {
-      emailLogsContainer.innerHTML = '<div class="empty" style="padding:18px;">Abhi koi alert log save nahi hua.</div>';
+      emailLogsContainer.innerHTML = '<div class="empty" style="padding:18px;">No alert logs saved yet.</div>';
     } else {
       emailLogsContainer.innerHTML = logs.map(function (em) {
         return (
