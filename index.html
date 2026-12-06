@@ -748,90 +748,6 @@
   .cart-total .amt { color: var(--terracotta-deep); }
   .cart-foot .btn { width: 100%; margin-bottom: 8px; }
 
-  /* Top row of multiple light-yellow framed boxes sliding across screen repeatedly */
-  .top-boxes-strip {
-    position: relative;
-    z-index: 4;
-    width: 100%;
-    margin-top: 62px;
-    padding: 8px 0;
-    overflow: hidden;
-  }
-  @keyframes boxesRowMarquee {
-    0% {
-      transform: translate3d(100vw, 0, 0);
-    }
-    100% {
-      transform: translate3d(-100%, 0, 0);
-    }
-  }
-  .top-boxes-track {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 16px;
-    width: max-content;
-    animation: boxesRowMarquee 18s linear infinite;
-    will-change: transform;
-  }
-  .framed-badge-wrap {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 6px 10px;
-    flex: 0 0 auto;
-  }
-  .framed-badge-wrap::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 44px;
-    height: 14px;
-    border-top: 2.5px solid #ff3b1f;
-    border-left: 3px solid #ff3b1f;
-    border-top-left-radius: 10px;
-    pointer-events: none;
-  }
-  .framed-badge-wrap::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 44px;
-    height: 14px;
-    border-bottom: 2.5px solid #ff3b1f;
-    border-right: 3px solid #ff3b1f;
-    border-bottom-right-radius: 10px;
-    pointer-events: none;
-  }
-  .framed-amber-box {
-    position: relative;
-    padding: 5px 12px;
-    border-radius: 9px;
-    background: #fff3a1;
-    border: 1.5px solid #f2cf4b;
-    box-shadow: 0 3px 0 #e0b832, 0 8px 16px -8px rgba(180, 135, 15, 0.35);
-    white-space: nowrap;
-  }
-  .pink-gold-swim-text {
-    display: inline-block;
-    white-space: nowrap;
-    font-family: ui-serif, Georgia, serif;
-    font-size: 13px;
-    font-weight: 900;
-    letter-spacing: 0.02em;
-    background: linear-gradient(100deg, #ff4da6 0%, #ff85c0 24%, #ffd700 50%, #ffed4e 58%, #ff5ca8 82%, #ff4da6 100%);
-    background-size: 240% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    animation: colorSwim 3.2s ease-in-out infinite;
-    will-change: background-position;
-  }
 </style>
 </head>
 <body>
@@ -921,19 +837,6 @@
 </div>
 
 <div class="page-landing" id="top">
-
-<div class="top-boxes-strip" aria-label="Where Every Bite Feels Premium.">
-  <div class="top-boxes-track">
-    <div class="framed-badge-wrap"><div class="framed-amber-box"><span class="pink-gold-swim-text">Where Every Bite Feels Premium.</span></div></div>
-    <div class="framed-badge-wrap"><div class="framed-amber-box"><span class="pink-gold-swim-text">Where Every Bite Feels Premium.</span></div></div>
-    <div class="framed-badge-wrap"><div class="framed-amber-box"><span class="pink-gold-swim-text">Where Every Bite Feels Premium.</span></div></div>
-    <div class="framed-badge-wrap"><div class="framed-amber-box"><span class="pink-gold-swim-text">Where Every Bite Feels Premium.</span></div></div>
-    <div class="framed-badge-wrap"><div class="framed-amber-box"><span class="pink-gold-swim-text">Where Every Bite Feels Premium.</span></div></div>
-    <div class="framed-badge-wrap"><div class="framed-amber-box"><span class="pink-gold-swim-text">Where Every Bite Feels Premium.</span></div></div>
-    <div class="framed-badge-wrap"><div class="framed-amber-box"><span class="pink-gold-swim-text">Where Every Bite Feels Premium.</span></div></div>
-    <div class="framed-badge-wrap"><div class="framed-amber-box"><span class="pink-gold-swim-text">Where Every Bite Feels Premium.</span></div></div>
-  </div>
-</div>
 
 <section id="gravity-stage">
   <div class="stage-sticky">
