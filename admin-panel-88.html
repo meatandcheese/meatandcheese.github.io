@@ -238,7 +238,7 @@
     var raw = await response.text();
     var data = raw ? JSON.parse(raw) : null;
     if (!response.ok) {
-      var message = data && (data.message || data.error_description || data.error) || ("HTTP " + response.status);
+      var message = data && (data.message || data.msg || data.error_description || data.error) || ("HTTP " + response.status);
       throw new Error(message);
     }
     return data;
