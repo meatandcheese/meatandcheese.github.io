@@ -1352,7 +1352,7 @@
   }
 
   function extractSprite(img, isBun) {
-    var maxDim = 820;
+    var maxDim = 540;
     var nw = img.naturalWidth || img.width;
     var nh = img.naturalHeight || img.height;
     var sc = Math.min(1, maxDim / Math.max(nw, nh));
@@ -1437,7 +1437,7 @@
   }
 
   function extractPizzaOrTraySprite(img) {
-    var maxDim = 820;
+    var maxDim = 540;
     var nw = img.naturalWidth || img.width;
     var nh = img.naturalHeight || img.height;
     var sc = Math.min(1, maxDim / Math.max(nw, nh));
@@ -1768,7 +1768,7 @@
   ];
 
   var SMOKE_PUFFS = [];
-  for (var spIdx = 0; spIdx < 34; spIdx++) {
+  for (var spIdx = 0; spIdx < 14; spIdx++) {
     SMOKE_PUFFS.push({
       ox: ((spIdx * 47) % 230) - 115,
       oy: ((spIdx * 19) % 44) - 22,
@@ -1780,7 +1780,7 @@
   }
 
   var KEBAB_SMOKE_PUFFS = [];
-  for (var kbIdx = 0; kbIdx < 14; kbIdx++) {
+  for (var kbIdx = 0; kbIdx < 6; kbIdx++) {
     KEBAB_SMOKE_PUFFS.push({
       ox: ((kbIdx * 37) % 170) - 85,
       oy: ((kbIdx * 13) % 14) - 7,
@@ -1803,13 +1803,13 @@
 
   function sizeCanvases() {
     var rect = canvas.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     vw = Math.max(1, rect.width); vh = Math.max(1, rect.height);
     canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     var prect = pizzaCanvas.getBoundingClientRect();
-    pdpr = Math.min(window.devicePixelRatio || 1, 2);
+    pdpr = Math.min(window.devicePixelRatio || 1, 1.5);
     pvw = Math.max(1, prect.width); pvh = Math.max(1, prect.height);
     pizzaCanvas.width = Math.round(pvw * pdpr); pizzaCanvas.height = Math.round(pvh * pdpr);
     pctx.setTransform(pdpr, 0, 0, pdpr, 0, 0);
@@ -2006,15 +2006,25 @@
     renderHotSmoke(pctx, pizzaX, pizzaY - 16 * s, s);
   }
 
-  function tick() {
-    clock += 0.016;
-    currentP = lerp(currentP, targetP, 0.16);
-    currentPizzaP = lerp(currentPizzaP, targetPizzaP, 0.16);
-    dx = lerp(dx, mx, 0.08);
-    dy = lerp(dy, my, 0.08);
+  function isStageVisible(el) {
+    if (!el) return false;
+    var r = el.getBoundingClientRect();
+    return r.bottom > -250 && r.top < window.innerHeight + 250;
+  }
 
-    renderBurger();
-    renderPizzaIntoTray();
+  function tick() {
+    if (document.hidden) {
+      setTimeout(function () { requestAnimationFrame(tick); }, 250);
+      return;
+    }
+    clock += 0.016;
+    currentP = lerp(currentP, targetP, 0.18);
+    currentPizzaP = lerp(currentPizzaP, targetPizzaP, 0.18);
+    dx = lerp(dx, mx, 0.10);
+    dy = lerp(dy, my, 0.10);
+
+    if (isStageVisible(stage)) renderBurger();
+    if (isStageVisible(pizzaStage)) renderPizzaIntoTray();
     requestAnimationFrame(tick);
   }
 
@@ -2026,7 +2036,14 @@
     g.drawImage(sprite, -dw / 2, -dh / 2, dw, dh); g.restore();
   }
 
-  function renderMinis() {
+  var minisRenderedOnce = false;
+  function renderMinis(force) {
+    var menuEl = document.getElementById("menu");
+    if (!force && !minisRenderedOnce && menuEl) {
+      var mr = menuEl.getBoundingClientRect();
+      if (mr.top > window.innerHeight + 500) return;
+    }
+    minisRenderedOnce = true;
     var minis = document.querySelectorAll(".mini-canvas");
     for (var i = 0; i < minis.length; i++) {
       (function (cv) {
@@ -2066,7 +2083,7 @@
     }
   }
 
-  window.addEventListener("scroll", readScroll, { passive: true });
+  window.addEventListener("scroll", function () { readScroll(); if (!minisRenderedOnce) renderMinis(false); }, { passive: true });
   window.addEventListener("resize", function () { sizeCanvases(); readScroll(); }, { passive: true });
   window.addEventListener("pointermove", function (e) {
     mx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
