@@ -2444,7 +2444,7 @@ if (
 
   function openLoginModal(preferredMode) {
     if (!loginOverlay) return;
-    setAuthMode(preferredMode || (currentUser ? "login" : (userAccounts.length === 0 ? "register" : "login")));
+    setAuthMode(preferredMode || (currentUser ? "login" : "register"));
     if (currentUser) {
       if (loginEmailInput) loginEmailInput.value = currentUser.email || "";
     }
