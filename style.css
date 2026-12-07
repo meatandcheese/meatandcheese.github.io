@@ -273,3 +273,17 @@ body {
   }
 }
 
+
+/* REDUCE SPACE BETWEEN BURGER AND WAITER SECTION */
+#between-stages-band {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+#hero-canvas {
+  margin-bottom: 0 !important;
+}
+
+#between-stages-band .waiter-static-card {
+  margin-top: 0 !important;
+}
