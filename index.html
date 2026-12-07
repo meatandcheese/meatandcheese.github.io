@@ -236,6 +236,35 @@
     pointer-events: none !important;
   }
 
+/* PREMIUM GRAVITY KEYWORDS */
+.gravity-keywords {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  width: max-content;
+  max-width: 90%;
+  z-index: 10;
+}
+
+.gravity-keywords span {
+  display: block;
+  background: rgba(250, 242, 220, 0.94);
+  color: #b58a32;
+  border: 1px solid rgba(181, 138, 50, 0.25);
+  border-radius: 9px;
+  padding: 5px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-align: center;
+  white-space: nowrap;
+}
+
   .kicker {
     font-size: 11px; font-weight: 800; letter-spacing: 0.24em; text-transform: uppercase;
     display: inline-block;
@@ -901,6 +930,14 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
   <div class="stage-sticky">
     <div class="stage-canvas-wrap">
       <canvas id="hero-canvas" aria-label="Nine-layer burger assembly animation"></canvas>
+    </div>
+
+    <div class="gravity-keywords">
+      <span>• 24h Service</span>
+      <span>• Fresh Ingredients</span>
+      <span>• Premium Quality</span>
+      <span>• Fast Delivery</span>
+      <span>• Trusted Taste</span>
     </div>
   </div>
 </section>
