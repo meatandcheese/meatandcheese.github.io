@@ -272,3 +272,34 @@ body {
     transition: none !important;
   }
 }
+
+/* SKY BLUE + GOLD SHIMMER TEXT */
+.craving-section h2 {
+  color: #55dfff;
+  background: linear-gradient(
+    110deg,
+    #55dfff 0%,
+    #55dfff 35%,
+    #ffd700 45%,
+    #fff2a0 50%,
+    #ffd700 55%,
+    #55dfff 70%,
+    #55dfff 100%
+  );
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldSwim 4s linear infinite;
+}
+
+.craving-section h2 span {
+  color: inherit;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes goldSwim {
+  to {
+    background-position: 250% center;
+  }
+}
