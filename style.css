@@ -143,6 +143,15 @@ body {
     linear-gradient(180deg, #fff7ec, #f3e4d3);
 }
 
+#gravity-stage #hero-canvas {
+  width: 100%;
+  height: 100%;
+  max-width: 900px;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+
 /* ============================================================
    SWIMMING COLOR TEXT & HEADER ANIMATIONS
    ============================================================ */
