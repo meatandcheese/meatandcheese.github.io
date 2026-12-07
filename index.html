@@ -2820,7 +2820,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
 
   async function openOrdersHistoryModal() {
     if (!ordersOverlay || !ordersHistoryList) return;
-    if (!currentUser) { showToast("Orders dekhne ke liye pehle login karein"); openLoginModal("login"); return; }
+    if (!currentUser) { showToast("please login first"); openLoginModal("login"); return; }
     ordersHistoryList.innerHTML = '<div class="cart-empty">Loading your orders...</div>';
     renderLatestOrder(null);
     ordersOverlay.classList.add("open");
