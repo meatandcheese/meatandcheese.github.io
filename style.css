@@ -273,37 +273,3 @@ body {
   }
 }
 
-.craving-section {
-  padding: 0;
-  margin: 0 auto 12px;
-  text-align: center;
-}
-
-.craving-section h2 {
-  margin: 0 0 8px;
-  font-size: clamp(20px, 3vw, 34px);
-  font-weight: 900;
-  background: linear-gradient(
-    110deg,
-    #ff3030 0%,
-    #ff3030 40%,
-    #ffd700 50%,
-    #ff3030 60%,
-    #ff3030 100%
-  );
-  background-size: 250% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: goldSwim 4s linear infinite;
-}
-
-.craving-section p {
-  color: #ddd;
-  font-size: 12px;
-  margin: 0;
-}
-
-@keyframes goldSwim {
-  to { background-position: 250% center; }
-}
