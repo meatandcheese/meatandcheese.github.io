@@ -963,7 +963,16 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
       <article class="card" data-category="pizza" data-item-name="Hot Cheese Pizza" data-price="2999">
         <div class="card-art">
           <span class="badge">Wood-Fired</span>
-          <img class="menu-photo" src="./images/menu/imagesmenu-pizza.jpg" alt="Hot Cheese Pizza" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/2.jpg?v=69';}else{this.remove();}">
+
+<img
+  class="menu-photo"
+  src="./images/menu/imagesmenu-pizza.jpg"
+  alt="Hot Cheese Pizza"
+  loading="lazy"
+  decoding="async"
+  onload="this.parentElement.classList.add('has-photo')"
+  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/2.jpg?v=69';}else{this.remove();}"
+>
           <canvas class="mini-canvas" data-variant="pizza"></canvas>
         </div>
         <div class="card-row">
