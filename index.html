@@ -1473,19 +1473,17 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
   function isValidEmail(raw) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(raw || "").trim());
   }
-
-  var PHOTO_SOURCES = {
-    topBun:    "./images/9.jpg" + ASSET_VER,
-    lettuce:   "./images/8.jpg" + ASSET_VER,
-    tomato:    "./images/7.jpg" + ASSET_VER,
-    cheddar:   "./images/6.jpg" + ASSET_VER,
-    patty:     "./images/5.jpg" + ASSET_VER,
-    mayo:      "./images/4.jpg" + ASSET_VER,
-    ketchup:   "./images/3.jpg" + ASSET_VER,
-    pickles:   "./images/2.jpg" + ASSET_VER,
-    bottomBun: "./images/1.jpg" + ASSET_VER
-  };
-
+var PHOTO_SOURCES = {
+  topBun:    "./images/9.webp" + ASSET_VER,
+  lettuce:   "./images/8.webp" + ASSET_VER,
+  tomato:    "./images/7.webp" + ASSET_VER,
+  cheddar:   "./images/6.webp" + ASSET_VER,
+  patty:     "./images/5.webp" + ASSET_VER,
+  mayo:      "./images/4.webp" + ASSET_VER,
+  ketchup:   "./images/3.webp" + ASSET_VER,
+  pickles:   "./images/2.webp" + ASSET_VER,
+  bottomBun: "./images/1.webp" + ASSET_VER
+};
  var TRAY_CANDIDATES = [
   "./images/pizza-parts/1.webp"
 ];
