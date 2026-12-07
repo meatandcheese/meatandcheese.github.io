@@ -273,52 +273,22 @@ body {
   }
 }
 
-/* SKY BLUE + GOLD SHIMMER TEXT */
-.craving-section h2 {
-  color: #55dfff;
-  background: linear-gradient(
-    110deg,
-    #55dfff 0%,
-    #55dfff 35%,
-    #ffd700 45%,
-    #fff2a0 50%,
-    #ffd700 55%,
-    #55dfff 70%,
-    #55dfff 100%
-  );
-  background-size: 250% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: goldSwim 4s linear infinite;
-}
-
-.craving-section h2 span {
-  color: inherit;
-  -webkit-text-fill-color: transparent;
-}
-
-@keyframes goldSwim {
-  to {
-    background-position: 250% center;
-  }
-}
-
-/* FINAL TEXT POSITION & RED GOLD SHIMMER */
 .craving-section {
-  padding-top: 20px;
-  padding-bottom: 55px;
+  padding: 0;
+  margin: 0 auto 12px;
+  text-align: center;
 }
 
 .craving-section h2 {
+  margin: 0 0 8px;
+  font-size: clamp(20px, 3vw, 34px);
+  font-weight: 900;
   background: linear-gradient(
     110deg,
     #ff3030 0%,
-    #ff3030 35%,
-    #ffd700 45%,
-    #fff2a0 50%,
-    #ffd700 55%,
-    #ff3030 70%,
+    #ff3030 40%,
+    #ffd700 50%,
+    #ff3030 60%,
     #ff3030 100%
   );
   background-size: 250% auto;
@@ -328,6 +298,12 @@ body {
   animation: goldSwim 4s linear infinite;
 }
 
-.craving-section h2 span {
-  -webkit-text-fill-color: transparent;
+.craving-section p {
+  color: #ddd;
+  font-size: 12px;
+  margin: 0;
+}
+
+@keyframes goldSwim {
+  to { background-position: 250% center; }
 }
