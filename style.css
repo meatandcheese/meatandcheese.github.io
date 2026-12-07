@@ -303,3 +303,31 @@ body {
     background-position: 250% center;
   }
 }
+
+/* FINAL TEXT POSITION & RED GOLD SHIMMER */
+.craving-section {
+  padding-top: 20px;
+  padding-bottom: 55px;
+}
+
+.craving-section h2 {
+  background: linear-gradient(
+    110deg,
+    #ff3030 0%,
+    #ff3030 35%,
+    #ffd700 45%,
+    #fff2a0 50%,
+    #ffd700 55%,
+    #ff3030 70%,
+    #ff3030 100%
+  );
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldSwim 4s linear infinite;
+}
+
+.craving-section h2 span {
+  -webkit-text-fill-color: transparent;
+}
