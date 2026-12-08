@@ -147,11 +147,11 @@
   <main id="admin-dashboard" style="display:none;">
     <section class="stats">
       <div class="stat-box">
-        <div class="stat-label">Total Orders</div>
+        <div class="stat-label">Delivered Orders</div>
         <div class="stat-val" id="stat-count">0</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label">Total Revenue</div>
+        <div class="stat-label">Delivered Sales</div>
         <div class="stat-val" id="stat-revenue">PKR 0</div>
       </div>
       <div class="stat-box">
@@ -169,12 +169,22 @@
           <button type="button" class="pill" data-filter="Preparing">Preparing</button>
           <button type="button" class="pill" data-filter="Out for Delivery">Out for Delivery</button>
           <button type="button" class="pill" data-filter="Delivered">Delivered</button>
-          <button type="button" class="pill" data-filter="Canceled">Canceled</button>
         </div>
         <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-orders">Clear All Orders</button>
       </div>
 
       <div id="orders-container"></div>
+    </section>
+
+    <section class="panel-card" id="reports-panel">
+      <h2 style="margin:0 0 6px; font-family:ui-serif,Georgia,serif;">Sales Reports</h2>
+      <p style="margin:0 0 16px; font-size:12.5px; color:var(--espresso-soft);">Only orders with status exactly <strong>Delivered</strong> are included. Weekly reports are saved automatically every 7 days.</p>
+      <div class="stats" style="margin-bottom:16px;">
+        <div class="stat-box"><div class="stat-label">This Month — Delivered Orders</div><div class="stat-val" id="month-order-count">0</div></div>
+        <div class="stat-box"><div class="stat-label">This Month — Delivered Sales</div><div class="stat-val" id="month-sales-total">PKR 0</div></div>
+      </div>
+      <h3 style="margin:8px 0 10px; font-family:ui-serif,Georgia,serif;">Saved Weekly Reports</h3>
+      <div id="weekly-reports-container"><div class="empty" style="padding:18px;">Sign in to load saved reports.</div></div>
     </section>
 
     <section class="panel-card">
@@ -195,6 +205,8 @@
   var accessToken = "";
   var activeFilter = "All";
   var cloudOrders = [];
+  var weeklyReports = [];
+  var weeklyReportsLoadError = false;
   var refreshTimer = null;
 
   var gateEl = document.getElementById("admin-gate");
@@ -207,6 +219,7 @@
   var clearBtn = document.getElementById("btn-clear-orders");
   var ordersContainer = document.getElementById("orders-container");
   var emailLogsContainer = document.getElementById("email-logs-container");
+  var weeklyReportsContainer = document.getElementById("weekly-reports-container");
   var toastEl = document.getElementById("toast");
   var toastTimer = null;
 
@@ -264,20 +277,20 @@
 
   function renderAll() {
     var orders = cloudOrders;
-    var revenue = 0;
-    var activeCount = 0;
-
-    orders.forEach(function (order) {
-      revenue += Number(order.total) || 0;
+    var deliveredOrders = orders.filter(function (order) { return order.status === "Delivered"; });
+    var revenue = deliveredOrders.reduce(function (sum, order) { return sum + (Number(order.total) || 0); }, 0);
+    var activeCount = orders.filter(function (order) {
       var status = order.status || "Pending";
-      if (status !== "Delivered" && status !== "Canceled") activeCount++;
-    });
+      return status !== "Delivered" && status !== "Canceled";
+    }).length;
 
-    document.getElementById("stat-count").textContent = String(orders.length);
+    document.getElementById("stat-count").textContent = String(deliveredOrders.length);
     document.getElementById("stat-revenue").textContent = formatPKR(revenue);
     document.getElementById("stat-active").textContent = String(activeCount);
 
-    var filtered = orders.filter(function (order) {
+    // Canceled orders remain in Supabase but are hidden from the Admin Panel history.
+    var visibleOrders = orders.filter(function (order) { return order.status !== "Canceled"; });
+    var filtered = visibleOrders.filter(function (order) {
       return activeFilter === "All" || (order.status || "Pending") === activeFilter;
     });
 
@@ -317,12 +330,72 @@
       }).join("");
     }
 
+    renderReports();
     emailLogsContainer.innerHTML = '<div class="empty" style="padding:18px;">Email alerts are not connected to Supabase yet.</div>';
+  }
+
+  function getDeliveredDate(order) {
+    // Legacy delivered rows without delivered_at use created_at as a best-available fallback.
+    return order.delivered_at || order.created_at || null;
+  }
+
+  function getPakistanDateParts(dateValue) {
+    if (!dateValue) return null;
+    var parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Karachi", year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(new Date(dateValue));
+    var out = {};
+    parts.forEach(function (part) { if (part.type !== "literal") out[part.type] = part.value; });
+    return out;
+  }
+
+  function renderReports() {
+    var nowParts = getPakistanDateParts(new Date().toISOString());
+    var currentMonth = nowParts ? nowParts.year + "-" + nowParts.month : "";
+    var monthOrders = cloudOrders.filter(function (order) {
+      if (order.status !== "Delivered") return false;
+      var parts = getPakistanDateParts(getDeliveredDate(order));
+      return parts && (parts.year + "-" + parts.month) === currentMonth;
+    });
+    var monthSales = monthOrders.reduce(function (sum, order) { return sum + (Number(order.total) || 0); }, 0);
+    document.getElementById("month-order-count").textContent = String(monthOrders.length);
+    document.getElementById("month-sales-total").textContent = formatPKR(monthSales);
+
+    if (!weeklyReportsContainer) return;
+    if (weeklyReportsLoadError) {
+      weeklyReportsContainer.innerHTML = '<div class="empty" style="padding:18px;">Weekly reports table is not set up yet. Run the supplied Supabase SQL setup first.</div>';
+      return;
+    }
+    if (!weeklyReports.length) {
+      weeklyReportsContainer.innerHTML = '<div class="empty" style="padding:18px;">No saved weekly reports yet. The first report will be created by the scheduled weekly job.</div>';
+      return;
+    }
+    weeklyReportsContainer.innerHTML = weeklyReports.map(function (report) {
+      return '<article class="order-card"><div class="order-top"><strong>' +
+        escapeHtml(report.period_start) + ' to ' + escapeHtml(report.period_end) +
+        '</strong><span class="status-badge Delivered">SAVED</span></div>' +
+        '<div class="order-meta"><strong>Delivered Orders:</strong> ' +
+        escapeHtml(report.delivered_order_count) + ' &nbsp; | &nbsp; <strong>Delivered Sales:</strong> ' +
+        formatPKR(report.delivered_sales) + '</div></article>';
+    }).join("");
+  }
+
+  async function refreshWeeklyReports() {
+    var rows = await apiRequest("/rest/v1/weekly_sales_reports?select=*&order=period_start.desc", { method: "GET" }, true);
+    weeklyReports = Array.isArray(rows) ? rows : [];
+    weeklyReportsLoadError = false;
   }
 
   async function refreshOrders(showMessage) {
     var rows = await apiRequest("/rest/v1/orders?select=*&order=created_at.desc", { method: "GET" }, true);
     cloudOrders = Array.isArray(rows) ? rows.map(normalizeOrder) : [];
+    try {
+      await refreshWeeklyReports();
+    } catch (reportError) {
+      console.error("Weekly reports could not be loaded:", reportError);
+      weeklyReports = [];
+      weeklyReportsLoadError = true;
+    }
     renderAll();
     if (showMessage) showToast("Cloud orders refreshed");
   }
@@ -380,6 +453,7 @@
   async function updateOrder(orderId, newStatus) {
     if (!orderId) return;
     var update = { status: newStatus };
+    if (newStatus === "Delivered") update.delivered_at = new Date().toISOString();
     if (newStatus === "Confirmed" || newStatus === "Canceled") {
       update.decision = newStatus;
       update.user_notified = false;
@@ -406,6 +480,8 @@
   lockBtn.addEventListener("click", function () {
     accessToken = "";
     cloudOrders = [];
+    weeklyReports = [];
+    weeklyReportsLoadError = false;
     syncGate();
     renderAll();
     showToast("Admin locked");
