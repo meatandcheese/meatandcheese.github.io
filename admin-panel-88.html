@@ -170,7 +170,6 @@
           <button type="button" class="pill" data-filter="Out for Delivery">Out for Delivery</button>
           <button type="button" class="pill" data-filter="Delivered">Delivered</button>
         </div>
-        <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-orders">Clear All Orders</button>
       </div>
 
       <div id="orders-container"></div>
@@ -178,13 +177,15 @@
 
     <section class="panel-card" id="reports-panel">
       <h2 style="margin:0 0 6px; font-family:ui-serif,Georgia,serif;">Sales Reports</h2>
-      <p style="margin:0 0 16px; font-size:12.5px; color:var(--espresso-soft);">Only orders with status exactly <strong>Delivered</strong> are included. Weekly reports are saved automatically every 7 days.</p>
+      <p style="margin:0 0 16px; font-size:12.5px; color:var(--espresso-soft);">Only orders with status exactly <strong>Delivered</strong> are included. Weekly and monthly reports are saved automatically by Supabase. Canceled orders are excluded.</p>
       <div class="stats" style="margin-bottom:16px;">
         <div class="stat-box"><div class="stat-label">This Month — Delivered Orders</div><div class="stat-val" id="month-order-count">0</div></div>
         <div class="stat-box"><div class="stat-label">This Month — Delivered Sales</div><div class="stat-val" id="month-sales-total">PKR 0</div></div>
       </div>
       <h3 style="margin:8px 0 10px; font-family:ui-serif,Georgia,serif;">Saved Weekly Reports</h3>
       <div id="weekly-reports-container"><div class="empty" style="padding:18px;">Sign in to load saved reports.</div></div>
+      <h3 style="margin:18px 0 10px; font-family:ui-serif,Georgia,serif;">Saved Monthly Reports</h3>
+      <div id="monthly-reports-container"><div class="empty" style="padding:18px;">Sign in to load saved reports.</div></div>
     </section>
 
     <section class="panel-card">
@@ -206,7 +207,9 @@
   var activeFilter = "All";
   var cloudOrders = [];
   var weeklyReports = [];
+  var monthlyReports = [];
   var weeklyReportsLoadError = false;
+  var monthlyReportsLoadError = false;
   var refreshTimer = null;
 
   var gateEl = document.getElementById("admin-gate");
@@ -216,10 +219,10 @@
   var emailInput = document.getElementById("admin-email");
   var passInput = document.getElementById("admin-pass");
   var refreshBtn = document.getElementById("btn-refresh");
-  var clearBtn = document.getElementById("btn-clear-orders");
   var ordersContainer = document.getElementById("orders-container");
   var emailLogsContainer = document.getElementById("email-logs-container");
   var weeklyReportsContainer = document.getElementById("weekly-reports-container");
+  var monthlyReportsContainer = document.getElementById("monthly-reports-container");
   var toastEl = document.getElementById("toast");
   var toastTimer = null;
 
@@ -349,6 +352,28 @@
     return out;
   }
 
+  function renderSavedReportList(container, reports, loadError, type) {
+    if (!container) return;
+    if (loadError) {
+      container.innerHTML = '<div class="empty" style="padding:18px;">Could not load saved ' +
+        type + ' reports. Check the Supabase table and admin SELECT policy.</div>';
+      return;
+    }
+    if (!reports.length) {
+      container.innerHTML = '<div class="empty" style="padding:18px;">No saved ' +
+        type + ' reports yet.</div>';
+      return;
+    }
+    container.innerHTML = reports.map(function (report) {
+      return '<article class="order-card"><div class="order-top"><strong>' +
+        escapeHtml(report.period_start) + ' to ' + escapeHtml(report.period_end) +
+        '</strong><span class="status-badge Delivered">SAVED</span></div>' +
+        '<div class="order-meta"><strong>Delivered Orders:</strong> ' +
+        escapeHtml(report.total_orders) + ' &nbsp; | &nbsp; <strong>Delivered Sales:</strong> ' +
+        formatPKR(report.total_sales) + '</div></article>';
+    }).join("");
+  }
+
   function renderReports() {
     var nowParts = getPakistanDateParts(new Date().toISOString());
     var currentMonth = nowParts ? nowParts.year + "-" + nowParts.month : "";
@@ -357,33 +382,37 @@
       var parts = getPakistanDateParts(getDeliveredDate(order));
       return parts && (parts.year + "-" + parts.month) === currentMonth;
     });
-    var monthSales = monthOrders.reduce(function (sum, order) { return sum + (Number(order.total) || 0); }, 0);
+    var monthSales = monthOrders.reduce(function (sum, order) {
+      return sum + (Number(order.total) || 0);
+    }, 0);
+
     document.getElementById("month-order-count").textContent = String(monthOrders.length);
     document.getElementById("month-sales-total").textContent = formatPKR(monthSales);
 
-    if (!weeklyReportsContainer) return;
-    if (weeklyReportsLoadError) {
-      weeklyReportsContainer.innerHTML = '<div class="empty" style="padding:18px;">Weekly reports table is not set up yet. Run the supplied Supabase SQL setup first.</div>';
-      return;
-    }
-    if (!weeklyReports.length) {
-      weeklyReportsContainer.innerHTML = '<div class="empty" style="padding:18px;">No saved weekly reports yet. The first report will be created by the scheduled weekly job.</div>';
-      return;
-    }
-    weeklyReportsContainer.innerHTML = weeklyReports.map(function (report) {
-      return '<article class="order-card"><div class="order-top"><strong>' +
-        escapeHtml(report.period_start) + ' to ' + escapeHtml(report.period_end) +
-        '</strong><span class="status-badge Delivered">SAVED</span></div>' +
-        '<div class="order-meta"><strong>Delivered Orders:</strong> ' +
-        escapeHtml(report.delivered_order_count) + ' &nbsp; | &nbsp; <strong>Delivered Sales:</strong> ' +
-        formatPKR(report.delivered_sales) + '</div></article>';
-    }).join("");
+    renderSavedReportList(
+      weeklyReportsContainer, weeklyReports, weeklyReportsLoadError, "weekly"
+    );
+    renderSavedReportList(
+      monthlyReportsContainer, monthlyReports, monthlyReportsLoadError, "monthly"
+    );
   }
 
   async function refreshWeeklyReports() {
-    var rows = await apiRequest("/rest/v1/weekly_sales_reports?select=*&order=period_start.desc", { method: "GET" }, true);
+    var rows = await apiRequest(
+      "/rest/v1/weekly_sales_reports?select=*&order=period_start.desc",
+      { method: "GET" }, true
+    );
     weeklyReports = Array.isArray(rows) ? rows : [];
     weeklyReportsLoadError = false;
+  }
+
+  async function refreshMonthlyReports() {
+    var rows = await apiRequest(
+      "/rest/v1/monthly_sales_reports?select=*&order=period_start.desc",
+      { method: "GET" }, true
+    );
+    monthlyReports = Array.isArray(rows) ? rows : [];
+    monthlyReportsLoadError = false;
   }
 
   async function refreshOrders(showMessage) {
@@ -395,6 +424,13 @@
       console.error("Weekly reports could not be loaded:", reportError);
       weeklyReports = [];
       weeklyReportsLoadError = true;
+    }
+    try {
+      await refreshMonthlyReports();
+    } catch (reportError) {
+      console.error("Monthly reports could not be loaded:", reportError);
+      monthlyReports = [];
+      monthlyReportsLoadError = true;
     }
     renderAll();
     if (showMessage) showToast("Cloud orders refreshed");
@@ -481,7 +517,9 @@
     accessToken = "";
     cloudOrders = [];
     weeklyReports = [];
+    monthlyReports = [];
     weeklyReportsLoadError = false;
+    monthlyReportsLoadError = false;
     syncGate();
     renderAll();
     showToast("Admin locked");
@@ -492,22 +530,6 @@
     refreshOrders(true).catch(function (error) {
       showToast("Refresh failed: " + (error.message || "Please retry"));
     });
-  });
-
-  clearBtn.addEventListener("click", async function () {
-    if (!accessToken) return showToast("Please sign in first");
-    if (!cloudOrders.length) return showToast("No orders to clear");
-    if (!window.confirm("Delete ALL orders from the cloud database? This cannot be undone.")) return;
-    try {
-      await apiRequest("/rest/v1/orders?id=not.is.null", {
-        method: "DELETE",
-        headers: { "Prefer": "return=minimal" }
-      }, true);
-      await refreshOrders(false);
-      showToast("All cloud orders deleted");
-    } catch (error) {
-      showToast("Delete failed: " + (error.message || "Please retry"));
-    }
   });
 
   document.querySelectorAll("#status-filters .pill").forEach(function (pill) {
