@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Meat &amp; Cheese</string>
+    <string name="title_activity_main">Meat &amp; Cheese</string>
+    <string name="package_name">com.meatandcheese.app</string>
+    <string name="custom_url_scheme">com.meatandcheese.app</string>
+</resources>

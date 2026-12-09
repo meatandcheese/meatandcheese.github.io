@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEAT &amp; CHEESE — Admin Panel</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --espresso: #2b160c;
+    --espresso-soft: #5a3520;
+    --cream: #fff9f0;
+    --cream-2: #fffdf8;
+    --gold: #d4a017;
+    --gold-deep: #b8860b;
+    --terracotta: #e8743c;
+    --terracotta-deep: #c2511f;
+    --emerald: #059669;
+    --danger: #b91c1c;
+    --line: rgba(95, 44, 19, 0.14);
+  }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, #fff9f0 0%, #fff3e2 100%);
+    color: var(--espresso);
+    min-height: 100vh;
+    padding: 20px clamp(14px, 4vw, 40px) 48px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--cream-2); border: 1px solid var(--line); border-radius: 22px;
+    padding: 16px 22px; margin-bottom: 20px;
+    box-shadow: 0 14px 32px -22px rgba(43, 22, 12, 0.35);
+  }
+  .brand { font-family: ui-serif, Georgia, serif; font-size: clamp(18px, 2.4vw, 26px); font-weight: 900; letter-spacing: 0.08em; }
+  .brand span { color: var(--terracotta-deep); }
+  .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  .btn {
+    border: none; cursor: pointer; border-radius: 999px; font-weight: 800; font-size: 11.5px;
+    letter-spacing: 0.1em; text-transform: uppercase; padding: 11px 18px;
+    text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform 0.15s ease, background 0.18s ease, opacity 0.18s ease;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-gold { background: var(--gold); color: #fff; }
+  .btn-gold:hover { background: var(--gold-deep); }
+  .btn-dark { background: var(--espresso); color: #fff; }
+  .btn-dark:hover { background: var(--terracotta-deep); }
+  .btn-ghost { background: #fff; color: var(--espresso); border: 1px solid rgba(95,44,19,0.2); }
+  .btn-ghost:hover { background: #fff3e2; }
+  .btn-confirm { background: var(--emerald); color: #fff; padding: 8px 14px; font-size: 10.5px; }
+  .btn-cancel { background: var(--danger); color: #fff; padding: 8px 14px; font-size: 10.5px; }
+  .btn-sm { padding: 8px 14px; font-size: 10.5px; }
+
+  .panel-card {
+    background: var(--cream-2); border: 1px solid var(--line); border-radius: 24px;
+    padding: 22px; margin-bottom: 20px;
+    box-shadow: 0 18px 40px -28px rgba(43, 22, 12, 0.4);
+  }
+  .gate-box { max-width: 460px; margin: 24px auto; }
+  .gate-hint {
+    background: #fff3e2; border: 1px dashed rgba(194,81,31,0.35);
+    border-radius: 14px; padding: 12px 14px; font-size: 12.5px; margin-bottom: 16px;
+  }
+  .field-group { margin-bottom: 14px; }
+  .field-group label { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 5px; color: var(--espresso-soft); }
+  .field-input {
+    width: 100%; padding: 11px 14px; border-radius: 12px;
+    border: 1px solid rgba(95,44,19,0.22); background: #fff; color: var(--espresso);
+    font-family: inherit; font-size: 13.5px;
+  }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .stat-box { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+  .stat-label { font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--espresso-soft); }
+  .stat-val { font-size: 22px; font-weight: 900; color: var(--terracotta-deep); margin-top: 6px; }
+
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    border: 1px solid rgba(95,44,19,0.18); background: #fff; color: var(--espresso);
+    border-radius: 999px; padding: 7px 14px; font-size: 10.5px; font-weight: 800;
+    letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+  }
+  .pill.active { background: var(--espresso); color: #fff; border-color: var(--espresso); }
+
+  .order-card {
+    background: #fff; border: 1px solid var(--line); border-radius: 18px;
+    padding: 16px 18px; margin-bottom: 12px;
+  }
+  .order-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .order-code { font-weight: 900; font-size: 15px; }
+  .status-badge {
+    padding: 4px 11px; border-radius: 999px; font-size: 10.5px; font-weight: 900;
+    text-transform: uppercase; letter-spacing: 0.08em; background: #fff3e2; color: var(--terracotta-deep);
+  }
+  .status-badge.Confirmed, .status-badge.Delivered { background: rgba(5,150,105,0.14); color: #047857; }
+  .status-badge.Canceled { background: rgba(185,28,28,0.14); color: #b91c1c; }
+
+  .order-meta { font-size: 13px; color: var(--espresso-soft); line-height: 1.5; margin-bottom: 8px; }
+  .order-items { font-size: 13px; font-weight: 700; background: var(--cream); padding: 10px 12px; border-radius: 12px; margin-bottom: 10px; }
+  .order-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .status-select {
+    padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(95,44,19,0.22);
+    background: var(--cream); color: var(--espresso); font-weight: 700; font-size: 12px;
+  }
+
+  .empty { text-align: center; padding: 32px 14px; color: var(--espresso-soft); font-size: 14px; }
+  .toast {
+    position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 140%);
+    background: var(--espresso); color: #fff; padding: 12px 20px; border-radius: 999px;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: transform 0.28s ease; z-index: 999;
+  }
+  .toast.show { transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">MEAT <span>&amp; CHEESE</span> • ADMIN</div>
+    <div class="top-actions">
+      <a href="./index.html" class="btn btn-ghost btn-sm">Back to Store</a>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-refresh">Refresh Orders</button>
+      <button type="button" class="btn btn-dark btn-sm" id="btn-lock" style="display:none;">Lock Panel</button>
+    </div>
+  </header>
+
+  <section class="panel-card gate-box" id="admin-gate">
+    <h2 style="margin:0 0 6px; font-family:ui-serif,Georgia,serif;">Admin Sign In</h2>
+    <p style="margin:0 0 14px; font-size:13px; color:var(--espresso-soft);">Sign in to view live orders and update order status.</p>
+    
+    <div class="field-group">
+      <label for="admin-email">Admin Email</label>
+      <input type="email" class="field-input" id="admin-email" autocomplete="off" placeholder="Enter admin email">
+    </div>
+    <div class="field-group">
+      <label for="admin-pass">Passcode</label>
+      <input type="password" class="field-input" id="admin-pass" placeholder="Enter passcode">
+    </div>
+    <button type="button" class="btn btn-gold" style="width:100%;" id="btn-unlock">Unlock Admin Panel</button>
+  </section>
+
+  <main id="admin-dashboard" style="display:none;">
+    <section class="stats">
+      <div class="stat-box">
+        <div class="stat-label">Delivered Orders</div>
+        <div class="stat-val" id="stat-count">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Delivered Sales</div>
+        <div class="stat-val" id="stat-revenue">PKR 0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Pending / Active</div>
+        <div class="stat-val" id="stat-active">0</div>
+      </div>
+    </section>
+
+    <section class="panel-card">
+      <div class="toolbar">
+        <div class="filter-pills" id="status-filters">
+          <button type="button" class="pill active" data-filter="All">All</button>
+          <button type="button" class="pill" data-filter="Pending">Pending</button>
+          <button type="button" class="pill" data-filter="Confirmed">Confirmed</button>
+          <button type="button" class="pill" data-filter="Preparing">Preparing</button>
+          <button type="button" class="pill" data-filter="Out for Delivery">Out for Delivery</button>
+          <button type="button" class="pill" data-filter="Delivered">Delivered</button>
+        </div>
+      </div>
+
+      <div id="orders-container"></div>
+    </section>
+
+    <section class="panel-card" id="reports-panel">
+      <h2 style="margin:0 0 6px; font-family:ui-serif,Georgia,serif;">Sales Reports</h2>
+      <p style="margin:0 0 16px; font-size:12.5px; color:var(--espresso-soft);">Only orders with status exactly <strong>Delivered</strong> are included. Weekly and monthly reports are saved automatically by Supabase. Canceled orders are excluded.</p>
+      <div class="stats" style="margin-bottom:16px;">
+        <div class="stat-box"><div class="stat-label">This Month — Delivered Orders</div><div class="stat-val" id="month-order-count">0</div></div>
+        <div class="stat-box"><div class="stat-label">This Month — Delivered Sales</div><div class="stat-val" id="month-sales-total">PKR 0</div></div>
+      </div>
+      <h3 style="margin:8px 0 10px; font-family:ui-serif,Georgia,serif;">Saved Weekly Reports</h3>
+      <div id="weekly-reports-container"><div class="empty" style="padding:18px;">Sign in to load saved reports.</div></div>
+      <h3 style="margin:18px 0 10px; font-family:ui-serif,Georgia,serif;">Saved Monthly Reports</h3>
+      <div id="monthly-reports-container"><div class="empty" style="padding:18px;">Sign in to load saved reports.</div></div>
+    </section>
+
+    <section class="panel-card">
+      <h3 style="margin:0 0 10px; font-family:ui-serif,Georgia,serif;">Auto-Email / Alert Log</h3>
+      <div id="email-logs-container"></div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var SUPABASE_URL = "https://gzrwtjyewhwnhzidoyyi.supabase.co";
+  var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0duVNCN4x1-xvIlAN-wmpw_pqxM4EYe";
+  var accessToken = "";
+  var activeFilter = "All";
+  var cloudOrders = [];
+  var weeklyReports = [];
+  var monthlyReports = [];
+  var weeklyReportsLoadError = false;
+  var monthlyReportsLoadError = false;
+  var refreshTimer = null;
+
+  var gateEl = document.getElementById("admin-gate");
+  var dashEl = document.getElementById("admin-dashboard");
+  var lockBtn = document.getElementById("btn-lock");
+  var unlockBtn = document.getElementById("btn-unlock");
+  var emailInput = document.getElementById("admin-email");
+  var passInput = document.getElementById("admin-pass");
+  var refreshBtn = document.getElementById("btn-refresh");
+  var ordersContainer = document.getElementById("orders-container");
+  var emailLogsContainer = document.getElementById("email-logs-container");
+  var weeklyReportsContainer = document.getElementById("weekly-reports-container");
+  var monthlyReportsContainer = document.getElementById("monthly-reports-container");
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2800);
+  }
+
+  function formatPKR(n) {
+    return "PKR " + Math.round(Number(n) || 0).toLocaleString("en-US");
+  }
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+
+  async function apiRequest(path, options, useUserToken) {
+    options = options || {};
+    var headers = Object.assign({
+      "apikey": SUPABASE_PUBLISHABLE_KEY,
+      "Authorization": "Bearer " + (useUserToken && accessToken ? accessToken : SUPABASE_PUBLISHABLE_KEY),
+      "Content-Type": "application/json"
+    }, options.headers || {});
+    var response = await fetch(SUPABASE_URL + path, Object.assign({}, options, { headers: headers }));
+    var raw = await response.text();
+    var data = raw ? JSON.parse(raw) : null;
+    if (!response.ok) {
+      var message = data && (data.message || data.msg || data.error_description || data.error) || ("HTTP " + response.status);
+      throw new Error(message);
+    }
+    return data;
+  }
+
+  function syncGate() {
+    var isUnlocked = !!accessToken;
+    gateEl.style.display = isUnlocked ? "none" : "block";
+    dashEl.style.display = isUnlocked ? "block" : "none";
+    lockBtn.style.display = isUnlocked ? "inline-flex" : "none";
+    if (!isUnlocked && refreshTimer) {
+      clearInterval(refreshTimer);
+      refreshTimer = null;
+    }
+  }
+
+  function normalizeOrder(row) {
+    return Object.assign({}, row, {
+      paymentLabel: row.payment_label || row.paymentLabel || "Cash on Delivery",
+      userNotified: row.user_notified
+    });
+  }
+
+  function renderAll() {
+    var orders = cloudOrders;
+    var deliveredOrders = orders.filter(function (order) { return order.status === "Delivered"; });
+    var revenue = deliveredOrders.reduce(function (sum, order) { return sum + (Number(order.total) || 0); }, 0);
+    var activeCount = orders.filter(function (order) {
+      var status = order.status || "Pending";
+      return status !== "Delivered" && status !== "Canceled";
+    }).length;
+
+    document.getElementById("stat-count").textContent = String(deliveredOrders.length);
+    document.getElementById("stat-revenue").textContent = formatPKR(revenue);
+    document.getElementById("stat-active").textContent = String(activeCount);
+
+    // Canceled orders remain in Supabase but are hidden from the Admin Panel history.
+    var visibleOrders = orders.filter(function (order) { return order.status !== "Canceled"; });
+    var filtered = visibleOrders.filter(function (order) {
+      return activeFilter === "All" || (order.status || "Pending") === activeFilter;
+    });
+
+    if (!filtered.length) {
+      ordersContainer.innerHTML = '<div class="empty">No cloud orders found yet. New customer orders will appear here.</div>';
+    } else {
+      var statuses = ["Pending", "Confirmed", "Preparing", "Out for Delivery", "Delivered", "Canceled"];
+      ordersContainer.innerHTML = filtered.map(function (order) {
+        var status = order.status || "Pending";
+        var itemsText = Array.isArray(order.items)
+          ? order.items.map(function (item) {
+              return escapeHtml(item.qty) + "x " + escapeHtml(item.name) + " (" +
+                formatPKR((Number(item.price) || 0) * (Number(item.qty) || 0)) + ")";
+            }).join(" • ")
+          : "Order details";
+        var options = statuses.map(function (s) {
+          return '<option value="' + escapeHtml(s) + '"' + (status === s ? " selected" : "") + '>' + escapeHtml(s) + '</option>';
+        }).join("");
+        var id = escapeHtml(order.id || "");
+        var code = escapeHtml(order.code || "MC-0000");
+        var statusClass = escapeHtml(status.replace(/\s+/g, ""));
+        return '<article class="order-card">' +
+          '<div class="order-top"><span class="order-code">Order #' + code + ' — ' + escapeHtml(order.name || "Customer") + '</span>' +
+          '<span class="status-badge ' + statusClass + '">' + escapeHtml(status) + '</span></div>' +
+          '<div class="order-meta"><strong>Phone:</strong> ' + escapeHtml(order.phone || "-") +
+          ' &nbsp;|&nbsp; <strong>Payment:</strong> ' + escapeHtml(order.paymentLabel) +
+          ' &nbsp;|&nbsp; <strong>Total:</strong> ' + formatPKR(order.total) + '<br>' +
+          '<strong>Address:</strong> ' + escapeHtml(order.address || "-") +
+          (order.note ? '<br><strong>Note:</strong> ' + escapeHtml(order.note) : "") +
+          (order.created_at ? '<br><strong>Placed:</strong> ' + escapeHtml(new Date(order.created_at).toLocaleString()) : "") +
+          '</div><div class="order-items">' + itemsText + '</div>' +
+          '<div class="order-controls">' +
+          '<button type="button" class="btn btn-confirm" data-action="confirm" data-id="' + id + '">Confirm Order</button>' +
+          '<button type="button" class="btn btn-cancel" data-action="cancel" data-id="' + id + '">Cancel Order</button>' +
+          '<select class="status-select" data-status-id="' + id + '">' + options + '</select>' +
+          '</div></article>';
+      }).join("");
+    }
+
+    renderReports();
+    emailLogsContainer.innerHTML = '<div class="empty" style="padding:18px;">Email alerts are not connected to Supabase yet.</div>';
+  }
+
+  function getDeliveredDate(order) {
+    // Legacy delivered rows without delivered_at use created_at as a best-available fallback.
+    return order.delivered_at || order.created_at || null;
+  }
+
+  function getPakistanDateParts(dateValue) {
+    if (!dateValue) return null;
+    var parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Karachi", year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(new Date(dateValue));
+    var out = {};
+    parts.forEach(function (part) { if (part.type !== "literal") out[part.type] = part.value; });
+    return out;
+  }
+
+  function renderSavedReportList(container, reports, loadError, type) {
+    if (!container) return;
+    if (loadError) {
+      container.innerHTML = '<div class="empty" style="padding:18px;">Could not load saved ' +
+        type + ' reports. Check the Supabase table and admin SELECT policy.</div>';
+      return;
+    }
+    if (!reports.length) {
+      container.innerHTML = '<div class="empty" style="padding:18px;">No saved ' +
+        type + ' reports yet.</div>';
+      return;
+    }
+    container.innerHTML = reports.map(function (report) {
+      return '<article class="order-card"><div class="order-top"><strong>' +
+        escapeHtml(report.period_start) + ' to ' + escapeHtml(report.period_end) +
+        '</strong><span class="status-badge Delivered">SAVED</span></div>' +
+        '<div class="order-meta"><strong>Delivered Orders:</strong> ' +
+        escapeHtml(report.total_orders) + ' &nbsp; | &nbsp; <strong>Delivered Sales:</strong> ' +
+        formatPKR(report.total_sales) + '</div></article>';
+    }).join("");
+  }
+
+  function renderReports() {
+    var nowParts = getPakistanDateParts(new Date().toISOString());
+    var currentMonth = nowParts ? nowParts.year + "-" + nowParts.month : "";
+    var monthOrders = cloudOrders.filter(function (order) {
+      if (order.status !== "Delivered") return false;
+      var parts = getPakistanDateParts(getDeliveredDate(order));
+      return parts && (parts.year + "-" + parts.month) === currentMonth;
+    });
+    var monthSales = monthOrders.reduce(function (sum, order) {
+      return sum + (Number(order.total) || 0);
+    }, 0);
+
+    document.getElementById("month-order-count").textContent = String(monthOrders.length);
+    document.getElementById("month-sales-total").textContent = formatPKR(monthSales);
+
+    renderSavedReportList(
+      weeklyReportsContainer, weeklyReports, weeklyReportsLoadError, "weekly"
+    );
+    renderSavedReportList(
+      monthlyReportsContainer, monthlyReports, monthlyReportsLoadError, "monthly"
+    );
+  }
+
+  async function refreshWeeklyReports() {
+    var rows = await apiRequest(
+      "/rest/v1/weekly_sales_reports?select=*&order=period_start.desc",
+      { method: "GET" }, true
+    );
+    weeklyReports = Array.isArray(rows) ? rows : [];
+    weeklyReportsLoadError = false;
+  }
+
+  async function refreshMonthlyReports() {
+    var rows = await apiRequest(
+      "/rest/v1/monthly_sales_reports?select=*&order=period_start.desc",
+      { method: "GET" }, true
+    );
+    monthlyReports = Array.isArray(rows) ? rows : [];
+    monthlyReportsLoadError = false;
+  }
+
+  async function refreshOrders(showMessage) {
+    var rows = await apiRequest("/rest/v1/orders?select=*&order=created_at.desc", { method: "GET" }, true);
+    cloudOrders = Array.isArray(rows) ? rows.map(normalizeOrder) : [];
+    try {
+      await refreshWeeklyReports();
+    } catch (reportError) {
+      console.error("Weekly reports could not be loaded:", reportError);
+      weeklyReports = [];
+      weeklyReportsLoadError = true;
+    }
+    try {
+      await refreshMonthlyReports();
+    } catch (reportError) {
+      console.error("Monthly reports could not be loaded:", reportError);
+      monthlyReports = [];
+      monthlyReportsLoadError = true;
+    }
+    renderAll();
+    if (showMessage) showToast("Cloud orders refreshed");
+  }
+
+  async function signIn() {
+    var email = (emailInput.value || "").trim();
+    var password = passInput.value || "";
+    if (!email || !password) {
+      showToast("Enter admin email and password");
+      return;
+    }
+    unlockBtn.disabled = true;
+    unlockBtn.textContent = "SIGNING IN...";
+    try {
+      var auth = await apiRequest("/auth/v1/token?grant_type=password", {
+        method: "POST",
+        body: JSON.stringify({ email: email, password: password })
+      }, false);
+
+      if (!auth || !auth.access_token || !auth.user || !auth.user.id) {
+        throw new Error("Supabase did not return a valid login session.");
+      }
+      accessToken = auth.access_token;
+
+      var membership = await apiRequest(
+        "/rest/v1/admin_users?user_id=eq." + encodeURIComponent(auth.user.id) + "&select=user_id",
+        { method: "GET" },
+        true
+      );
+      if (!Array.isArray(membership) || membership.length === 0) {
+        accessToken = "";
+        throw new Error("This account is not registered as an admin.");
+      }
+
+      passInput.value = "";
+      syncGate();
+      await refreshOrders(false);
+      if (!refreshTimer) refreshTimer = setInterval(function () {
+        if (accessToken) refreshOrders(false).catch(function (err) {
+          console.error("Automatic order refresh failed:", err);
+        });
+      }, 20000);
+      showToast("Admin signed in • Cloud connected");
+    } catch (error) {
+      accessToken = "";
+      syncGate();
+      console.error("Admin sign-in failed:", error);
+      showToast(error.message || "Sign-in failed");
+    } finally {
+      unlockBtn.disabled = false;
+      unlockBtn.textContent = "Unlock Admin Panel";
+    }
+  }
+
+  async function updateOrder(orderId, newStatus) {
+    if (!orderId) return;
+    var update = { status: newStatus };
+    if (newStatus === "Delivered") update.delivered_at = new Date().toISOString();
+    if (newStatus === "Confirmed" || newStatus === "Canceled") {
+      update.decision = newStatus;
+      update.user_notified = false;
+    }
+    try {
+      await apiRequest("/rest/v1/orders?id=eq." + encodeURIComponent(orderId), {
+        method: "PATCH",
+        headers: { "Prefer": "return=minimal" },
+        body: JSON.stringify(update)
+      }, true);
+      await refreshOrders(false);
+      showToast("Order updated: " + newStatus);
+    } catch (error) {
+      console.error("Order update failed:", error);
+      showToast("Update failed: " + (error.message || "Please retry"));
+    }
+  }
+
+  unlockBtn.addEventListener("click", signIn);
+  passInput.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") signIn();
+  });
+
+  lockBtn.addEventListener("click", function () {
+    accessToken = "";
+    cloudOrders = [];
+    weeklyReports = [];
+    monthlyReports = [];
+    weeklyReportsLoadError = false;
+    monthlyReportsLoadError = false;
+    syncGate();
+    renderAll();
+    showToast("Admin locked");
+  });
+
+  refreshBtn.addEventListener("click", function () {
+    if (!accessToken) return showToast("Please sign in first");
+    refreshOrders(true).catch(function (error) {
+      showToast("Refresh failed: " + (error.message || "Please retry"));
+    });
+  });
+
+  document.querySelectorAll("#status-filters .pill").forEach(function (pill) {
+    pill.addEventListener("click", function () {
+      activeFilter = pill.getAttribute("data-filter") || "All";
+      document.querySelectorAll("#status-filters .pill").forEach(function (item) {
+        item.classList.toggle("active", item === pill);
+      });
+      renderAll();
+    });
+  });
+
+  ordersContainer.addEventListener("click", function (event) {
+    var button = event.target.closest("button[data-action]");
+    if (!button) return;
+    var id = button.getAttribute("data-id");
+    var action = button.getAttribute("data-action");
+    if (action === "confirm") updateOrder(id, "Confirmed");
+    if (action === "cancel") updateOrder(id, "Canceled");
+  });
+
+  ordersContainer.addEventListener("change", function (event) {
+    var select = event.target.closest("select[data-status-id]");
+    if (!select) return;
+    updateOrder(select.getAttribute("data-status-id"), select.value);
+  });
+
+  syncGate();
+  renderAll();
+})();
+</script>
+</body>
+</html>
