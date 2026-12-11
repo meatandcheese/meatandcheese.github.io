@@ -2198,12 +2198,12 @@ function loadPizzaAndTraySprites() {
     for (var i = 0; i < SMOKE_PUFFS.length; i++) {
       var sf = SMOKE_PUFFS[i];
       var life = (clock * sf.speed + sf.phase) % 1;
-      var rise = life * 195 * s;
+      var rise = life * 125 * s;
       var swayX = Math.sin(clock * 2.1 + sf.phase * 4.5 + life * 4.2) * sf.sway * s;
       var sx = px + sf.ox * s + swayX;
       var sy = py + (sf.oy - 14) * s - rise;
-      var r = (sf.radius + life * 32) * s;
-      var alpha = Math.sin(life * Math.PI) * 0.52;
+      var r = (sf.radius * 0.62 + life * 18) * s;
+      var alpha = Math.sin(life * Math.PI) * 0.20;
       if (alpha <= 0.01) continue;
 
       var grad = targetCtx.createRadialGradient(sx, sy, r * 0.12, sx, sy, r);
