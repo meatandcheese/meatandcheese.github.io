@@ -1,5 +1,6 @@
+
 /* =========================================
-   BURGER BURST — VISIBLE STUDIO BACKGROUND
+   BURGER BURST — PREMIUM WARM STUDIO
 ========================================= */
 
 :root {
@@ -20,26 +21,16 @@ body {
   margin: 0;
   background-color: #fff3df;
   background-image:
-    radial-gradient(
-      ellipse at 75% 35%,
-      rgba(255, 190, 105, 0.26),
-      transparent 48%
-    ),
-    radial-gradient(
-      ellipse at 15% 75%,
-      rgba(205, 91, 52, 0.12),
-      transparent 42%
-    ),
-    linear-gradient(
-      135deg,
-      #fff8ed 0%,
-      #f7e5ce 48%,
-      #fff4e5 100%
-    );
+    radial-gradient(ellipse at 75% 35%, rgba(255,190,105,.26), transparent 48%),
+    radial-gradient(ellipse at 15% 75%, rgba(205,91,52,.12), transparent 42%),
+    linear-gradient(135deg, #fff8ed, #f7e5ce 48%, #fff4e5);
   color: #27180f;
 }
 
-/* Main burger hero background */
+/* =========================================
+   BURGER HERO — ORIGINAL ANIMATION PRESERVED
+========================================= */
+
 #gravity-stage.studio-backdrop,
 #gravity-stage-section.studio-backdrop {
   position: relative;
@@ -47,24 +38,11 @@ body {
   overflow: clip;
   background-color: var(--bg-dynamic);
   background-image:
-    radial-gradient(
-      ellipse at 72% 45%,
-      var(--glow-dynamic),
-      transparent 48%
-    ),
-    radial-gradient(
-      ellipse at 80% 80%,
-      rgba(255, 255, 255, 0.72),
-      transparent 52%
-    ),
-    linear-gradient(
-      125deg,
-      var(--bg-dynamic),
-      #fff8ed
-    );
+    radial-gradient(ellipse at 72% 45%, var(--glow-dynamic), transparent 48%),
+    radial-gradient(ellipse at 80% 80%, rgba(255,255,255,.72), transparent 52%),
+    linear-gradient(125deg, var(--bg-dynamic), #fff8ed);
 }
 
-/* Ambient studio lighting */
 #gravity-stage.studio-backdrop::before,
 #gravity-stage-section.studio-backdrop::before {
   content: "";
@@ -73,19 +51,10 @@ body {
   z-index: -1;
   pointer-events: none;
   background-image:
-    radial-gradient(
-      circle at 72% 35%,
-      rgba(255, 255, 255, 0.85),
-      transparent 38%
-    ),
-    radial-gradient(
-      circle at 25% 90%,
-      rgba(201, 107, 55, 0.10),
-      transparent 40%
-    );
+    radial-gradient(circle at 72% 35%, rgba(255,255,255,.85), transparent 38%),
+    radial-gradient(circle at 25% 90%, rgba(201,107,55,.10), transparent 40%);
 }
 
-/* Fine studio texture */
 #gravity-stage.studio-backdrop::after,
 #gravity-stage-section.studio-backdrop::after {
   content: "";
@@ -93,20 +62,17 @@ body {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.16;
-  background-image:
-    radial-gradient(#9d704b 0.6px, transparent 0.6px);
+  opacity: .16;
+  background-image: radial-gradient(#9d704b .6px, transparent .6px);
   background-size: 7px 7px;
 }
 
-/* Keep content above background */
 #gravity-stage > div,
 #gravity-stage-section > div {
   position: relative;
   z-index: 1;
 }
 
-/* Transparent burger canvas */
 #hero-canvas,
 #hero-burger-canvas {
   display: block;
@@ -115,12 +81,11 @@ body {
   background: transparent;
 }
 
-/* Studio floor shadow */
 .studio-contact-shadow {
   background: radial-gradient(
     ellipse,
-    rgba(65, 35, 18, 0.30),
-    rgba(65, 35, 18, 0.08) 48%,
+    rgba(65,35,18,.30),
+    rgba(65,35,18,.08) 48%,
     transparent 72%
   );
   filter: blur(12px);
@@ -128,47 +93,37 @@ body {
   transform: translateZ(0);
 }
 
-/* Menu area */
+/* =========================================
+   MENU
+========================================= */
+
 #menu,
 #menu-section {
   position: relative;
   z-index: 4;
   background-color: #fff7ec;
   background-image:
-    radial-gradient(
-      ellipse at 50% 0%,
-      rgba(255, 198, 126, 0.18),
-      transparent 55%
-    ),
+    radial-gradient(ellipse at 50% 0%, rgba(255,198,126,.18), transparent 55%),
     linear-gradient(180deg, #fff7ec, #f3e4d3);
 }
 
-#gravity-stage #hero-canvas {
-  width: 100%;
-  height: 100%;
-  max-width: 900px;
-  max-height: 100%;
-  object-fit: contain;
-}
+/* =========================================
+   HEADER & TEXT ANIMATIONS
+========================================= */
 
-
-/* ============================================================
-   SWIMMING COLOR TEXT & HEADER ANIMATIONS
-   ============================================================ */
 @keyframes colorSwim {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
 
 @keyframes headerFloatIn {
-  0%   { opacity: 0; transform: translateY(-10px); }
+  0% { opacity: 0; transform: translateY(-10px); }
   100% { opacity: 1; transform: translateY(0); }
 }
 
-/* Top Navigation Header Animation */
 .site-nav {
-  animation: headerFloatIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: headerFloatIn .6s cubic-bezier(.2,.8,.2,1) both;
   will-change: transform, opacity;
 }
 
@@ -176,11 +131,11 @@ body {
 .brand span {
   background-image: linear-gradient(
     110deg,
-    #2b160c 0%,
+    #2b160c,
     #c2511f 25%,
     #d4a017 50%,
     #e8743c 75%,
-    #2b160c 100%
+    #2b160c
   );
   background-size: 260% 260%;
   -webkit-background-clip: text;
@@ -188,13 +143,13 @@ body {
   color: transparent !important;
   -webkit-text-fill-color: transparent;
   animation: colorSwim 5s ease-in-out infinite;
-  will-change: background-position;
 }
 
 .nav-links a {
   position: relative;
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  transition: opacity .25s ease, transform .25s ease;
 }
+
 .nav-links a::after {
   content: "";
   position: absolute;
@@ -207,14 +162,14 @@ body {
   background-size: 200% 100%;
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.28s ease;
+  transition: transform .28s ease;
   animation: colorSwim 4s linear infinite;
 }
+
 .nav-links a:hover::after {
   transform: scaleX(1);
 }
 
-/* Main & Big Headings — Swimming Color Effect */
 .headline,
 .headline .accent,
 .headline .accent-gold,
@@ -222,12 +177,12 @@ body {
 .cart-head h2 {
   background-image: linear-gradient(
     120deg,
-    #2b160c 0%,
+    #2b160c,
     #c2511f 22%,
     #e8743c 42%,
     #d4a017 62%,
     #9a3412 82%,
-    #2b160c 100%
+    #2b160c
   );
   background-size: 300% 300%;
   -webkit-background-clip: text;
@@ -235,25 +190,22 @@ body {
   color: transparent !important;
   -webkit-text-fill-color: transparent;
   animation: colorSwim 6s ease-in-out infinite;
-  will-change: background-position;
 }
 
-/* Accent words thora aur bright gold-flame swim karein */
 .headline .accent,
 .headline .accent-gold {
   background-image: linear-gradient(
     120deg,
-    #c2511f 0%,
+    #c2511f,
     #f59e0b 30%,
     #e8743c 60%,
     #b8860b 85%,
-    #c2511f 100%
+    #c2511f
   );
   background-size: 280% 280%;
   animation: colorSwim 4.5s ease-in-out infinite;
 }
 
-/* Sub-kickers & Card Titles ko bhi subtle color flow dein */
 .kicker,
 .card-row h3 {
   background-image: linear-gradient(90deg, #2b160c, #c2511f, #b8860b, #2b160c);
@@ -264,6 +216,119 @@ body {
   -webkit-text-fill-color: transparent;
   animation: colorSwim 7s ease-in-out infinite;
 }
+
+/* =========================================
+   PIZZA STAGE — RESPONSIVE, NO SIDE CLIPPING
+========================================= */
+
+#pizza-stage {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #fff3df !important;
+  background-image:
+    radial-gradient(
+      ellipse at 72% 48%,
+      rgba(255,190,105,.24),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 18% 80%,
+      rgba(205,91,52,.10),
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      #fff8ed,
+      #f7e5ce 50%,
+      #fff4e5
+    ) !important;
+}
+
+#pizza-stage .pizza-sticky {
+  position: sticky;
+  top: 0;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(8px, 1.5vw, 20px);
+  padding-left: clamp(16px, 3vw, 48px);
+  padding-right: clamp(16px, 3vw, 48px);
+}
+
+#pizza-stage .pizza-copy {
+  position: relative;
+  z-index: 3;
+  min-width: 0;
+  max-width: 560px;
+}
+
+#pizza-stage .pizza-canvas-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 440px;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#pizza-stage #pizza-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  min-width: 0;
+  background: transparent;
+}
+
+/* =========================================
+   TABLET & MOBILE PIZZA LAYOUT
+========================================= */
+
+@media (max-width: 940px) {
+  #pizza-stage .pizza-sticky {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(340px, 1fr);
+    align-items: start;
+    gap: 4px;
+    padding: 88px 14px 20px;
+  }
+
+  #pizza-stage .pizza-copy {
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  #pizza-stage .pizza-canvas-wrap {
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+  }
+}
+
+@media (max-width: 520px) {
+  #pizza-stage .pizza-sticky {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  #pizza-stage .pizza-canvas-wrap {
+    min-height: 300px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .site-nav,
@@ -283,16 +348,46 @@ body {
 }
 
 
-/* REDUCE SPACE BETWEEN BURGER AND WAITER SECTION */
-#between-stages-band {
-  margin-top: 0 !important;
-  padding-top: 0 !important;
+/* =========================================
+   ADAPTIVE PERFORMANCE — VISUAL DESIGN KEPT
+   Only reduces continuous repaint-heavy effects
+   on low-memory / low-core / touch devices.
+========================================= */
+.mc-performance-lite .site-nav {
+  background: rgba(255, 249, 240, 0.98) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
-#hero-canvas {
-  margin-bottom: 0 !important;
+.mc-performance-lite .brand,
+.mc-performance-lite .brand span,
+.mc-performance-lite .kicker,
+.mc-performance-lite .headline,
+.mc-performance-lite .headline .accent,
+.mc-performance-lite .headline .accent-gold,
+.mc-performance-lite .menu-head h2,
+.mc-performance-lite .menu-head p,
+.mc-performance-lite .cart-head h2,
+.mc-performance-lite .card-row h3,
+.mc-performance-lite .waiter-caption,
+.mc-performance-lite .gold-red-swim-text,
+.mc-performance-lite .green-swim-text,
+.mc-performance-lite .black-red-swim-text,
+.mc-performance-lite .nav-links a::after {
+  animation: none !important;
 }
 
-#between-stages-band .waiter-static-card {
-  margin-top: 0 !important;
+.mc-performance-lite .studio-contact-shadow {
+  filter: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand, .brand span, .kicker, .headline,
+  .headline .accent, .headline .accent-gold,
+  .menu-head h2, .menu-head p, .cart-head h2,
+  .card-row h3, .waiter-caption,
+  .gold-red-swim-text, .green-swim-text,
+  .black-red-swim-text, .nav-links a::after {
+    animation: none !important;
+  }
 }
