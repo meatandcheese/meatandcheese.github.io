@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MEAT &amp; CHEESE — Meat, Cheese &amp; Hot Pizza in Tray</title>
 <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#080a0a">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   :root{
@@ -218,82 +221,23 @@
   .popup-alert-body { font-size: 12px; color: var(--espresso-soft); line-height: 1.45; }
   .popup-alert-mail { font-size: 11px; font-weight: 700; color: #047857; margin-top: 6px; }
 
-#gravity-stage {
-  position: relative;
-  height: 220vh;
-}
-
-#gravity-stage .stage-sticky {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px 16px 10px;
-}
-
-
-#gravity-stage .stage-canvas-wrap {
-  position: relative;
-  width: 100%;
-  max-width: 900px;
-  height: 100%;
-  min-height: 440px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-@media (max-width: 940px) {
-  #gravity-stage .stage-canvas-wrap {
-    min-height: 360px;
-    height: 100%;
+  #gravity-stage { position: relative; height: 225vh; }
+  .stage-sticky {
+    position: sticky; top: 0; height: 100vh; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    padding: 68px clamp(16px, 4vw, 64px) 16px;
   }
-}
 
-#gravity-stage .stage-copy,
-#gravity-stage .status-pill,
-#gravity-stage .chapter,
-#gravity-stage .actions,
-#gravity-stage .meter {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-
-/* PREMIUM GRAVITY KEYWORDS */
-.gravity-keywords {
-  position: relative;
-  left: auto;
-  top: auto;
-  bottom: auto;
-  transform: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  width: max-content;
-  max-width: 90%;
-  z-index: 10;
-}
-
-.gravity-keywords span {
-  display: block;
-  background: rgba(250, 242, 220, 0.94);
-  color: #b58a32;
-  border: 1px solid rgba(181, 138, 50, 0.25);
-  border-radius: 9px;
-  padding: 5px 13px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  text-align: center;
-  white-space: nowrap;
-}
+  #gravity-stage .stage-copy,
+  #gravity-stage .status-pill,
+  #gravity-stage .chapter,
+  #gravity-stage .actions,
+  #gravity-stage .meter {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
 
   .kicker {
     font-size: 11px; font-weight: 800; letter-spacing: 0.24em; text-transform: uppercase;
@@ -358,25 +302,13 @@
   .meter-track { height: 8px; border-radius: 999px; background: rgba(95,44,19,0.1); overflow: hidden; }
   .meter-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #f59e0b, var(--terracotta), var(--emerald)); transition: width 0.08s linear; }
 
-#gravity-stage .stage-canvas-wrap {
-  position: relative;
-  width: 100%;
-  max-width: 900px;
-  height: 100%;
-  min-height: 440px;
-  flex: initial;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-@media (max-width: 940px) {
   #gravity-stage .stage-canvas-wrap {
-    min-height: 360px;
-    height: 100%;
-    flex: initial;
+    position: relative; width: 100%; max-width: 900px; height: 100%; min-height: 440px;
+    display: flex; align-items: center; justify-content: center;
   }
-}
+  @media (max-width: 940px) { #gravity-stage .stage-canvas-wrap { min-height: 360px; height: 100%; } }
+  #hero-canvas { display: block; width: 100%; height: 100%; max-width: 100%; max-height: 100%; }
+
   .static-waiter-band {
     position: relative;
     z-index: 4;
@@ -968,7 +900,6 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
 
 <div class="page-landing" id="top">
 
-
 <section id="gravity-stage">
   <div class="stage-sticky">
     <div class="stage-canvas-wrap">
@@ -976,6 +907,15 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
     </div>
   </div>
 </section>
+
+<div id="between-stages-band" class="static-waiter-band">
+  <div class="waiter-static-card">
+    <img src="./images/waiterphoto/waiter.jpg?v=69" alt="MEAT &amp; CHEESE Waiter" class="waiter-static-img" onerror="if(!this.dataset.wf){this.dataset.wf='1';this.src='./images/waiter.jpg?v=69';}else{this.remove();}">
+    <div class="between-promo-copy">
+      <h2 class="between-h1 gold-red-swim-text">MEAT &amp; CHEESE</h2>
+    </div>
+  </div>
+</div>
 
 <section id="pizza-stage">
   <div class="pizza-sticky">
@@ -1024,16 +964,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
       <article class="card" data-category="pizza" data-item-name="Hot Cheese Pizza" data-price="2999">
         <div class="card-art">
           <span class="badge">Wood-Fired</span>
-
-<img
-  class="menu-photo"
-  src="./images/menu/imagesmenu-pizza.jpg"
-  alt="Hot Cheese Pizza"
-  loading="lazy"
-  decoding="async"
-  onload="this.parentElement.classList.add('has-photo')"
-  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/2.jpg?v=69';}else{this.remove();}"
->
+          <img class="menu-photo" src="./images/menu/imagesmenu-pizza.jpg" alt="Hot Cheese Pizza" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/2.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="pizza"></canvas>
         </div>
         <div class="card-row">
@@ -1050,16 +981,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
       <article class="card" data-category="burgers" data-item-name="Crunchy Zinger Burger" data-price="1499">
         <div class="card-art">
           <span class="badge gold">Crispy Crunch</span>
-
-<img
-  class="menu-photo"
-  src="./images/menu/imagesmenu-zinger.jpg"
-  alt="Crunchy Zinger Burger"
-  loading="lazy"
-  decoding="async"
-  onload="this.parentElement.classList.add('has-photo')"
-  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/zinger_burger.jpg?v=69';}else{this.remove();}"
->
+          <img class="menu-photo" src="./images/menu/imagesmenu-zinger.jpg" alt="Crunchy Zinger Burger" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/zinger_burger.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="zinger"></canvas>
         </div>
         <div class="card-row">
@@ -1076,16 +998,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
       <article class="card" data-category="burgers" data-item-name="Crispy Fish Burger" data-price="1599">
         <div class="card-art">
           <span class="badge green">Ocean Catch</span>
-
-<img
-  class="menu-photo"
-  src="./images/menu/Crispy_fish_burger.jpg"
-  alt="Crispy Fish Burger"
-  loading="lazy"
-  decoding="async"
-  onload="this.parentElement.classList.add('has-photo')"
-  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/crispy_fish_burger.jpg?v=69';}else{this.remove();}"
->
+          <img class="menu-photo" src="./images/menu/Crispy_fish_burger.jpg" alt="Crispy Fish Burger" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/crispy_fish_burger.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="single"></canvas>
         </div>
         <div class="card-row">
@@ -1102,16 +1015,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
       <article class="card" data-category="burgers" data-item-name="Double Cheese Smash Burger" data-price="1699">
         <div class="card-art">
           <span class="badge">Chef Special</span>
-
-<img
-  class="menu-photo"
-  src="./images/menu/smash_burger.jpg"
-  alt="Double Cheese Smash Burger"
-  loading="lazy"
-  decoding="async"
-  onload="this.parentElement.classList.add('has-photo')"
-  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/zinger_burger.jpg?v=69';}else{this.remove();}"
->
+          <img class="menu-photo" src="./images/menu/smash_burger.jpg" alt="Double Cheese Smash Burger" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/zinger_burger.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="double"></canvas>
         </div>
         <div class="card-row">
@@ -1128,16 +1032,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
       <article class="card" data-category="loaded" data-item-name="Loaded Chicken Nuggets" data-price="1299">
         <div class="card-art">
           <span class="badge">Loaded Box</span>
-
-<img
-  class="menu-photo"
-  src="./images/menu/Loaded_chicken_nuggets.jpg"
-  alt="Loaded Chicken Nuggets"
-  loading="lazy"
-  decoding="async"
-  onload="this.parentElement.classList.add('has-photo')"
-  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_nuggets.jpg?v=69';}else{this.remove();}"
->
+          <img class="menu-photo" src="./images/menu/Loaded_chicken_nuggets.jpg" alt="Loaded Chicken Nuggets" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_nuggets.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="double"></canvas>
         </div>
         <div class="card-row">
@@ -1154,16 +1049,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
       <article class="card" data-category="loaded" data-item-name="Loaded Crispy Chicken Strips" data-price="1449">
         <div class="card-art">
           <span class="badge gold">Extra Crispy</span>
-
-<img
-  class="menu-photo"
-  src="./images/menu/Loaded_crispy_chicken_strips.jpg"
-  alt="Loaded Crispy Chicken Strips"
-  loading="lazy"
-  decoding="async"
-  onload="this.parentElement.classList.add('has-photo')"
-  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_strips.jpg?v=69';}else{this.remove();}"
->
+          <img class="menu-photo" src="./images/menu/Loaded_crispy_chicken_strips.jpg" alt="Loaded Crispy Chicken Strips" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_strips.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="truffle"></canvas>
         </div>
         <div class="card-row">
@@ -1180,16 +1066,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
       <article class="card" data-category="burgers" data-item-name="Grilled Chicken Shawarma" data-price="999">
         <div class="card-art">
           <span class="badge green">Street Classic</span>
-
-<img
-  class="menu-photo"
-  src="./images/menu/Grilled_chicken_shawarma.jpg"
-  alt="Grilled Chicken Shawarma"
-  loading="lazy"
-  decoding="async"
-  onload="this.parentElement.classList.add('has-photo')"
-  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/grilled_chicken_shawarma.jpg?v=69';}else{this.remove();}"
->
+          <img class="menu-photo" src="./images/menu/Grilled_chicken_shawarma.jpg" alt="Grilled Chicken Shawarma" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/grilled_chicken_shawarma.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="single"></canvas>
         </div>
         <div class="card-row">
@@ -1206,16 +1083,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
       <article class="card" data-category="loaded" data-item-name="Mozzarella Cheese Sticks" data-price="1149">
         <div class="card-art">
           <span class="badge">Cheese Pull</span>
-
-<img
-  class="menu-photo"
-  src="./images/menu/Mozzarella_cheese_sticks.jpg"
-  alt="Mozzarella Cheese Sticks"
-  loading="lazy"
-  decoding="async"
-  onload="this.parentElement.classList.add('has-photo')"
-  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/cheese_sticks.jpg?v=69';}else{this.remove();}"
->
+          <img class="menu-photo" src="./images/menu/Mozzarella_cheese_sticks.jpg" alt="Mozzarella Cheese Sticks" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/cheese_sticks.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="truffle"></canvas>
         </div>
         <div class="card-row">
@@ -1232,16 +1100,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
       <article class="card" data-category="loaded" data-item-name="Loaded Chicken Wings" data-price="1399">
         <div class="card-art">
           <span class="badge gold">Hot &amp; Glazed</span>
-
-<img
-  class="menu-photo"
-  src="./images/menu/Loaded_chicken_wings.jpg"
-  alt="Loaded Chicken Wings"
-  loading="lazy"
-  decoding="async"
-  onload="this.parentElement.classList.add('has-photo')"
-  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_wings.jpg?v=69';}else{this.remove();}"
->
+          <img class="menu-photo" src="./images/menu/Loaded_chicken_wings.jpg" alt="Loaded Chicken Wings" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/chicken_wings.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="double"></canvas>
         </div>
         <div class="card-row">
@@ -1274,16 +1133,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
       <article class="card" data-category="loaded" data-item-name="Overloading Creamy Chicken Pasta" data-price="1699">
         <div class="card-art">
           <span class="badge">Creamy Bake</span>
-
-<img
-  class="menu-photo"
-  src="./images/menu/Overloading_creamy_chickenpasta.jpg"
-  alt="Overloading Creamy Chicken Pasta"
-  loading="lazy"
-  decoding="async"
-  onload="this.parentElement.classList.add('has-photo')"
-  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/creamy_pasta.jpg?v=69';}else{this.remove();}"
->
+          <img class="menu-photo" src="./images/menu/Overloading_creamy_chickenpasta.jpg" alt="Overloading Creamy Chicken Pasta" onload="this.parentElement.classList.add('has-photo')" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./images/menu/creamy_pasta.jpg?v=69';}else{this.remove();}">
           <canvas class="mini-canvas" data-variant="pizza"></canvas>
         </div>
         <div class="card-row">
@@ -1508,6 +1358,15 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
 (function () {
   "use strict";
 
+  // Adaptive performance profile: preserve the design, reduce costly effects only
+  // on devices with limited CPU or memory.
+  var mcLowPower = (
+    (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+    (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
+    (window.matchMedia && window.matchMedia("(pointer: coarse)").matches)
+  );
+  if (mcLowPower) document.documentElement.classList.add("mc-performance-lite");
+
   var ASSET_VER = "?v=73";
   var DELIVERY_FEE = 150;
   var CART_STORAGE_KEY = "meat_cheese_cart_v1";
@@ -1534,39 +1393,37 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom));}
   function isValidEmail(raw) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(raw || "").trim());
   }
-var PHOTO_SOURCES = {
-  topBun:    "./images/9.webp" + ASSET_VER,
-  lettuce:   "./images/8.webp" + ASSET_VER,
-  tomato:    "./images/7.webp" + ASSET_VER,
-  cheddar:   "./images/6.webp" + ASSET_VER,
-  patty:     "./images/5.webp" + ASSET_VER,
-  mayo:      "./images/4.webp" + ASSET_VER,
-  ketchup:   "./images/3.webp" + ASSET_VER,
-  pickles:   "./images/2.webp" + ASSET_VER,
-  bottomBun: "./images/1.webp" + ASSET_VER
-};
- var TRAY_CANDIDATES = [
-  "./images/pizza-parts/1.webp"
+
+  var PHOTO_SOURCES = {
+    topBun:    "./images/9.jpg" + ASSET_VER,
+    lettuce:   "./images/8.jpg" + ASSET_VER,
+    tomato:    "./images/7.jpg" + ASSET_VER,
+    cheddar:   "./images/6.jpg" + ASSET_VER,
+    patty:     "./images/5.jpg" + ASSET_VER,
+    mayo:      "./images/4.jpg" + ASSET_VER,
+    ketchup:   "./images/3.jpg" + ASSET_VER,
+    pickles:   "./images/2.jpg" + ASSET_VER,
+    bottomBun: "./images/1.jpg" + ASSET_VER
+  };
+var TRAY_CANDIDATES = [
+  "./images/pizza-parts/1.webp",
+  "./images/pizza-parts/1.jpg"
 ];
-  var FULL_PIZZA_CANDIDATES = [
-    "./images/pizza-parts/2.jpg",
-    "./images/2.jpg",
-    "./2.jpg"
-  ];
- var MENU_PIZZA_CANDIDATES = [
-  "./images/menu/imagesmenu-pizza.webp",
-  "./images/menu/imagesmenu-pizza.jpg",
-  "./images/menu/pizza.jpg",
-  "./images/2.jpg",
+
+var FULL_PIZZA_CANDIDATES = [
+  "./images/pizza-parts/2.webp",
   "./images/pizza-parts/2.jpg"
 ];
 
-var MENU_ZINGER_CANDIDATES = [
-  "./images/menu/imagesmenu-zinger.webp",
-  "./images/menu/imagesmenu-zinger.jpg",
-  "./images/menu/zinger_burger.jpg",
-  "./images/menu/zinger.jpg"
+var MENU_PIZZA_CANDIDATES = [
+  "./images/menu/imagesmenu-pizza.jpg",
+  "./images/menu/pizza.jpg"
 ];
+  var MENU_ZINGER_CANDIDATES = [
+    "./images/menu/imagesmenu-zinger.jpg",
+    "./images/menu/zinger_burger.jpg",
+    "./images/menu/zinger.jpg"
+  ];
 
   function makeRawImageCanvas(img) {
     var nw = img.naturalWidth || img.width || 220;
@@ -1681,116 +1538,208 @@ var MENU_ZINGER_CANDIDATES = [
     return crop;
   }
 
-  function extractPizzaOrTraySprite(img) {
-    var maxDim = 820;
-    var nw = img.naturalWidth || img.width;
-    var nh = img.naturalHeight || img.height;
-    var sc = Math.min(1, maxDim / Math.max(nw, nh));
-    var w = Math.max(1, Math.round(nw * sc));
-    var h = Math.max(1, Math.round(nh * sc));
+function extractPizzaOrTraySprite(img) {
+  var maxDim = 1200;
+  var nw = img.naturalWidth || img.width;
+  var nh = img.naturalHeight || img.height;
 
-    var off = document.createElement("canvas");
-    off.width = w; off.height = h;
-    var g = off.getContext("2d", { willReadFrequently: true });
-    g.drawImage(img, 0, 0, w, h);
+  var sc = Math.min(1, maxDim / Math.max(nw, nh));
+  var w = Math.max(1, Math.round(nw * sc));
+  var h = Math.max(1, Math.round(nh * sc));
 
-    var data;
-    try { data = g.getImageData(0, 0, w, h); } catch (e) { return makeRawImageCanvas(img); }
-    var px = data.data, N = w * h;
+  var off = document.createElement("canvas");
+  off.width = w;
+  off.height = h;
 
-    var cornerSamples = [
-      0, w - 1, (h - 1) * w, (h - 1) * w + (w - 1),
-      Math.min(w - 1, 8) + Math.min(h - 1, 8) * w,
-      Math.max(0, w - 9) + Math.min(h - 1, 8) * w,
-      Math.min(w - 1, 8) + Math.max(0, h - 9) * w,
-      Math.max(0, w - 9) + Math.max(0, h - 9) * w
-    ];
-    var cR = 0, cG = 0, cB = 0;
-    for (var cs = 0; cs < cornerSamples.length; cs++) {
-      var cp = cornerSamples[cs] * 4;
-      cR += px[cp]; cG += px[cp + 1]; cB += px[cp + 2];
+  var g = off.getContext("2d", { willReadFrequently: true });
+  g.drawImage(img, 0, 0, w, h);
+
+  var data;
+  try {
+    data = g.getImageData(0, 0, w, h);
+  } catch (e) {
+    return makeRawImageCanvas(img);
+  }
+
+  var px = data.data;
+  var N = w * h;
+
+  var cornerSamples = [
+    0, w - 1,
+    (h - 1) * w,
+    (h - 1) * w + w - 1,
+    Math.min(w - 1, 8) + Math.min(h - 1, 8) * w,
+    Math.max(0, w - 9) + Math.min(h - 1, 8) * w,
+    Math.min(w - 1, 8) + Math.max(0, h - 9) * w,
+    Math.max(0, w - 9) + Math.max(0, h - 9) * w
+  ];
+
+  var cR = 0, cG = 0, cB = 0;
+
+  for (var i = 0; i < cornerSamples.length; i++) {
+    var p = cornerSamples[i] * 4;
+    cR += px[p];
+    cG += px[p + 1];
+    cB += px[p + 2];
+  }
+
+  cR /= cornerSamples.length;
+  cG /= cornerSamples.length;
+  cB /= cornerSamples.length;
+
+  var cornerLum = (cR + cG + cB) / 3;
+  var threshold = cornerLum < 90 ? 48 : 58;
+
+  function isBgPixel(i) {
+    var p = i * 4;
+
+    var dr = px[p] - cR;
+    var dg = px[p + 1] - cG;
+    var db = px[p + 2] - cB;
+
+    var dist = Math.sqrt(dr * dr + dg * dg + db * db);
+
+    return dist < threshold;
+  }
+
+  var seen = new Uint8Array(N);
+  var stack = new Int32Array(N);
+  var sp = 0;
+
+  for (var x = 0; x < w; x++) {
+    var top = x;
+    var bottom = (h - 1) * w + x;
+
+    if (isBgPixel(top) && !seen[top]) {
+      seen[top] = 1;
+      stack[sp++] = top;
     }
-    cR /= cornerSamples.length; cG /= cornerSamples.length; cB /= cornerSamples.length;
-    var cornerLum = (cR + cG + cB) / 3;
-    var isDarkBg = cornerLum < 90;
 
-    function isBgPixel(i) {
-      var p = i * 4;
-      var r = px[p], gg = px[p + 1], b = px[p + 2];
-      var minC = Math.min(r, gg, b), maxC = Math.max(r, gg, b);
-      var sat = maxC - minC, lum = (r + gg + b) / 3;
-      var dr = r - cR, dg = gg - cG, db = b - cB;
+    if (isBgPixel(bottom) && !seen[bottom]) {
+      seen[bottom] = 1;
+      stack[sp++] = bottom;
+    }
+  }
+
+  for (var y = 0; y < h; y++) {
+    var left = y * w;
+    var right = y * w + w - 1;
+
+    if (isBgPixel(left) && !seen[left]) {
+      seen[left] = 1;
+      stack[sp++] = left;
+    }
+
+    if (isBgPixel(right) && !seen[right]) {
+      seen[right] = 1;
+      stack[sp++] = right;
+    }
+  }
+
+  while (sp > 0) {
+    var idx = stack[--sp];
+    var cx = idx % w;
+    var cy = (idx / w) | 0;
+
+    if (cx > 0) {
+      var n1 = idx - 1;
+      if (!seen[n1] && isBgPixel(n1)) {
+        seen[n1] = 1;
+        stack[sp++] = n1;
+      }
+    }
+
+    if (cx < w - 1) {
+      var n2 = idx + 1;
+      if (!seen[n2] && isBgPixel(n2)) {
+        seen[n2] = 1;
+        stack[sp++] = n2;
+      }
+    }
+
+    if (cy > 0) {
+      var n3 = idx - w;
+      if (!seen[n3] && isBgPixel(n3)) {
+        seen[n3] = 1;
+        stack[sp++] = n3;
+      }
+    }
+
+    if (cy < h - 1) {
+      var n4 = idx + w;
+      if (!seen[n4] && isBgPixel(n4)) {
+        seen[n4] = 1;
+        stack[sp++] = n4;
+      }
+    }
+  }
+
+  var minX = w, minY = h;
+  var maxX = -1, maxY = -1;
+
+  for (var k = 0; k < N; k++) {
+    var p = k * 4;
+
+    if (seen[k]) {
+      px[p + 3] = 0;
+      continue;
+    }
+
+    var ix = k % w;
+    var iy = (k / w) | 0;
+
+    var edge =
+      (ix > 0 && seen[k - 1]) ||
+      (ix < w - 1 && seen[k + 1]) ||
+      (iy > 0 && seen[k - w]) ||
+      (iy < h - 1 && seen[k + w]);
+
+    if (edge) {
+      var dr = px[p] - cR;
+      var dg = px[p + 1] - cG;
+      var db = px[p + 2] - cB;
       var dist = Math.sqrt(dr * dr + dg * dg + db * db);
 
-      if (isDarkBg) {
-        if (lum < 58 && sat < 45) return true;
-        if (dist < 62 && lum < 85 && sat < 55) return true;
-        if (maxC < 42) return true;
-        return false;
-      } else {
-        if (minC > 168 && sat < 52) return true;
-        if (sat < 42 && lum > 130 && Math.abs(r - b) < 28 && Math.abs(gg - b) < 28) return true;
-        if (dist < 85 && minC > 135 && sat < 55) return true;
-        return false;
+      if (dist < 95) {
+        px[p + 3] = Math.round(px[p + 3] * 0.65);
       }
     }
 
-    var seen = new Uint8Array(N), stack = new Int32Array(N), sp = 0;
-    for (var x = 0; x < w; x++) {
-      var topIdx = x, botIdx = (h - 1) * w + x;
-      if (isBgPixel(topIdx) && !seen[topIdx]) { seen[topIdx] = 1; stack[sp++] = topIdx; }
-      if (isBgPixel(botIdx) && !seen[botIdx]) { seen[botIdx] = 1; stack[sp++] = botIdx; }
+    if (px[p + 3] > 20) {
+      if (ix < minX) minX = ix;
+      if (ix > maxX) maxX = ix;
+      if (iy < minY) minY = iy;
+      if (iy > maxY) maxY = iy;
     }
-    for (var y = 0; y < h; y++) {
-      var leftIdx = y * w, rightIdx = y * w + (w - 1);
-      if (isBgPixel(leftIdx) && !seen[leftIdx]) { seen[leftIdx] = 1; stack[sp++] = leftIdx; }
-      if (isBgPixel(rightIdx) && !seen[rightIdx]) { seen[rightIdx] = 1; stack[sp++] = rightIdx; }
-    }
-    while (sp > 0) {
-      var idx = stack[--sp], cx = idx % w, cy = (idx / w) | 0;
-      if (cx > 0)     { var n1 = idx - 1; if (!seen[n1] && isBgPixel(n1)) { seen[n1] = 1; stack[sp++] = n1; } }
-      if (cx < w - 1) { var n2 = idx + 1; if (!seen[n2] && isBgPixel(n2)) { seen[n2] = 1; stack[sp++] = n2; } }
-      if (cy > 0)     { var n3 = idx - w; if (!seen[n3] && isBgPixel(n3)) { seen[n3] = 1; stack[sp++] = n3; } }
-      if (cy < h - 1) { var n4 = idx + w; if (!seen[n4] && isBgPixel(n4)) { seen[n4] = 1; stack[sp++] = n4; } }
-    }
-
-    for (var i = 0; i < N; i++) {
-      var p = i * 4;
-      if (seen[i]) { px[p + 3] = 0; continue; }
-      var ix = i % w, iy = (i / w) | 0, edge = false;
-      if (ix > 0 && seen[i - 1]) edge = true;
-      if (ix < w - 1 && seen[i + 1]) edge = true;
-      if (iy > 0 && seen[i - w]) edge = true;
-      if (iy < h - 1 && seen[i + w]) edge = true;
-      if (edge) {
-        var r = px[p], gg = px[p + 1], b = px[p + 2];
-        var lum = (r + gg + b) / 3, sat = Math.max(r, gg, b) - Math.min(r, gg, b);
-        if (isDarkBg && lum < 105 && sat < 65) px[p + 3] = 0;
-        else if (!isDarkBg && lum > 155 && sat < 55) px[p + 3] = 0;
-        else px[p + 3] = Math.round(px[p + 3] * 0.45);
-      }
-    }
-
-    g.putImageData(data, 0, 0);
-
-    var minX = w, minY = h, maxX = -1, maxY = -1;
-    for (var k = 0; k < N; k++) {
-      if (px[k * 4 + 3] > 20) {
-        var kx = k % w, ky = (k / w) | 0;
-        if (kx < minX) minX = kx; if (kx > maxX) maxX = kx;
-        if (ky < minY) minY = ky; if (ky > maxY) maxY = ky;
-      }
-    }
-    if (maxX <= minX || maxY <= minY) return off;
-    var pad = 4;
-    var cropX = Math.max(0, minX - pad), cropY = Math.max(0, minY - pad);
-    var cropW = Math.min(w - cropX, (maxX - minX) + pad * 2);
-    var cropH = Math.min(h - cropY, (maxY - minY) + pad * 2);
-    var crop = document.createElement("canvas");
-    crop.width = cropW; crop.height = cropH;
-    crop.getContext("2d").drawImage(off, cropX, cropY, cropW, cropH, 0, 0, cropW, cropH);
-    return crop;
   }
+
+  g.putImageData(data, 0, 0);
+
+  if (maxX < 0 || maxY < 0) {
+    return makeRawImageCanvas(img);
+  }
+
+  // Extra transparent space protects the edges.
+  var pad = 20;
+
+  var cropX = Math.max(0, minX - pad);
+  var cropY = Math.max(0, minY - pad);
+
+  var cropW = Math.min(w - cropX, maxX - minX + pad * 2);
+  var cropH = Math.min(h - cropY, maxY - minY + pad * 2);
+
+  var crop = document.createElement("canvas");
+  crop.width = cropW;
+  crop.height = cropH;
+
+  crop.getContext("2d").drawImage(
+    off,
+    cropX, cropY, cropW, cropH,
+    0, 0, cropW, cropH
+  );
+
+  return crop;
+}
 
   function createFallbackTraySprite() {
     var c = document.createElement("canvas");
@@ -1970,36 +1919,86 @@ var MENU_ZINGER_CANDIDATES = [
       });
     })).then(function () { spritesReady = true; renderMinis(); });
   }
+function loadPizzaAndTraySprites() {
+  var menuPizzaLoaded = false;
 
-  function loadPizzaAndTraySprites() {
-    loadFirstAvailableImage(
-      TRAY_CANDIDATES,
-      function (cleanSprite) { pizzaTraySprite = cleanSprite; },
-      function () { pizzaTraySprite = createFallbackTraySprite(); }
-    );
-    loadFirstAvailableImage(
-      FULL_PIZZA_CANDIDATES,
-      function (cleanSprite) {
-        fullPizzaSprite = cleanSprite;
-        if (menuPizzaSprite === createFallbackFullPizzaSprite()) {
-          menuPizzaSprite = cleanSprite;
-          renderMinis();
-        }
-      },
-      function () { fullPizzaSprite = createFallbackFullPizzaSprite(); }
-    );
-    loadFirstAvailableImage(
-      MENU_PIZZA_CANDIDATES,
-      function (cleanSprite) { menuPizzaSprite = cleanSprite; renderMinis(); },
-      function () { menuPizzaSprite = fullPizzaSprite; renderMinis(); }
-    );
-    loadFirstAvailableImage(
-      MENU_ZINGER_CANDIDATES,
-      function (cleanSprite) { menuZingerSprite = cleanSprite; renderMinis(); },
-      function () { menuZingerSprite = createFallbackZingerSprite(); renderMinis(); }
-    );
+  function loadExact(paths, onLoaded, onFallback) {
+    var index = 0;
+
+    function next() {
+      if (index >= paths.length) {
+        onFallback();
+        return;
+      }
+
+      var img = new Image();
+
+      img.onload = function () {
+        onLoaded(extractPizzaOrTraySprite(img));
+      };
+
+      img.onerror = function () {
+        index++;
+        next();
+      };
+
+      img.src = paths[index] + ASSET_VER;
+    }
+
+    next();
   }
 
+  loadExact(
+    TRAY_CANDIDATES,
+    function (sprite) {
+      pizzaTraySprite = sprite;
+    },
+    function () {
+      pizzaTraySprite = createFallbackTraySprite();
+    }
+  );
+
+  loadExact(
+    FULL_PIZZA_CANDIDATES,
+    function (sprite) {
+      fullPizzaSprite = sprite;
+
+      if (!menuPizzaLoaded) {
+        menuPizzaSprite = sprite;
+        renderMinis();
+      }
+    },
+    function () {
+      fullPizzaSprite = createFallbackFullPizzaSprite();
+    }
+  );
+
+  loadExact(
+    MENU_PIZZA_CANDIDATES,
+    function (sprite) {
+      menuPizzaLoaded = true;
+      menuPizzaSprite = sprite;
+      renderMinis();
+    },
+    function () {
+      menuPizzaLoaded = false;
+      menuPizzaSprite = fullPizzaSprite;
+      renderMinis();
+    }
+  );
+
+  loadFirstAvailableImage(
+    MENU_ZINGER_CANDIDATES,
+    function (sprite) {
+      menuZingerSprite = sprite;
+      renderMinis();
+    },
+    function () {
+      menuZingerSprite = createFallbackZingerSprite();
+      renderMinis();
+    }
+  );
+}
   var LAYERS = [
     { key:"topBun",    w:330, exX:-10, exY:-292, stX:0, stY:-96,  exR: 0.05, stR:0.00, depth:1.10 },
     { key:"lettuce",   w:372, exX: 26, exY:-214, stX:0, stY:-58,  exR: 0.09, stR:0.02, depth:1.20 },
@@ -2048,13 +2047,14 @@ var MENU_ZINGER_CANDIDATES = [
 
   function sizeCanvases() {
     var rect = canvas.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var deviceDpr = window.devicePixelRatio || 1;
+    dpr = Math.min(deviceDpr, mcLowPower ? 1.25 : 1.6);
     vw = Math.max(1, rect.width); vh = Math.max(1, rect.height);
     canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     var prect = pizzaCanvas.getBoundingClientRect();
-    pdpr = Math.min(window.devicePixelRatio || 1, 2);
+    pdpr = Math.min(deviceDpr, mcLowPower ? 1.25 : 1.6);
     pvw = Math.max(1, prect.width); pvh = Math.max(1, prect.height);
     pizzaCanvas.width = Math.round(pvw * pdpr); pizzaCanvas.height = Math.round(pvh * pdpr);
     pctx.setTransform(pdpr, 0, 0, pdpr, 0, 0);
@@ -2251,17 +2251,55 @@ var MENU_ZINGER_CANDIDATES = [
     renderHotSmoke(pctx, pizzaX, pizzaY - 16 * s, s);
   }
 
+  // Render only while at least one animated stage is on screen.
+  // This avoids burning CPU/GPU on two canvases while the visitor browses the menu.
+  var burgerStageVisible = false;
+  var pizzaStageVisible = false;
+  var animationFrameId = 0;
+
+  function startCanvasAnimation() {
+    if (!animationFrameId && !document.hidden && (burgerStageVisible || pizzaStageVisible)) {
+      animationFrameId = requestAnimationFrame(tick);
+    }
+  }
+
   function tick() {
+    animationFrameId = 0;
+    if (document.hidden) return;
+
     clock += 0.016;
     currentP = lerp(currentP, targetP, 0.16);
     currentPizzaP = lerp(currentPizzaP, targetPizzaP, 0.16);
     dx = lerp(dx, mx, 0.08);
     dy = lerp(dy, my, 0.08);
 
-    renderBurger();
-    renderPizzaIntoTray();
-    requestAnimationFrame(tick);
+    if (burgerStageVisible) renderBurger();
+    if (pizzaStageVisible) renderPizzaIntoTray();
+
+    if (burgerStageVisible || pizzaStageVisible) {
+      animationFrameId = requestAnimationFrame(tick);
+    }
   }
+
+  if ("IntersectionObserver" in window) {
+    var stageObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.target === stage) burgerStageVisible = entry.isIntersecting;
+        if (entry.target === pizzaStage) pizzaStageVisible = entry.isIntersecting;
+      });
+      if (burgerStageVisible || pizzaStageVisible) startCanvasAnimation();
+    }, { rootMargin: "120px 0px", threshold: 0 });
+
+    if (stage) stageObserver.observe(stage);
+    if (pizzaStage) stageObserver.observe(pizzaStage);
+  } else {
+    burgerStageVisible = true;
+    pizzaStageVisible = true;
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) startCanvasAnimation();
+  });
 
   function drawMini(g, sprite, w, cx, cy, rot) {
     if (!sprite || !sprite.width) return;
@@ -2972,7 +3010,7 @@ var MENU_ZINGER_CANDIDATES = [
 
   async function openOrdersHistoryModal() {
     if (!ordersOverlay || !ordersHistoryList) return;
-    if (!currentUser) { showToast("please login first"); openLoginModal("login"); return; }
+    if (!currentUser) { showToast("Orders dekhne ke liye pehle login karein"); openLoginModal("login"); return; }
     ordersHistoryList.innerHTML = '<div class="cart-empty">Loading your orders...</div>';
     renderLatestOrder(null);
     ordersOverlay.classList.add("open");
@@ -3515,12 +3553,24 @@ var MENU_ZINGER_CANDIDATES = [
   updateOrdersBadge();
   loadBurgerSprites();
   loadPizzaAndTraySprites();
-  requestAnimationFrame(tick);
+  startCanvasAnimation();
 })();
 
 
 </script>
-
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/service-worker.js")
+      .then(function (registration) {
+        console.log("Meat & Cheese App Ready:", registration.scope);
+      })
+      .catch(function (error) {
+        console.error("App Setup Error:", error);
+      });
+  });
+}
+</script>
 
 
 
